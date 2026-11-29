@@ -122,7 +122,12 @@ If $q=25\%$, $\ell=50$ dollars and the ask is \$6, the trade needs $\rho>28\%$. 
 
 These regimes can coexist under an uncertain deck. A single bid might pay face value in some goal worlds, win the whole pot bonus in others, and pay nothing in non-goal worlds. Weight the branches and compare the proposed action against passing. Near the deadline use the one-transfer figures when both taking and passing lead directly to settlement. Earlier, decide whether the executable paths to a better position change that choice. Opening probabilities describe a fixed feasible seller. Taking an observed quote or posting a bid calls for conditioning on the seller's behavior as well.
 
-One way to check a table read is to record the four goal probabilities before and after a quote, then score the forecast at reveal with the Brier loss $\sum_s(\hat p_s-\mathbf 1\{g=s\})^2$. If the true conditional probabilities are $p$, the expected loss is $1-\sum_s p_s^2+\sum_s(\hat p_s-p_s)^2$. Expanding the square and using $\mathbb E[\mathbf 1\{g=s\}]=p_s$ gives the identity. A lower average loss across held-out rounds measures improved forecasting. The same squared-error score applies to the binary event that a proposed goal trade would have been pivotal. If the complete transfer record and final holdings are visible, rewind the ledger to reconstruct the state at the quote and label that hypothetical one-trade effect. Then a read can be evaluated on both predictions even if a particular trade was skipped.
+The quadratic scoring identity for a four-suit forecast $\hat p$ is
+$$
+\mathbb E\!\left[\sum_s(\hat p_s-\mathbf 1\{g=s\})^2\right]
+=1-\sum_s p_s^2+\sum_s(\hat p_s-p_s)^2,
+$$
+where $p$ is the true conditional goal distribution. Expanding the square shows that the expected loss is minimized by reporting $p$. The same argument applies to the binary event that an identified trade would change your bonus share.
 
 [^pivotal]: [buy_pivotal_iff](proofs/Figgie/Settlement.lean#L186) proves the exact positive-share-change condition against arbitrary lists of outsider counts. The deficit table follows from whether the top rival count drops by zero or one. Reversing the transfer gives the sale table.
 [^positions]: [same_holding_examples](proofs/Figgie/Examples.lean#L12) checks the four comparative values and both seller choices in $(1,3,2,2)$ with exact rational arithmetic.

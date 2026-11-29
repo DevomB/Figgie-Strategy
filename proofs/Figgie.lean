@@ -13,3 +13,6 @@ import Figgie.Signaling
 import Figgie.Identification
 import Figgie.Robustness
 import Figgie.InventoryFiber
+import Figgie.LikelihoodBounds
+import Figgie.PartialIdentification
+import Figgie.ContinuationExternality

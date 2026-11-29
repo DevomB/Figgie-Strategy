@@ -4,6 +4,8 @@ Two quote streams can be individually useless for pricing a trade and jointly re
 
 The corresponding playbook entries cover [paying for information](strategies/information.md) and [choosing a policy across opponent models](strategies/robust-play.md).
 
+The [asymmetric marginal extension](PartialIdentification.md) gives sharp payoffs and an optimal selective probe.
+
 ## Two marginals hide the pivotal event
 
 Consider a five-player terminal market. The goal suit is known to have eight cards. A focal buyer holds two and seller A holds one. A offers a goal card at a precommitted price. A sale costs A \$10 in all four possible worlds, so A can profitably honor any ask used below. B and C each produce a visible marker quote if they hold at least one goal card. The marker is a scripted, nonexecuting quote. The two bits $U,V$ record its presence from B and C, respectively. The final trading opportunity is the same whether the marker details are shown or withheld.
@@ -22,7 +24,7 @@ $$
 p_{00}=p_{11}=(1-\theta)/2,\qquad
 p_{01}=p_{10}=\theta/2,\qquad 0\le\theta\le1.
 $$
-Here $\theta$ is the chance of a pivotal buy. The table hypotheses are about the conditional population of positions or a controlled simulation, with probabilities concentrated on these feasible rows. Uniform dealing supplies the legal support. The parameter allows selection into the market or experimental conditioning.
+Here $\theta$ is the chance of a pivotal buy. The family puts its probability mass on feasible allocations. The parameter represents the unknown dependence between the two cues after conditioning on the available quote.
 
 A \$40 ask has expected margin $60\theta-30$. For example, at $\theta=1/4$ its EV is $-15$ dollars, and at $\theta=3/4$ its EV is $15$. A log that gives one marker per independent round has exactly the same likelihood for both models and cannot distinguish the two recommendations. This holds even if the analyst chooses which single marker to record based on past rounds. For each history, the next recorded bit still has the same law under both models. Paid outcomes, full revealed holdings, or paired markers can supply the missing evidence.[^weights]
 
@@ -52,7 +54,7 @@ $$
 $$
 To prove no contingent or randomized strategy can improve it, average the two model values with equal weight. The worst of the two values is bounded by their average. Under that mixture, after either value of $U$, the unobserved $V$ is still fair. Without the probe the optimal increment is \$10. With it, the buyer takes in the good state and passes in the bad one, for $20-c$. Any choice of probing probabilities or purchase probabilities after either mark is bounded above by the larger of those two numbers. Since each attaining policy has the same value under both models, the upper bound is sharp.[^robust]
 
-At a \$6 fee the guarantee is **\$14**, against \$10 without probing. An oracle that knows the fixed opponent model earns \$20. Therefore worst-case regret against that oracle is $\min(c,10)$ dollars under an optimal robust policy. The guarantee measures chip gain in the stated market experiment.
+At a \$6 fee the guarantee is **\$14**, against \$10 without probing. An oracle that knows the fixed opponent model earns \$20. Therefore worst-case regret against that oracle is $\min(c,10)$ dollars under an optimal robust policy. The guarantee is the expected chip gain in this model.
 
 Now permit the adversary to choose the continuation model separately at each $U$. They can set $V=U$ on both branches. Every buy then costs \$20 net, and observing $V$ still earns no opportunity. The optimal worst-case value becomes zero. This larger ambiguity set admits a dependence between the markers that neither persistent model allows. A robust Bellman recursion that minimizes separately after every observation answers this larger model unless the admissible continuations actually can be recombined that way.[^rectangular]
 

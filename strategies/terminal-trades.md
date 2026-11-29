@@ -37,7 +37,7 @@ A positive denominator leaves the sign unchanged. This lets you compute the take
 
 ## Evidence and boundaries
 
-The [opening benchmark](../Benchmarks.md#strategy-comparison-at-five-dollars) tests this rule against face-only pricing, a goal-first restriction, and ignoring the posting threshold. These comparison policies refer to the scheduled terminal trial. The [position and table-size notes](../Regimes.md) give exact bonus changes and the frequency of opening ranking reversals.
+The [opening quote model](../Benchmarks.md#strategy-comparison-at-five-dollars) gives the expected value of this rule, face-only pricing, a goal-first restriction, and ignoring the posting threshold. The [position and table-size notes](../Regimes.md) give exact bonus changes and the frequency of opening ranking reversals.
 
 If a rival can execute after you pass, see [defensive resets](defensive-resets.md). If either branch has useful later fills, see [position building and waiting](continuation.md).
 

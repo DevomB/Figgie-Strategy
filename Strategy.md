@@ -28,9 +28,9 @@ For a worthless-card purchase, ask where the value comes from. Canceling an orde
 | --- | --- |
 | Goal-suit posterior and seat-by-seat trade ledger | [Inference and evidence](Figgie.md#the-opening-posterior) |
 | Leader gap, lock, tie size and viable endpoints | [Position and table-size regimes](Regimes.md) |
-| What quote data identifies and when inventory sampling fails | [Market inference](MarketInference.md) · [Inventory sampling](InventorySampling.md) |
-| Benchmarks, comparison policies, and measurements | [Strategy evaluation](strategies/evaluation.md) · [Exact opening benchmark](Benchmarks.md) |
-| Equilibrium of a stated protocol | [Last-quote games](Figgie.md#equilibrium-of-a-last-quote) · [Paid-reset equilibrium](StrategicSignals.md) |
+| What quote evidence identifies and how to condition on it | [Market inference](MarketInference.md) · [Inventory conditioning](InventoryConditioning.md) · [Selective probes](PartialIdentification.md) |
+| Exact opening expected values by action and price | [Opening quote models](Benchmarks.md) |
+| Equilibrium of a stated protocol | [Last-quote games](Figgie.md#equilibrium-of-a-last-quote) · [Two-window trading](CommonInformation.md) · [Paid-reset equilibrium](StrategicSignals.md) |
 | Continuous-time filtering and reset models | [Quote-reset research](Research.md) |
 
 ## Lean modules
@@ -54,3 +54,6 @@ Run **lake build** from the repository root. [The umbrella module](proofs/Figgie
 | [Identification](proofs/Figgie/Identification.lean) | Exact cue interaction and the value of joint observation. |
 | [Robustness](proofs/Figgie/Robustness.lean) | Exact guarantees under persistent and branch-specific ambiguity. |
 | [InventoryFiber](proofs/Figgie/InventoryFiber.lean) | Disconnected quote-conditioned support and its pricing effect. |
+| [LikelihoodBounds](proofs/Figgie/LikelihoodBounds.lean) | Minorization for an independent inventory proposal. |
+| [ContinuationExternality](proofs/Figgie/ContinuationExternality.lean) | Two-window seller costs and downstream quote-grid effects. |
+| [PartialIdentification](proofs/Figgie/PartialIdentification.lean) | Joint-cell intervals, robust monotonicity, and probe thresholds. |

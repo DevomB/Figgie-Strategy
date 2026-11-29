@@ -18,6 +18,8 @@ At settlement, $J$ is the posterior expectation of terminal utility. To derive t
 
 In the [two-trade puzzle](../Sequences.md), the first fill loses \$10 at immediate settlement. Under the stated quote law, taking it and then only the favorable follow-up earns \$3.75 in expectation. Starting requires at least \$50 for both payments, and the stated reset window must survive with probability above $8/11$. The same puzzle derives the downside penalty at which passing becomes optimal.
 
+The [two-window equilibrium](../CommonInformation.md#the-g2-continuation-externality) shows when the first seller bears a future bonus loss and when downstream repricing removes the buyer’s incentive to start the path.
+
 ## When to wait
 
 Passing one trade preserves the option to act later. Waiting throughout the round has a [full-table Nash result](../Figgie.md#a-nash-equilibrium-with-universal-waiting) when every seat waits and a [unilateral freeze guarantee](../Regimes.md#two-player-variant) in the two-seat variant. At a live multiplayer table, waiting permits rivals to trade. If the value of acting comes specifically from blocking their execution, see [defensive resets](defensive-resets.md).

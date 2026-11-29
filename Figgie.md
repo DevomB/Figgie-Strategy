@@ -10,9 +10,11 @@ The [strategy playbook](Strategy.md) groups the decisions by when to use them, w
 
 The [research note on quote resets](Research.md) develops continuous-time models of delaying a rival fill and buying information from fresh order flow.
 
+The [public-belief models](CommonInformation.md) derive sequential incentives over two trade windows. [Inventory conditioning](InventoryConditioning.md) and [selective probing](PartialIdentification.md) give exact strategy inputs when quotes restrict or only partly identify the joint holdings.
+
 ## Rules and objective
 
-Let $n\in\{4,5\}$ and $m=40/n$. Write the suits in order $S,C,H,D$, with same-color pairs $S,C$ and $H,D$. A deck type $d$ specifies a 12-card suit and a distinct 8-card suit. Assume a uniform draw among these 12 types and a uniform assignment of the 40 labeled cards to equal hands. Players start with \$350 and ante \$50 at four seats or \$40 at five. Standard trading lasts four minutes. Treat exact fractional bonus shares as chips. The objective is expected net chips in one round, with cash feasibility imposed where the model requires it. A session objective such as probability of finishing first requires the bankroll vector and remaining rounds in the state. [Supplied rules](RULES.md).
+Let $n\in\{4,5\}$ and $m=40/n$. Write the suits in order $S,C,H,D$, with same-color pairs $S,C$ and $H,D$. A deck type $d$ specifies a 12-card suit and a distinct 8-card suit. Assume a uniform draw among these 12 types and a uniform assignment of the 40 labeled cards to equal hands. Players start with \$350 and ante \$50 at four seats or \$40 at five. The public sources give conflicting Standard durations. Timed examples below state their own horizons. Treat exact fractional bonus shares as chips. The objective is expected net chips in one round, with cash feasibility imposed where the model requires it. A session objective such as probability of finishing first requires the bankroll vector and remaining rounds in the state. [Supplied rules](RULES.md).
 
 Let $g(d)$ be the mate of the 12-card suit, $G=d_{g(d)}$, and $B(G)=200-10G$. If $k_i$ is seat $i$'s final goal count, its share and gross payout are
 $$

@@ -1,16 +1,16 @@
-# Expected value of opening trade rules
+# Expected value under opening quote models
 
-A position-aware trade rule improves both sides of a \$5 opening quote in this experiment. At four seats it raises expected buying profit from \$0.105 to \$4.842 per scheduled opportunity. For selling it turns an expected loss of \$2.070 into a gain of \$1.040. These are incremental chips against passing, averaged over all deals and quote suits in the specified model. [Terminal trade playbook](strategies/terminal-trades.md) · [Evaluation method](strategies/evaluation.md).
+A position-aware trade rule improves both sides of a \$5 opening quote under the stated quote law. At four seats it raises expected buying profit from \$0.105 to \$4.842 per scheduled opportunity. For selling it turns an expected loss of \$2.070 into a gain of \$1.040. These are incremental chips against passing, averaged over all deals and quote suits in the specified model. [Terminal trade playbook](strategies/terminal-trades.md).
 
-## Trading experiment
+## Trading model
 
 Fix one focal seat and a named counterparty. Deal as in the supplied rules at four or five seats. Select one suit uniformly, independently of the deal. Schedule exactly one terminal quote at price $p$ in that suit.
 
-- In the **offer experiment**, the counterparty offers one card if they hold at least $k$ cards of the sampled suit. The focal seat can buy or pass.
-- In the **bid experiment**, the counterparty bids for one card if they already hold at least $k$ cards of the sampled suit. The focal seat can sell or pass if they hold one.
+- In the **offer model**, the counterparty offers one card if they hold at least $k$ cards of the sampled suit. The focal seat can buy or pass.
+- In the **bid model**, the counterparty bids for one card if they already hold at least $k$ cards of the sampled suit. The focal seat can sell or pass if they hold one.
 - With no execution the opening holdings settle as dealt. A scheduled opportunity that produces no quote or no legal fill contributes zero incremental chips.
 
-The counterparty's inventory threshold $k$ is either one or two. It is the complete posting policy in the experiment. Price and suit selection follow the stated design. The focal player observes their complete hand and any quote. The post-ante bankroll is a hard cash limit in this experiment. At the tested prices it can cover any one purchase.
+The counterparty's inventory threshold $k$ is either one or two. It is the complete posting policy in the model. Price and suit selection follow the stated design. The focal player observes their complete hand and any quote. The post-ante bankroll is a hard cash limit in this model. At the displayed prices it can cover any one purchase.
 
 This model isolates the consequences of getting the final action right. It specifies the quote-generating policy as an input and evaluates an optimal response to that policy. Equilibrium selection belongs to the separate strategic model in which the quoting player can choose price and participation. [Last-quote equilibrium](Figgie.md#equilibrium-of-a-last-quote).
 
@@ -68,7 +68,7 @@ Expected profit can be driven by infrequent bonuses. With the one-card gate and 
 
 ## Price sensitivity
 
-Optimal expected chips per trial under the one-card gate follow below. The two sides are separate experiments.
+Optimal expected chips per trial under the one-card gate follow below. The offer and bid models have separate posting laws.
 
 | Price | Four seats buy | Four seats sell | Five seats buy | Five seats sell |
 | ---: | ---: | ---: | ---: | ---: |
@@ -86,7 +86,7 @@ The [last-quote equilibrium model](Figgie.md#equilibrium-of-a-last-quote) gives 
 
 The buyer's best unilateral deviation is to pass when that offer appears. The ex ante improvement is $(32/53)(17/3)=544/159$ dollars at four seats and $(8/13)(17/3)=136/39$ dollars at five. The seller is already best responding to the prior-based acceptance threshold. The outside seats have no actions, so this is also the sum of unilateral deviation gains in this protocol. In the separating equilibrium, the buyer conditions on the quote and the low type asks \$43. A baseline that ignores the act of quoting can lose several chips in a strategic model even where the two-card gate's correction was small.[^deviation]
 
-[^enumeration]: [openingQuoteTrials](proofs/Figgie/Benchmarks.lean) implements the sums. It uses an integer common multiple of the slot-count denominators and 60 units per chip, since every possible tie denominator at four or five seats divides 60. The Lean evaluation checks the grid and selected exact fractions against an independently computed rational enumeration. The sign rule and pointwise regret have deductive proofs in [Decision](proofs/Figgie/Decision.lean).
+[^enumeration]: [openingQuoteTrials](proofs/Figgie/Benchmarks.lean) implements the sums. It uses an integer common multiple of the slot-count denominators and 60 units per chip, since every possible tie denominator at four or five seats divides 60. The fractions come from summing the modeled quote and payoff masses before rounding. The sign rule and pointwise regret have deductive proofs in [Decision](proofs/Figgie/Decision.lean).
 [^risk]: At \$5 the set of losing realized buy outcomes is exactly the set of executed non-goal buys. Divide the two exact execution masses computed by [openingQuoteTrials](proofs/Figgie/Benchmarks.lean) before rounding.
 [^deviation]: [ignoring_quote_regret](proofs/Figgie/Equilibrium.lean) checks the two ratios and the upper bound on the prior-based integer cap. At the single reached quote, the buyer knows the low type and can improve only by switching to pass. The seller can do no better than the top accepted offer when low and a pass when high.
 [^curves]: A pointwise maximum of affine functions is convex. A nonnegative weighted sum preserves convexity. Between the finite set of hand-specific caps or floors, the set of positive margins stays fixed and the slope follows directly.

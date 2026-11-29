@@ -20,6 +20,8 @@ over at most $T$ remaining chance steps. Here total variation is half the sum of
 
 If you optimize in one model and deploy against the other, the regret against the latter model's optimal response is at most $2e$. One error term pays for incorrectly valuing the true best policy and the other for incorrectly valuing the policy you chose. The fitted model's optimum closes the middle comparison. This explains why small errors about fills can matter more early in the round, where they can compound. The bound requires uniform control over conditional transition laws, including price-dependent response branches. An opening hand census supplies the deal distribution alone.[^model]
 
+With only marginal cue probabilities, the [selective-probe model](../PartialIdentification.md) gives sharp trade values and a fee cap for observing a second cue.
+
 ## Evidence and boundaries
 
 In the [persistent-type example](../MarketInference.md#robust-strategies-when-the-opponent-type-persists), the worst-case value is $\max(10,20-c)$ for probe fee $c$. Allowing the worst case to reselect after each observation gives zero. The ambiguity set determines the guarantee. [Robustness proofs](../proofs/Figgie/Robustness.lean).
