@@ -1,0 +1,56 @@
+# Figgie strategy playbook
+
+Choose a family by the decision in front of you. Use expected net chips for one round unless the model explicitly uses a different objective. Four- and five-seat play use the supplied rules. The same leader-gap formulas also apply to the [table-size variants](Regimes.md). [Rules](RULES.md) · [First-principles derivations](Figgie.md).
+
+## Strategy families
+
+| Decision | Playbook | What to calculate |
+| --- | --- | --- |
+| You face an executable quote and it is the last relevant action | [Take or hit a terminal quote](strategies/terminal-trades.md) | Conditional payout change against the named counterparty and the signed cash payment. |
+| You control the price and someone else controls the fill | [Post or penny a quote](strategies/post-quotes.md) | Fill probability, fill-selected value, and which fills change after repricing. |
+| The current trade opens or closes a path to a better position | [Build a position or wait](strategies/continuation.md) | Reachable positions by seller, cash, and continuation values after taking or passing. |
+| An outstanding order can erode your lead | [Clear the book to defend a position](strategies/defensive-resets.md) | The payout at risk and the change in rival fill probability after the reset. |
+| A new observation could change a later action | [Pay for information](strategies/information.md) | The improvement in later decisions after seeing the observation, including the cost of obtaining it. |
+| Others can infer your position from your price or action | [Signal or protect private information](strategies/strategic-signaling.md) | How their response changes, what the signal costs, and which types would imitate it. |
+| The preferred action depends on uncertain opponent behavior | [Choose a policy across opponent models](strategies/robust-play.md) | Sensitivity of one trade or the worst-case value of a contingent policy over the stated models. |
+
+The terminal and quote-pricing rules solve the stated final-fill decision. Continuation, reset, and acquisition values use specified response laws. Signaling and robust play give equilibrium or worst-case results for the protocols and opponent models in their evidence sections.
+
+## When several families apply
+
+Use the same starting information, cash, and passing alternative for every candidate. A single execution can change inventory, cancel a rival order, and change what both sides learn. Evaluate the resulting branches together. Counting each effect separately can count the same settlement chips twice.
+
+For a worthless-card purchase, ask where the value comes from. Canceling an order belongs under [defensive resets](strategies/defensive-resets.md). Learning from reposts belongs under [information acquisition](strategies/information.md). Making your later quote credible belongs under [strategic signaling](strategies/strategic-signaling.md).
+
+## Shared foundations and evaluation
+
+| Need | Reference |
+| --- | --- |
+| Goal-suit posterior and seat-by-seat trade ledger | [Inference and evidence](Figgie.md#the-opening-posterior) |
+| Leader gap, lock, tie size and viable endpoints | [Position and table-size regimes](Regimes.md) |
+| What quote data identifies and when inventory sampling fails | [Market inference](MarketInference.md) · [Inventory sampling](InventorySampling.md) |
+| Benchmarks, comparison policies, and measurements | [Strategy evaluation](strategies/evaluation.md) · [Exact opening benchmark](Benchmarks.md) |
+| Equilibrium of a stated protocol | [Last-quote games](Figgie.md#equilibrium-of-a-last-quote) · [Paid-reset equilibrium](StrategicSignals.md) |
+| Continuous-time filtering and reset models | [Quote-reset research](Research.md) |
+
+## Lean modules
+
+Run **lake build** from the repository root. [The umbrella module](proofs/Figgie.lean) imports the following components.
+
+| Module | Scope |
+| --- | --- |
+| [Rules](proofs/Figgie/Rules.lean) | Suits, decks, bonus sizes, prior. |
+| [Inference](proofs/Figgie/Inference.lean) | Hand weights, slot enumeration, mechanical ledger feasibility. |
+| [Settlement](proofs/Figgie/Settlement.lean) | Conservation, division of the bonus, strict locks and pivotal transfers. |
+| [Decision](proofs/Figgie/Decision.lean) | Take or pass, regret, selection sensitivity, pennies, Bellman verification. |
+| [Opening](proofs/Figgie/Opening.lean) | Opening hand values and table-size census. |
+| [Examples](proofs/Figgie/Examples.lean) | Worked positions and card bundles. |
+| [Equilibrium](proofs/Figgie/Equilibrium.lean) | Best-response inequalities for the strategic last-quote games. |
+| [Benchmarks](proofs/Figgie/Benchmarks.lean) | Exact all-hand policy comparisons under a declared quote protocol. |
+| [Sequence](proofs/Figgie/Sequence.lean) | Continuation thresholds, reset effects, and risk in the worked puzzle. |
+| [MarketReset](proofs/Figgie/MarketReset.lean) | Optimal timed resets, reposting, and exact hazard examples. |
+| [OrderFlow](proofs/Figgie/OrderFlow.lean) | Timing-based inference, probe thresholds, and the effect of seller repricing. |
+| [Signaling](proofs/Figgie/Signaling.lean) | Type-dependent value and best responses in the costly-reset equilibrium. |
+| [Identification](proofs/Figgie/Identification.lean) | Exact cue interaction and the value of joint observation. |
+| [Robustness](proofs/Figgie/Robustness.lean) | Exact guarantees under persistent and branch-specific ambiguity. |
+| [InventoryFiber](proofs/Figgie/InventoryFiber.lean) | Disconnected quote-conditioned support and its pricing effect. |

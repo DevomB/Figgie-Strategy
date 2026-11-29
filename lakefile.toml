@@ -1,0 +1,6 @@
+name = "figgie"
+defaultTargets = ["Figgie"]
+
+[[lean_lib]]
+name = "Figgie"
+srcDir = "proofs"
