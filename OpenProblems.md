@@ -88,7 +88,7 @@ The list is deliberately short and specific. A problem appears only when the exi
 
 **Question.** Theorem 10 of [Perturbation theory](research/advanced/PerturbationTheory.md) proves upper hemicontinuity and explicitly declines a rate. Under what conditions on the payoff perturbation is the equilibrium *set* Lipschitz in the Hausdorff metric, with an explicit constant?
 
-**Partial results.** Theorem 1: the value is exactly $1$-Lipschitz in the payoff vectors. Theorem 2: the value is Lipschitz in the belief with constant $\max_a\lVert u_a\rVert_\infty$. Theorem 3: the sharp belief error to flip a decision is $m/\lVert\Delta u\rVert_\infty$. Corollary 7: the composite filter is stable at rate $(M_L/m_L\cdot\delta(P))^t$ when that factor is below one.
+**Partial results.** Theorem 1: the value is exactly $1$-Lipschitz in the payoff vectors. Theorem 2: the value is Lipschitz in the belief with exact simplex constant $\tfrac12\operatorname{osc}(u_a)$ inside a chamber, and the decision functional with constant $\tfrac12\operatorname{osc}(\Delta u)$. Theorem 3: the sharp simplex belief error to flip a decision is $2m/\operatorname{osc}(\Delta u)$ in $\ell_1$, i.e. $m/\operatorname{osc}(\Delta u)$ in total variation, with the ambient $m/\lVert\Delta u\rVert_\infty$ attained only outside the simplex. Corollary 7: the composite filter is stable at rate $(M_L/m_L\cdot\delta(P))^t$ when that factor is below one. Theorem 9: the discounted value moves by at most $\lVert r_1-r_2\rVert_\infty/(1-\beta)$, the amplification that any stability threshold has to carry.
 
 **Assumptions.** A selection of equilibria that is single-valued, or a condition making the equilibrium set a singleton.
 
@@ -134,19 +134,32 @@ The list is deliberately short and specific. A problem appears only when the exi
 
 ## 9. When does the robust value have a Danskin subdifferential?
 
-**Question.** [Policy sensitivity](research/advanced/PolicySensitivity.md) Theorem 1 and Theorem 8 give the exact subdifferential of $W(\mu)=\max_a\langle u_a,\mu\rangle$ and the envelope theorem along a path. [Decision robustness](research/advanced/DecisionRobustness.md) Theorem 6 replaces the maximum by $\max_a\inf_{\nu\in\mathcal B_r}\langle u_a,\nu\rangle$. When does the infimum commute with the maximum, so that the robust value is $\max_a g_a(r)$ with $g_a$ differentiable and the Danskin formula still applies?
+**Question.** [Policy sensitivity](research/advanced/PolicySensitivity.md) Theorem 1 and Theorem 8 give the exact subdifferential of $W(\mu)=\max_a\langle u_a,\mu\rangle$ and the envelope theorem along a path. [Decision robustness](research/advanced/DecisionRobustness.md) Theorem 6 replaces the maximum by $\max_a\inf_{\nu\in\mathcal B_r}\langle u_a,\nu\rangle$. When does the infimum commute with the maximum, and what replaces Danskin's formula for the robust value?
 
-**Partial results.** Theorem 6 computes $\inf_{\nu\in\mathcal B_r}$ exactly, including the subset formula (Proposition 8's proof) and the guaranteed action (Corollary 7). The inner problem is a minimum of a linear functional over a set defined by a *non-convex* constraint (the Hilbert ball is geodesically convex but not convex in the linear structure of the simplex).
+**Resolved: the ball is a polytope, and the inner problem is a linear program.** In probability coordinates the Hilbert ball is
+$$
+\mathcal B_r=\bigl\{\nu\in\Delta:\ \mu_j\nu_i\le e^r\mu_i\nu_j\ \ \text{for all }i,j\bigr\},
+$$
+an intersection of finitely many half-spaces through the origin — $N(N-1)$ linear inequalities in $\nu$, linear because $\mu$ is fixed. It is therefore a *convex polytope* in the ordinary linear structure of the simplex, not merely a geodesically convex set, and $\nu\mapsto\langle u_a,\nu\rangle$ is linear on it. So $\inf_{\nu\in\mathcal B_r}\langle u_a,\nu\rangle$ is a linear program, attained at a vertex, and no nonconvexity enters the minimisation. (The earlier entry in this file claimed the opposite; the claim was wrong.)
 
-**Assumptions.** Finite action menu, $r$ below the saturation radius, strictly positive $\mu$.
+**Resolved: randomisation removes the gap; pure actions keep it.** Let $\Delta(\mathcal A)$ be the mixed-strategy simplex. On $\Delta(\mathcal A)\times\mathcal B_r$ the payoff $(\sigma,\nu)\mapsto\sum_a\sigma_a\langle u_a,\nu\rangle$ is bilinear and both sets are compact and convex, so Sion's minimax theorem applies and
+$$
+\max_{\sigma\in\Delta(\mathcal A)}\ \min_{\nu\in\mathcal B_r}\ \sum_a\sigma_a\langle u_a,\nu\rangle
+=\min_{\nu\in\mathcal B_r}\ \max_a\langle u_a,\nu\rangle
+=\min_{\nu\in\mathcal B_r}W(\nu),
+$$
+so for randomised actions the two orders agree and the robust value is the minimum of the ordinary value function over the ball. For *pure* actions they do not agree. Witness: $\Omega=\{1,2\}$, $\mu=(\tfrac12,\tfrac12)$, $r=\log3$, $\mathcal B_r=\{\nu:\tfrac14\le\nu_1\le\tfrac34\}$, $u_a=(1,-1)$, $u_b=(-1,1)$. Then $g_a=g_b=-\tfrac12$, so $\max_a g_a=-\tfrac12$, whereas $\min_{\nu\in\mathcal B_r}W(\nu)=0$, attained at $\nu=\mu$ and guaranteed by the $50/50$ mixture. The gap is $\tfrac12$: the best pure action guarantees a loss, while the randomised value is zero.
 
-**Obstruction.** Minimax needs one of the two sets to be convex and one function to be concave-convex. The ball $\mathcal B_r$ is geodesically convex and its image under $\log$ is a convex polytope in the $\mathrm{clr}$ coordinates ([Projective geometry](research/advanced/ProjectiveGeometry.md) Theorem 3), so the inner minimisation *is* a convex program after the change of variable $z=\mathrm{clr}(\nu)$; but the payoff $\langle u_a,\nu\rangle$ is not linear in $z$, so the outer maximum does not see a concave family.
+**Resolved: the prefix formula gives $g_a$ in closed form.** Applying [Decision robustness](research/advanced/DecisionRobustness.md) Theorem 6 to $G=-u_a$, the inner value is
+$$
+g_a(r)=\min_{0\le k\le N}\frac{\langle u_a,\mu\rangle+(e^r-1)\Sigma_k}{1+(e^r-1)P_k},
+\qquad \Sigma_k=\sum_{i\le k}\mu_i(u_a)_i,
+$$
+with the states ordered by $(u_a)_i$ — a minimum of $N+1$ Möbius functions of $\lambda=e^r$, each a ratio of affine functions of $\mu$. Off the finitely many radii at which two prefixes tie, exactly one prefix is active, $g_a$ is real-analytic in $(\mu,r)$, and its gradient is that of the active term. At a tie of prefixes only one-sided derivatives exist, and they are the derivatives of the active terms — the "min" analogue of [Policy sensitivity](research/advanced/PolicySensitivity.md) Theorem 1.
 
-**Why it stays open.** The composition of a max with an inf over a set that depends on the action only through the linear functional is exactly the shape where a minimax theorem can fail by a duality gap of the "nonconvex image" type, and no such gap has been exhibited or excluded here.
+**What stays open.** The robust value is $V_r(\mu)=\max_a\min_k R_{a,k}(\mu,r)$: a maximum of minima of smooth functions. The inner minimum is handled above; the outer maximum is not a Danskin maximum, because $\min_kR_{a,k}$ is not concave in $\mu$ in any usable sense, and the directional derivative of a max of minima needs the very exchange of $\max$ and $\min$ that the pure-action witness shows to fail. Whether $\partial V_r$ is the convex hull of the gradients of the active pairs $(a,k)$ — true when a single pair is active, unclear in general — is open, as is a stability statement for the active set as $(\mu,r)$ vary.
 
-**Directions.** Prove the gap is zero by exhibiting a saddle point for each action separately (then the max of the infima is the infimum of the maxima trivially); or find a witness with a positive gap, which would show the guaranteed action is not the same as the action optimal in the worst case for each action separately — a strategically meaningful distinction.
-
-**Strategic significance.** The robust playbook assumes the two orders agree when it compares actions by their worst-case value.
+**Strategic significance.** The robust playbook compares pure actions by their worst-case value, i.e. by $\max_ag_a$; the witness shows that this understates what a randomised robust policy achieves, and the understatement is bounded below by the pure-action duality gap, which is computable from the linear programs above.
 
 ## 10. Identification when the likelihood is a strategic object
 

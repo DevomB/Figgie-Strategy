@@ -11,7 +11,7 @@ A mathematical monograph on Figgie — the four- or five-seat trading game with 
 | [Strategy synthesis](Strategy.md) | The playbook by decision, and the same research organised into six mathematical families: information, valuation, feasibility, robustness, dynamic optimality, strategic equilibrium. |
 | [Peer review record](PeerReview.md) | The audit trail: disposition of two external reviews, every repaired defect with file and theorem, witnesses recomputed, sufficient-but-not-necessary hypotheses, sharpness ledger, formalisation match. |
 | [Open problems](OpenProblems.md) | Eleven unresolved questions with their partial results and the precise obstruction. |
-| [Proofs](proofs/Figgie.lean) | 29 Lean modules, 182 theorems and lemmas, no `sorry`. |
+| [Proofs](proofs/Figgie.lean) | 29 Lean modules, 184 theorems and lemmas, no `sorry`. |
 
 ## Reading order
 
@@ -30,7 +30,7 @@ The documents are written to be read in this order; each stage depends on the on
 
 ## Principal contributions
 
-- **Exact Hilbert-projective decision robustness.** For a strictly positive nominal posterior and a transaction with expected gain $A=\mathbb E_\mu[G_+]$ and loss $B=\mathbb E_\mu[G_-]$, the minimum projective distortion that makes the transaction non-profitable is $R_H(G;\mu)=\log(A/B)$ when $A>B>0$, $0$ when $A\le B$, and $+\infty$ when $A>0$, $B=0$; the least favourable posterior is explicit, and the guaranteed value over a ball of radius $r$ is an exact $2^N$-subset minimum ([Decision robustness](research/advanced/DecisionRobustness.md), with the finite-arithmetic core in [`Projective.lean`](proofs/Figgie/Projective.lean)).
+- **Exact Hilbert-projective decision robustness.** For a strictly positive nominal posterior and a transaction with expected gain $A=\mathbb E_\mu[G_+]$ and loss $B=\mathbb E_\mu[G_-]$, the minimum projective distortion that makes the transaction non-profitable is $R_H(G;\mu)=\log(A/B)$ when $A>B>0$, $0$ when $A\le B$, and $+\infty$ when $A>0$, $B=0$; the least favourable posterior is explicit, and the guaranteed value over a ball of radius $r$ is an exact minimum over the $N+1$ ordered payoff prefixes ([Decision robustness](research/advanced/DecisionRobustness.md), with the finite-arithmetic core in [`Projective.lean`](proofs/Figgie/Projective.lean)).
 - **A robustness dictionary.** The same question — how far must the belief move before a decision reverses — answered in six geometries, exactly where an exact answer exists and with the obstruction stated where it does not ([Decision robustness](research/advanced/DecisionRobustness.md) §6, [OpenProblems](OpenProblems.md) §8).
 - **Corrected Bayesian sensitivity.** Bayesian updating is an isometry of Hilbert's projective metric, is not non-expansive in total variation, and has exact binary Lipschitz constant $\max\{\ell,\ell^{-1}\}$; the general finite bound is $M_L/m_L$ ([Perturbation theory](research/advanced/PerturbationTheory.md) Theorem 6, [Belief dynamics](research/advanced/BeliefDynamics.md) Theorems 2 and 6).
 - **A general parameterized model.** Settlement conservation, the bonus condition $B\ge0$, pivotal gains, opening slot allocations and reachability are proved for arbitrary finite seat sets, capacities, deck compositions, priors, redemption vectors and share rules; the official game is an instantiation ([General.lean](proofs/Figgie/General.lean), [Advanced.md](Advanced.md) §"Official Figgie versus its extensions").
@@ -44,7 +44,7 @@ Build completed successfully (32 jobs).
 ```
 
 - Toolchain: `leanprover/lean4:v4.31.0`, pinned in [`lean-toolchain`](lean-toolchain); no external Lake dependency.
-- 29 modules under [`proofs/Figgie/`](proofs/Figgie), 182 theorems and lemmas, no `sorry` and no `admit`.
+- 29 modules under [`proofs/Figgie/`](proofs/Figgie), 184 theorems and lemmas, no `sorry` and no `admit`.
 - `#print axioms` on the principal theorems returns only `propext`, `Classical.choice`, `Quot.sound`.
 - What is formalised: finite algebra, finite probability, arrow and utility algebra for arbitrary seat lists, call-payoff dominance, exact covariance identities, Bayes consistency as a martingale identity, and the projective break-even theorem.
 - What is not: measure theory, real analysis, derivatives, non-finite supports, coupling theory, max-flow integrality, and Hilbert's projective metric in its metric form (it needs a real logarithm). Each chapter states which of its results are checked.

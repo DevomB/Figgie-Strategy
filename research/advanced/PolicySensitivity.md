@@ -12,15 +12,19 @@ Let $A(\mu)=\arg\max_{a\in A}\langle u_a,\mu\rangle$.
 $$
 D_+W(\mu;d):=\lim_{\epsilon\downarrow0}\frac{W(\mu+\epsilon d)-W(\mu)}{\epsilon}=\max_{a\in A(\mu)}\langle u_a,d\rangle,
 \qquad
-D_-W(\mu;d):=\lim_{\epsilon\downarrow0}\frac{W(\mu-\epsilon d)-W(\mu)}{\epsilon}=\min_{a\in A(\mu)}\langle u_a,d\rangle .
+D_-W(\mu;d):=\lim_{\epsilon\downarrow0}\frac{W(\mu)-W(\mu-\epsilon d)}{\epsilon}=\min_{a\in A(\mu)}\langle u_a,d\rangle=-D_+W(\mu;-d) .
 $$
-Both limits exist, and $W$ is directionally differentiable everywhere with these one-sided derivatives; the two-sided derivative exists iff the max and the min agree.
+Both limits exist, and $W$ is directionally differentiable everywhere with these one-sided derivatives. The two-sided derivative exists iff the max and the min agree. The definition of $D_-$ is the *left* derivative in the standard sense, $\lim_{h\uparrow0}\bigl(W(\mu+hd)-W(\mu)\bigr)/h$: the numerator is $W(\mu)-W(\mu-\epsilon d)$ with $\epsilon>0$, not $W(\mu-\epsilon d)-W(\mu)$, which is its negative.
 
 *Proof.* For $\epsilon>0$,
 $$
 \frac{W(\mu+\epsilon d)-W(\mu)}{\epsilon}=\max_a\Bigl[\langle u_a,d\rangle+\frac{\langle u_a,\mu\rangle-W(\mu)}{\epsilon}\Bigr].
 $$
-The bracket is $\le0$ for every $a$, and for $a\in A(\mu)$ it equals $\langle u_a,d\rangle$. For $a\notin A(\mu)$ the second term tends to $-\infty$, so the maximum is eventually attained on $A(\mu)$ and converges to $\max_{A(\mu)}\langle u_a,d\rangle$. The same argument with $-\epsilon$ gives the minimum. $\square$
+The bracket is $\le0$ for every $a$, and for $a\in A(\mu)$ it equals $\langle u_a,d\rangle$. For $a\notin A(\mu)$ the second term tends to $-\infty$, so the maximum is eventually attained on $A(\mu)$ and converges to $\max_{A(\mu)}\langle u_a,d\rangle$. For the left derivative, $\epsilon>0$ and
+$$
+W(\mu)-W(\mu-\epsilon d)=\max_a\Bigl[\epsilon\langle u_a,d\rangle+\bigl(\langle u_a,\mu\rangle-W(\mu)\bigr)\Bigr],
+$$
+so the maximum is again eventually attained on $A(\mu)$, where it equals $\epsilon\langle u_a,d\rangle$; dividing by $\epsilon$ and noting that $\max_{a\in A(\mu)}(-\langle u_a,d\rangle)=-\min_{a\in A(\mu)}\langle u_a,d\rangle$ gives the stated value. Equivalently $D_-W(\mu;d)=-D_+W(\mu;-d)$, the standard relation between the one-sided derivatives. $\square$
 
 **Theorem 2 (differentiability: payoff vectors, not labels).** $W$ is differentiable at $\mu$ **iff** all optimal actions share one payoff vector, i.e.\ $\operatorname{conv}\{u_a:a\in A(\mu)\}$ is a single point. Then $\nabla W(\mu)$ is that vector. In particular $W$ may be differentiable at a point where several distinct *actions* are optimal — precisely when they are payoff-identical — and it is never differentiable at a point where two optimal actions have different payoff vectors.
 

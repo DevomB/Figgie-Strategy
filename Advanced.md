@@ -37,8 +37,8 @@ The **official specialization** is the single point $|I|\in\{4,5\}$, $S=\{S,C,H,
 | [Entropic robustness](research/advanced/EntropicRobustness.md) | $I$-projections | $\rho^\ast(G)=\min\{D(Q\Vert P):\mathbb E_QG\le0\}=\sup_{\lambda\ge0}\{-\log\mathbb E_Pe^{-\lambda G}\}$, scale-invariant |
 | [Decision boundary geometry](research/advanced/DecisionBoundaryGeometry.md) | chambers $+$ metric | Hilbert geodesics are chords, non-affinely parametrised; Fisher–Rao geodesics are different curves; decision stability radius |
 | [Policy sensitivity](research/advanced/PolicySensitivity.md) | argmax correspondence | Danskin: $\partial W(\mu)=\operatorname{conv}\{u_a:a\in A(\mu)\}$; FOSD-monotone beliefs do **not** give monotone actions |
-| [Perturbation theory](research/advanced/PerturbationTheory.md) | all channels | value $1$-Lipschitz in payoffs; sharp belief error $m/\lVert\Delta u\rVert_\infty$ to flip; Hoffman, Dobrushin, Birkhoff, Bellman rates |
-| [Decision robustness](research/advanced/DecisionRobustness.md) | six metrics on the belief simplex | $R_H(G;\mu)=\log(A/B)$, exact for every finite $\Omega$, with the least favourable posterior; the same radius in total variation, KL, Euclidean, Wasserstein and Fisher–Rao where exact; guaranteed value over a projective ball as a $2^N$-subset minimum |
+| [Perturbation theory](research/advanced/PerturbationTheory.md) | all channels | value $1$-Lipschitz in payoffs; simplex flip distance $2m/\operatorname{osc}(\Delta u)$, exact under the capacity condition; continuation amplification $1/(1-\beta)$; Hoffman, Dobrushin, Birkhoff, Bellman rates |
+| [Decision robustness](research/advanced/DecisionRobustness.md) | six metrics on the belief simplex | $R_H(G;\mu)=\log(A/B)$, exact for every finite $\Omega$, with the least favourable posterior; the same radius in total variation, KL, Euclidean, Wasserstein and Fisher–Rao where exact; guaranteed value over a projective ball as an ordered-prefix minimum over the $N+1$ payoff prefixes |
 
 ```mermaid
 graph LR
@@ -118,7 +118,7 @@ A literature review of the cited sources supports the following classification, 
 
 ## Formalization coverage
 
-`lake build` compiles the project (32 jobs, no `sorry`, no `admit`), and `#print axioms` on the key theorems returns only `propext`, `Classical.choice`, `Quot.sound` — no `sorryAx`. The library holds 182 theorems and lemmas across 29 modules.
+`lake build` compiles the project (32 jobs, no `sorry`, no `admit`), and `#print axioms` on the key theorems returns only `propext`, `Classical.choice`, `Quot.sound` — no `sorryAx`. The library holds 184 theorems and lemmas across 29 modules.
 
 | Module | Theorems | Universally quantified? |
 | --- | --- | --- |

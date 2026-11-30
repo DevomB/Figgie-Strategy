@@ -156,4 +156,38 @@ theorem projective_tilt_zero (states : List PayoffState) (r : Rat)
   rw [projective_break_even states r hdisj, hAB]
   grind
 
+/-- The reweighting normaliser `Σ π·s`, i.e. the denominator that turns the weighted
+numerator `projValue` into an expectation. -/
+def projMass (states : List PayoffState) (s : PayoffState → Rat) : Rat :=
+ (states.map fun x => x.1 * s x).sum
+
+/-- **Normalised versus unnormalised.** With positive normaliser the sign of the
+normalised expected payoff `projValue / projMass` is the sign of `projValue`; this is
+the only step needed to pass from the arithmetic the theorems below establish to the
+statement about probabilities. -/
+theorem projValue_sign_iff (states : List PayoffState) (s : PayoffState → Rat)
+ (hmass : 0 < projMass states s) :
+ 0 < projValue states s ↔ 0 < projValue states s / projMass states s := by
+ unfold projMass at hmass ⊢
+ rw [Rat.div_def]
+ exact ⟨fun h => Rat.mul_pos h (Rat.inv_pos.mpr hmass), fun h => by
+  have hpos := Rat.mul_lt_mul_of_pos_right h hmass
+  rw [Rat.mul_assoc, Rat.inv_mul_cancel _ (Rat.ne_of_gt hmass), Rat.mul_one,
+   Rat.zero_mul] at hpos
+  exact hpos⟩
+
+/-- **Normalised break-even.** At `r = A/B` the extremal reweighting makes the
+*normalised* expected payoff zero, not merely the unnormalised numerator. The
+hypothesis is not decoration: division by a zero normaliser is meaningless as a
+probability statement, so the normalised conclusion is stated only for a positive
+normaliser. It is bound as `_hmass` because the rational identity does not consume it
+arithmetically; the caller still has to supply it. -/
+theorem projTilt_zero_normalised (states : List PayoffState) (r : Rat)
+ (hdisj : ∀ x ∈ states, x.2.1 = 0 ∨ x.2.2 = 0)
+ (hAB : r * projLoss states = projGain states)
+ (_hmass : 0 < projMass states (projTilt r)) :
+ projValue states (projTilt r) / projMass states (projTilt r) = 0 := by
+ unfold projMass
+ rw [projective_tilt_zero states r hdisj hAB, Rat.div_def, Rat.zero_mul]
+
 end Figgie

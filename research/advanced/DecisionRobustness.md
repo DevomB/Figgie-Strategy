@@ -2,7 +2,7 @@
 
 This chapter carries the monograph's principal new result. It answers one question exactly: **how much must a posterior be distorted, measured in the metric under which Bayesian updating is an isometry, before a profitable net transaction becomes unprofitable** — and, with a fixed action menu, before the nominally optimal action stops being optimal. The answer is a closed form in terms of two numbers, the expected gain and the expected loss.
 
-The reason to measure distortion in the Hilbert metric is not that it is fashionable but that it is the only one of the standard information metrics for which the answer is exact and attained by an explicit reweighting, and in which a Bayesian update is an isometry ([ProjectiveGeometry](ProjectiveGeometry.md) Theorem 3 and Corollary 4). Entropic robustness ([EntropicRobustness](EntropicRobustness.md)) answers the same question for $D_{\mathrm{KL}}$ and is not in closed form except on binary supports; total variation is unbounded relative to $d_H$ ([DecisionBoundaryGeometry](DecisionBoundaryGeometry.md) Theorem 9), so a TV ball carries almost no decision information near the boundary of the simplex, while the $d_H$ ball carries exact information everywhere. Section 7 collects all six geometries side by side.
+The reason to measure distortion in the Hilbert metric is not that it is fashionable but that, among the six metrics compared in Section 7, it is the one for which the radius is exact and attained by an explicit reweighting on every finite support, and in which a Bayesian update is an isometry ([ProjectiveGeometry](ProjectiveGeometry.md) Theorem 3 and Corollary 4). No claim of uniqueness beyond that list is made: the comparison is a statement about those six, not a theorem about all information metrics. Entropic robustness ([EntropicRobustness](EntropicRobustness.md)) answers the same question for $D_{\mathrm{KL}}$ and is not in closed form except on binary supports; total variation is unbounded relative to $d_H$ ([DecisionBoundaryGeometry](DecisionBoundaryGeometry.md) Theorem 9), so a TV ball carries almost no decision information near the boundary of the simplex, while the $d_H$ ball carries exact information everywhere.
 
 Throughout, $\Omega$ is a finite hidden-world set with $\lvert\Omega\rvert=N\ge2$; $\Delta$ is the probability simplex, $\Delta^\circ$ its relative interior; $\mu\in\Delta^\circ$ is the nominal posterior, which is assumed strictly positive; $G\in\mathbb R^\Omega$ is a *net transaction payoff* — the realised change in wealth, including the price paid, if the transaction is executed — so that $G>0$ on the states where it gains and $G<0$ where it loses. The transaction is profitable at $\nu$ when $\mathbb E_\nu[G]>0$.
 
@@ -23,7 +23,7 @@ $$
 Three conventions matter and are adopted once:
 
 * $d_H(\mu,\nu)=\log\frac{\max_\omega\nu_\omega/\mu_\omega}{\min_\omega\nu_\omega/\mu_\omega}$ for $\mu,\nu\in\Delta^\circ$ ([ProjectiveGeometry](ProjectiveGeometry.md) Definition 1); it is symmetric in its two arguments ($\mu/\nu$ is the reciprocal ratio set) and is not a function of either argument alone.
-* If $\nu$ vanishes where $\mu$ does not we set $d_H(\mu,\nu)=+\infty$. With this convention the infimum in Definition 1 is unchanged when the constraint $\nu\in\Delta^\circ$ is relaxed to $\nu\in\Delta$: strictly positive $\nu$ are feasible, and every additional feasible point has infinite distance. So *projective* robustness is a statement about distortion of likelihoods, and support elimination is not a cheaper way to break a transaction — it is an infinitely expensive one. This is exactly where the projective and entropic answers diverge: under $D_{\mathrm{KL}}$ the support elimination is free whenever $\mu(\{G\le0\})>0$, which is what produces the $-\log\mathbb P(G=0)$ and $+\infty$ regimes of [EntropicRobustness](EntropicRobustness.md).
+* If $\nu$ vanishes where $\mu$ does not we set $d_H(\mu,\nu)=+\infty$. With this convention the infimum in Definition 1 is unchanged when the constraint $\nu\in\Delta^\circ$ is relaxed to $\nu\in\Delta$: strictly positive $\nu$ are feasible, and every additional feasible point has infinite distance. So *projective* robustness is a statement about distortion of likelihoods, and support elimination is not a cheaper way to break a transaction — it is an infinitely expensive one. This is exactly where the projective and entropic answers diverge. Under $D_{\mathrm{KL}}$ the radius is $0$ when $\mathbb E_\mu G\le0$; $+\infty$ when $\min_\omega G_\omega>0$; $-\log\mathbb P_\mu(G=0)$ when $\min_\omega G_\omega=0$ and $\mathbb E_\mu G>0$ — there the feasible set is the face $\{Q:Q(G<0)=0\}$ and only mass on *indifference* helps; and $-\log\mathbb E_\mu e^{-\lambda^\ast G}$ with $\lambda^\ast$ the unique root of $\mathbb E_\mu[Ge^{-\lambda G}]=0$ when $\min_\omega G_\omega<0<\mathbb E_\mu G$ — the four-regime law of [EntropicRobustness](EntropicRobustness.md) Theorem 3.
 * Nothing below requires $\mu$ to be the equilibrium belief of a game. $\mu$ is a belief, $G$ is a payoff, and the radius is a property of the pair.
 
 ## 2. The radius, exactly
@@ -39,7 +39,7 @@ R_H(G;\mu)=
 \end{cases}}
 $$
 
-The four cases are exhaustive: $A\le B$ covers break-even and net-losing transactions; $A>B$ with $B>0$ is the profitable mixed-sign regime; $A>B$ with $B=0$ means $G\ge0$ $\mu$-a.e. with $G>0$ somewhere on a set of positive $\mu$-mass, a transaction with no downside at the nominal belief.
+The three cases are exhaustive and mutually exclusive: $A\le B$ covers break-even and net-losing transactions (including $A=B=0$, i.e.\ $G\equiv0$ $\mu$-a.e.); $A>B>0$ is the profitable mixed-sign regime; $A>B$ with $B=0$ means $G\ge0$ $\mu$-a.e.\ with $G>0$ somewhere on a set of positive $\mu$-mass, a transaction with no downside at the nominal belief.
 
 *Proof.* **Reduction to a box.** Write $\nu_\omega=\mu_\omega s_\omega/c$ with $c=\sum_\omega\mu_\omega s_\omega$ and $s\in(0,\infty)^\Omega$. Then $\mathbb E_\nu[G]$ is invariant under rescaling $s$, so normalise $\min_\omega s_\omega=1$; then $d_H(\mu,\nu)=\log\max_\omega s_\omega$. Writing $r=d_H(\mu,\nu)$, the feasible set is exactly
 $$
@@ -64,7 +64,12 @@ Then $\max s=A/B$, $\min s=1$, so $d_H(\mu,\nu^\ast)=\log(A/B)$, and the numerat
 
 **The degenerate case.** If $A\le B$ then $\mathbb E_\mu[G]\le0$ and $\nu=\mu$ is feasible at distance $0$. $\square$
 
-**Corollary 3 (what the radius is not).** $R_H$ is not a function of the nominal value $\mathbb E_\mu[G]=A-B$ alone, and not of the scale of $G$ alone: it is the logarithm of the ratio of the two one-sided moments. A transaction with the same mean can have $R_H=0$ (mean zero, $A=B$) or $R_H$ arbitrarily large ($B$ small, $A$ close to $B$). It is invariant under $G\mapsto\lambda G$ for $\lambda>0$ and under adding a $\mu$-a.e. constant: both leave $A/B$ unchanged.
+**Corollary 3 (what the radius is not).** $R_H$ is not a function of the nominal value $\mathbb E_\mu[G]=A-B$ alone, and not of the scale of $G$ alone: it is the logarithm of the ratio of the two one-sided moments, so two transactions with the same mean can have $R_H=0$ ($A=B$) or $R_H$ arbitrarily large ($B$ small, $A$ close to $B$). Its invariance group is exactly the positive scalings,
+$$
+R_H(\lambda G;\mu)=R_H(G;\mu)\quad(\lambda>0),\qquad
+R_H(G+c\mathbf 1;\mu)\ne R_H(G;\mu)\ \text{in general.}
+$$
+*Positive homogeneity* holds because $(\lambda G)_\pm=\lambda G_\pm$ for $\lambda>0$, so $A$ and $B$ are both multiplied by $\lambda$. *Additive shifts are not a symmetry*: $A$ and $B$ are expectations of the positive and negative parts, not linear functionals of $G$, and shifting $G$ moves mass across the sign change. Witness: at $\mu=(\tfrac12,\tfrac12)$, $G=(1,-1)$ has $A=B=\tfrac12$ and $R_H=0$, while $G+2\mathbf 1=(3,1)$ has $A=2$, $B=0$ and $R_H=+\infty$ — the shift takes a marginal transaction to a no-downside one.
 
 ## 3. Attainment, the least favourable posterior, and equality
 
@@ -77,45 +82,77 @@ $$
 \nu_\omega\propto c\,t_\omega\mu_\omega\ (G_\omega=0),\quad t_\omega\in[1,A/B],
 $$
 The scale $c$ is immaterial, and $d_H(\mu,\nu)=\rho$ holds automatically, because then $\max_\omega s_\omega=A/B$, attained on $\{G<0\}$, and $\min_\omega s_\omega=1$, attained on $\{G>0\}$.
-2. Consequently the least favourable posterior is unique iff $\mu(\{G=0\})=0$; otherwise the attainment set is the product of the intervals over the zero-payoff states, a set whose dimension is the number of zero-payoff states carrying positive $\mu$-mass minus one.
+2. Consequently the least favourable posterior is unique iff $\mu(\{G=0\})=0$; otherwise the attainment set is homeomorphic to the box $\prod_{\omega\in Z}[1,A/B]$ over the zero-payoff states $Z=\{\omega:G_\omega=0,\ \mu_\omega>0\}$ and has dimension
+$$
+z=\#\{\omega:G_\omega=0,\ \mu_\omega>0\}.
+$$
+Normalisation removes no further degree of freedom: the scale $c$ in (1) is already fixed by $\sum_\omega\nu_\omega=1$, and the parameters $t_\omega$ are unnormalised likelihood factors on states that enter neither the numerator $\mathbb E_\nu[G]$ nor the spread of $\nu/\mu$. Example: $\mu=(\tfrac12,\tfrac13,\tfrac16)$, $G=(2,-1,0)$ has $A=1$, $B=\tfrac13$, $\rho=\log3$, and $\nu\propto(\tfrac12,1,\tfrac{t}{6})$ attains the infimum for every $t\in[1,3]$, with $d_H(\mu,\nu)=\log3$ and $\mathbb E_\nu[G]=0$ throughout — a one-parameter family, $z=1$.
 3. For every $\rho<\log(A/B)$ the infimum is not attained, and the value $\mathbb E_\nu[G]$ at distance $\rho$ is strictly positive.
 
-*Proof.* (1) Equality in the lower bound requires equality in both $\sum_{G>0}\mu s G\ge A$ and $\sum_{G<0}\mu s(-G)\le e^rB$, i.e. $s=1$ $\mu$-a.e. on $\{G>0\}$ and $s=e^r$ $\mu$-a.e. on $\{G<0\}$; on $\{G=0\}$ the value of $s$ enters neither the numerator nor the sign, and $d_H=\rho$ only requires $1\le s\le A/B$ there. (2) is immediate from (1): normalisation fixes the scale $c$. (3) For $r<\log(A/B)$ the numerator is $\ge A-e^rB>0$ strictly, and it can be made arbitrarily close to $A-e^rB$ by $s\to e^r$ on $\{G<0\}$, so the value tends to $0$ but is never $0$. $\square$
+*Proof.* (1) Equality in the lower bound requires equality in both $\sum_{G>0}\mu s G\ge A$ and $\sum_{G<0}\mu s(-G)\le e^rB$, i.e. $s=1$ $\mu$-a.e. on $\{G>0\}$ and $s=e^r$ $\mu$-a.e. on $\{G<0\}$; on $\{G=0\}$ the value of $s$ enters neither the numerator nor the sign, and $d_H=\rho$ only requires $1\le s\le A/B$ there. (2) The scale $c$ is fixed by normalisation, so $(t_\omega)_{\omega\in Z}\mapsto\nu$ is a homeomorphism of $\prod_{\omega\in Z}[1,A/B]$ onto the attainment set: each $t_\omega$ moves $\nu_\omega$ among the gain and loss coordinates without changing $\mathbb E_\nu[G]=0$, and the spread $\max_\omega s_\omega/\min_\omega s_\omega$ stays $A/B$ because its maximum is attained on $\{G<0\}$ and its minimum on $\{G>0\}$, both nonempty when $A>B>0$. Hence the dimension is $\lvert Z\rvert=z$, and the set is a point iff $Z=\varnothing$. (3) For $r<\log(A/B)$ the numerator is $\ge A-e^rB>0$ strictly, and it can be made arbitrarily close to $A-e^rB$ by $s\to e^r$ on $\{G<0\}$, so the value tends to $0$ but is never $0$. $\square$
 
 Part (3) is the precise content of "the boundary is approached but not crossed": the infimum in Definition 1 is attained exactly at the critical radius, and exactly on the set of Theorem 4. In particular the least favourable posterior of the mixed-sign case is *not* obtained by pushing a posterior onto a boundary face of the simplex — it stays strictly positive, and the loss of profitability is a redistribution of likelihood between the gain states and the loss states.
 
 **Corollary 5 (two equality regimes).**
 1. *Break-even*: if $A=B>0$ then $R_H=0$ and the least favourable posterior is $\mu$ itself, where $\mathbb E_\mu[G]=0$ exactly. The nominal belief sits on the decision boundary.
-2. *One-sided*: if $B=0<A$ then $R_H=+\infty$ and no finite projective distortion breaks the transaction, because a strictly positive posterior always retains mass on a gain state. Under a KL budget the transaction *is* breakable at cost $-\log\mathbb P_\mu(G>0)$ ([EntropicRobustness](EntropicRobustness.md)); the two answers differ because the KL ball contains boundary points and the projective ball does not.
+2. *One-sided*: if $B=0<A$ then $R_H=+\infty$ and no finite projective distortion breaks the transaction, because a strictly positive posterior always retains mass on a gain state. The KL answer is piecewise, not a single number: if $G>0$ $\mu$-a.e.\ the KL radius is $+\infty$ as well; if instead $G\ge0$ $\mu$-a.e.\ and $G$ vanishes on a set of positive mass, every $Q$ with $\mathbb E_QG\le0$ must be supported on $\{G=0\}$, so the radius is $-\log\mathbb P_\mu(G=0)$ — positive but finite, and the KL ball does break the transaction, by deleting the gain states' mass while keeping the indifferent ones. So the two answers differ not because KL is cheaper at the boundary but because the KL ball *contains* boundary points and the projective ball does not.
 
 ## 4. Robust profitability under a bounded radius
 
-**Theorem 6 (guaranteed transaction value over a projective ball).** Let $r\ge0$ and $\mathcal B_r=\{\nu\in\Delta^\circ:d_H(\mu,\nu)\le r\}$. Then
+**Theorem 6 (guaranteed transaction value over a projective ball).** Let $r\ge0$, $\lambda=e^r$, and $\mathcal B_r=\{\nu\in\Delta^\circ:d_H(\mu,\nu)\le r\}$. Relabel the states so that $G_1\le G_2\le\dots\le G_N$ and put
 $$
-\inf_{\nu\in\mathcal B_r}\mathbb E_\nu[G]
-=\min_{S\subseteq\Omega}\frac{A-B+(e^r-1)\bigl(a(S)-b(S)\bigr)}{1+(e^r-1)\mu(S)},
-\qquad
-a(S)=\!\!\sum_{\omega\in S,\,G_\omega>0}\!\!\mu_\omega G_\omega,\quad
-b(S)=\!\!\sum_{\omega\in S,\,G_\omega<0}\!\!\mu_\omega(-G_\omega),
+P_k=\sum_{i\le k}\mu_i,\qquad S_k=\sum_{i\le k}\mu_iG_i,\qquad P_0=S_0=0 .
 $$
-the minimum being over the $2^N$ subsets, and in particular
+Then
 $$
-\mathbb E_\nu[G]\ \ge\ e^{-r}\bigl(A-e^rB\bigr)\qquad\text{for all }\nu\in\mathcal B_r .
+\boxed{\ \inf_{\nu\in\mathcal B_r}\mathbb E_\nu[G]
+=\min_{0\le k\le N}\ \frac{A-B+(\lambda-1)S_k}{1+(\lambda-1)P_k}\ }
 $$
+the minimum running over the $N+1$ **ordered payoff prefixes** only, with the minimising index characterised by $G_k\le V_r\le G_{k+1}$ (taking $G_0=-\infty$, $G_{N+1}=+\infty$; if $G$ has repeated values, any split among equal values is optimal).
 
-*Proof.* In the coordinates of Theorem 2's proof, $\mathcal B_r$ corresponds to the box $[1,e^r]^\Omega$ together with $\max_\omega s_\omega=e^r$, and $\mathbb E_\nu[G]=N(s)/D(s)$ with $N(s)=A-B+(e^r-1)(a(S_s)-b(S_s))$, $D(s)=1+(e^r-1)\mu(S_s)$, where $S_s=\{\omega:s_\omega=e^r\}$ at a vertex. A ratio of affine functions with positive denominator attains its minimum over a polytope at a vertex (the level set $\{N-cD\le0\}$ is a half-space, so the least $c$ for which it contains the polytope is realised at a vertex), which gives the displayed minimum. For the bound, $N(s)\ge A-e^rB$ and $D(s)\le e^r$, and the numerator is positive whenever $r<\log(A/B)$. Composing with $G\mapsto-G$ gives the corresponding maximum. $\square$
+*Proof.* **The ball is a box.** As in Theorem 2, write $\nu=\mu s/\langle\mu,s\rangle$; then $\mathbb E_\nu[G]=f(s):=\langle\mu,sG\rangle/\langle\mu,s\rangle$, and $d_H(\mu,\nu)\le r$ iff $s\in[1,\lambda]^\Omega$ up to a scale that $f$ ignores.
 
-The subset formula is the exact answer and is cheap: $2^N$ terms, no optimisation. The closed bound $e^{-r}(A-e^rB)$ is exact at $r=0$ (value $A-B$, the nominal expectation) and at $r=\log(A/B)$ (value $0$, consistent with Theorem 2); in between it is conservative. Note also that the infimum is attained, since $\mathcal B_r$ is compact in the $s$-coordinates and the objective is continuous.
-
-**Corollary 7 (robust decision).** With a fixed action menu $A$ and $W(\mu)=\max_{a}\langle u_a,\mu\rangle$, action $a$ is optimal at every $\nu\in\mathcal B_r$ **iff**
+**Level sets are half-spaces.** For any $c$, since $\langle\mu,s\rangle>0$,
 $$
-r\le\min_{b\ne a}\ R_H(u_a-u_b;\mu),
+\{s:f(s)\le c\}=\bigl\{s:\langle\mu,s(G-c\mathbf 1)\rangle\le0\bigr\},
 $$
-with the convention that the minimum over the empty set is $+\infty$; and then $\lvert W(\nu)-W(\mu)\rvert\le(\max_a\lVert u_a\rVert_\infty)(e^r-1)$.
+so $f$ is quasilinear and its sublevel sets are convex cones.
 
-*Proof.* $a$ stays optimal iff $\langle u_a-u_b,\nu\rangle\ge0$ for all $b$ and all $\nu\in\mathcal B_r$. By Theorem 2 applied to $G=u_a-u_b$, every belief with $\mathbb E_\nu G<0$ satisfies $d_H(\mu,\nu)>R_H(G;\mu)$: the infimum defining $R_H$ is over the closed reversal region $\{\mathbb E_\nu G\le0\}$, and in the mixed-sign case it is attained on its boundary $\{\mathbb E_\nu G=0\}$, which is a tie and not a reversal. Hence $r\le R_H$ suffices; and for $r>R_H$ the strictly reversing beliefs, whose distances approach $R_H$ from above, meet $\mathcal B_r$, so $a$ is not optimal on all of it. The value bound is the triangle inequality for the maximum of linear functions plus $\lVert\mu-\nu\rVert_1\le e^{d_H}-1$ ([ProjectiveGeometry](ProjectiveGeometry.md) Proposition 5). $\square$
+**The minimiser is a payoff prefix, by the derivative.** Fix $s$ with $\langle\mu,s\rangle>0$ and differentiate the linear-fractional objective in one coordinate:
+$$
+\frac{\partial f}{\partial s_i}=\frac{\mu_i\bigl(G_i-f(s)\bigr)}{\langle\mu,s\rangle},\qquad
+\frac{\partial}{\partial s_i}\Bigl(\frac{\langle\mu,s(G-c\mathbf 1)\rangle}{\langle\mu,s\rangle}\Bigr)=\frac{\mu_i(G_i-c)}{\langle\mu,s\rangle}.
+$$
+So $f$ increases in $s_i$ exactly where $G_i>f(s)$ and decreases where $G_i<f(s)$; over the box $[1,\lambda]^\Omega$ the minimum therefore puts $s_i=\lambda$ wherever $G_i<c$ and $s_i=1$ wherever $G_i>c$ at the optimal level $c=V_r$, leaving only the coordinates with $G_i=V_r$ free. The free set is a set of equal payoffs, and moving $s_i$ inside it does not change $f$, so the value depends on the level set $\{G<V_r\}$ alone — after sorting, the prefix $\{1,\dots,k\}$ with $G_k\le V_r\le G_{k+1}$. Equivalently, minimising the linear form $\langle\mu,s(G-c\mathbf 1)\rangle$ over the box at $c=V_r$ has the same vertex. No subset other than a payoff prefix can be optimal, which is why the $2^N$ enumeration is unnecessary.
 
-The inequality is not strict at the boundary, and the difference matters: at $r=R_H$ the least favourable posterior is a tie, so the decision survives; one step beyond it, it does not. In particular a nominal tie, $R_H=0$, is robust only for $r=0$.
+**The value is the prefix minimum.** For the prefix $s^{(k)}$ ($\lambda$ on $1..k$, $1$ elsewhere), $\langle\mu,s^{(k)}\rangle=1+(\lambda-1)P_k$ and $\langle\mu,s^{(k)}G\rangle=A-B+(\lambda-1)S_k$, so $f(s^{(k)})$ is the $k$-th displayed ratio; every prefix is feasible, whence $V_r\le\min_kR_k$; and the minimiser is a prefix, whence $V_r\ge\min_kR_k$. Composing with $G\mapsto-G$ gives the corresponding maximum. $\square$
+
+The prefix formula is the exact answer and costs one sort and $N+1$ ratios. It also explains why the $2^N$ enumeration is unnecessary: the objective is linear-fractional, so its level sets are half-spaces and the extremal point of the box is a level set of $G$, not an arbitrary subset. Only where the prefix min is inconvenient is the closed bound below preferable, and that bound has a restricted range.
+
+**Corollary 6a (closed bound, and where it fails).** For $0\le r\le\log(A/B)$,
+$$
+V_r\ \ge\ e^{-r}\bigl(A-e^rB\bigr)\ \ge\ 0,
+$$
+with equality at $r=0$ (value $A-B$) and at $r=\log(A/B)$ (value $0$). For $r>\log(A/B)$ the displayed bound is **false**.
+
+*Proof.* Each prefix numerator is $N_k=A-B+(\lambda-1)S_k\ge A-\lambda B$, since $S_k\ge-B$, and each denominator is $D_k=1+(\lambda-1)P_k\le\lambda$. On the stated range $A-\lambda B\ge0$, so $N_k\ge A-\lambda B\ge0$ and $N_k/D_k\ge N_k/\lambda\ge(A-\lambda B)/\lambda$. Both steps need the numerator's sign: dividing a *negative* $N_k$ by the smaller denominator $D_k\le\lambda$ decreases it. Witness for the failure: $\mu=(\tfrac12,\tfrac12)$, $G=(3,-1)$, $A=\tfrac32$, $B=\tfrac12$, $r=2$; the prefix formula gives $V_2=-\tfrac{1.5-7.389\cdot0.5}{1+6.389\cdot0.5}=-0.52319$, while $e^{-2}(A-e^2B)=-0.29700>V_2$. $\square$
+
+**Worked check (Theorems 2 and 4).** For $\mu=(\tfrac12,\tfrac13,\tfrac16)$ and $G=(1,1,-2)$: $A=\tfrac56$, $B=\tfrac13$, so $R_H=\log\tfrac52\approx0.9163$; the least favourable posterior is $\nu^\ast\propto(\tfrac12,\tfrac13,\tfrac52\cdot\tfrac16)=(\tfrac12,\tfrac13,\tfrac5{12})\propto(\tfrac25,\tfrac4{15},\tfrac13)$, at which $\mathbb E_{\nu^\ast}[G]=\tfrac25+\tfrac4{15}-\tfrac23=0$ and $\nu^\ast/\mu=(\tfrac45,\tfrac45,2)$, a spread of $\tfrac52$. The uniform posterior is *not* least favourable: it also satisfies $\mathbb E[G]=0$, but $\nu/\mu=(2/3,1,2)$ has spread $3>\tfrac52$, so it lies strictly outside $\mathcal B_{\log(5/2)}$.
+
+**What Lean establishes, and what it does not.** `proofs/Figgie/Projective.lean` formalises the *unnormalised* arithmetic. `projective_lower_bound` proves $\sum_\omega\mu_\omega s_\omega G_\omega\ge A-\lambda B$ for $s\in[1,\lambda]^\Omega$; `projective_break_even` proves that the extremal factor attains $A-\lambda B$ exactly; `projective_robust_sign` proves the sign of that sum. The step to probabilities is formalised separately, and only under an explicit positive normaliser: `projValue_sign_iff` shows that when $\sum_\omega\mu_\omega s_\omega>0$ the sign of $\mathbb E_\nu[G]$ equals the sign of the numerator, and `projTilt_zero_normalised` shows that under the same hypothesis the extremal factor makes the *normalised* expectation zero when $rB=A$. Without that hypothesis the quotient is not a probability, which is why it is a hypothesis and not a side condition. What remains text-only is the metric identification $\log\lambda=R_H$, because Lean here has no real logarithm.
+
+**Corollary 7 (robust decision: weak versus strict optimality).** With a fixed action menu $A$ and $W(\mu)=\max_a\langle u_a,\mu\rangle$, put
+$$
+R_{\mathrm{val}}(a,\mu)=\min\bigl\{R_H(u_a-u_b;\mu):\ b\in A,\ u_b\ne u_a\bigr\},
+$$
+Assume $a$ is weakly optimal at the nominal belief $\mu$. Then:
+1. $a$ is *weakly* optimal at every $\nu\in\mathcal B_r$ **iff** $r\le R_{\mathrm{val}}(a,\mu)$.
+2. $a$ is *strictly* optimal at every $\nu\in\mathcal B_r$ **iff** no distinct label $b$ has $u_b=u_a$ and $r<R_{\mathrm{val}}(a,\mu)$.
+3. The value obeys $\lvert W(\nu)-W(\mu)\rvert\le(\max_a\lVert u_a\rVert_\infty)(e^r-1)$ for all $\nu\in\mathcal B_r$.
+
+*Proof.* Fix $b$ with $u_b\ne u_a$ and put $G=u_a-u_b$. By Theorem 2, $\{\nu:\mathbb E_\nu G<0\}$ is empty when $R_H(G;\mu)=+\infty$ and otherwise consists exactly of the beliefs at distance $>R_H(G;\mu)$ from $\mu$: the infimum in Definition 1 runs over the closed region $\{\mathbb E_\nu G\le0\}$ and is attained on its boundary $\{\mathbb E_\nu G=0\}$, which is a *tie*. Because $a$ is weakly optimal at $\mu$, every such rival has $\mathbb E_\mu G\ge0$; hence weak optimality on the ball holds iff $r\le R_H(G;\mu)$ for every payoff-distinct rival. Strict optimality also requires that no distinct label has identical payoff vector; subject to that, it holds throughout the ball iff $r<R_{\mathrm{val}}$. At a nominal tie the corresponding radius is zero, so the strict condition fails for every $r\ge0$. Payoff-identical rivals have $G\equiv0$, hence $\mathbb E_\nu G=0$ identically; they do not restrict weak optimality but do preclude strict optimality over labels. The value bound is Theorem 2(1) of [PerturbationTheory](PerturbationTheory.md) applied to the max-norm bound, with the belief displacement converted by $\lVert\nu-\mu\rVert_1\le e^r-1$ ([ProjectiveGeometry](ProjectiveGeometry.md) Proposition 5). $\square$
+
+Two distances are in play and must not be conflated. $R_H(G;\mu)$ is the distance from $\mu$ to the **tie** $\{\mathbb E_\nu G=0\}$ — the first belief at which the two actions are equally good. **Strict reversal** begins immediately beyond it and has no attained distance: its infimum is again $R_H$, approached but never reached, which is why weak optimality survives at $r=R_H$ and strict optimality does not. In particular a nominal tie, $R_H=0$, is weakly robust only for $r=0$, and a payoff-identical rival never restricts $r$ at all.
 
 ## 5. Action menus: contrasts, ties, labels and value
 
