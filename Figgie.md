@@ -42,6 +42,12 @@ The same share convention covers $G=0$ and $n=1$. An alternative objective, such
 
 Set $I$ to four or five seats, $S=\{S,C,H,D\}$, $N=40$, $h_i=40/n$, and take the distinct permutations of $(12,8,10,10)$ as the possible decks. The same-color involution exchanges spades with clubs and hearts with diamonds. The rule $g$ takes the mate of the long suit. Set $r=10$, $P=200$, and $a_i=P/n$. The starting balance before the first round's contribution is $350$. Use equal bonus shares, unit transactions, and a reset that clears the entire quote book on execution. The uniform deck prior and uniform labeled deal are the research opening model. The public descriptions give different Standard durations and leave some execution and credit details unresolved. Reduced finite windows, reset hazards and nonstandard capacities specify their own mechanisms. [Public rule details](RULES.md).
 
+## Restriction audit
+
+No general result in this document fixes the player count, the hand sizes, the goal total, the deck prior or the settlement constants. Each theorem states the part of the tuple it uses, and the [monograph audit](Advanced.md#the-audit-which-restrictions-were-removed) records every case in which a restriction was removed: `General.settle_general_conservation` for any seat list and share rule, `General.payoutGeneral` and `bonus_nonneg_iff` for any goal total and redemption vector, the opening recurrence for unequal capacities, and the Fourier and Möbius chapters for an arbitrary deck law. The official values of the [specialization above](#official-specialization) enter only where a theorem is instantiated.
+
+Two restrictions are provably necessary and are recorded as obstructions rather than as convenience hypotheses. A finite action set is what makes belief chambers polytopes: with a continuum of quantities and a nonlinear payoff the regions are curved semialgebraic sets. Convexity of the payoff is what makes [convex order](research/advanced/ConvexOrder.md) rank positions: the equal-split bonus is a step function of the holdings, and a mean-preserving spread can raise or lower its value. Every claim about the bonus must therefore be derived from the settlement formula directly, as in the pivotal and named-seller results, and cannot inherit a convex-order argument.
+
 ## Mathematical dependencies
 
 - [Opening law, marked coefficients and trading evidence](research/foundations/Inference.md#the-opening-posterior).
@@ -49,5 +55,6 @@ Set $I$ to four or five seats, $S=\{S,C,H,D\}$, $N=40$, $h_i=40/n$, and take the
 - [Finite signaling and full-table equilibrium](research/foundations/Equilibria.md#equilibrium-of-a-last-quote).
 - [Optimal strategy and choice of exact reduction](OptimalStrategy.md) and [strategy reference](Strategy.md).
 - [Scope, preservation and formal-verification record](Research.md#scope-and-formal-verification).
+- [Advanced monograph: ten chapters, their weakest hypotheses and their obstructions](Advanced.md).
 
 The Lean project verifies selected symbolic results using Lean 4.31.0 and its standard library. The umbrella module records the build entry point. [Lean umbrella](proofs/Figgie.lean).

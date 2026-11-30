@@ -21,3 +21,8 @@ import Figgie.Bargaining
 import Figgie.InformationValue
 import Figgie.Transport
 import Figgie.FourierSignals
+import Figgie.Sums
+import Figgie.General
+import Figgie.ConvexOrder
+import Figgie.Covariance
+import Figgie.Belief

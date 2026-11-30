@@ -55,7 +55,7 @@ Run **lake build** from the repository root. [The umbrella module](proofs/Figgie
 | [Opening](proofs/Figgie/Opening.lean) | Heterogeneous slot allocations with exact support and normalization, weighted recurrence and named quote moments. |
 | [Examples](proofs/Figgie/Examples.lean) | Worked positions and card bundles. |
 | [Equilibrium](proofs/Figgie/Equilibrium.lean) | Symbolic last-ask and fixed-fill price inequalities, with a parameterized settlement witness. |
-| [Benchmarks](proofs/Figgie/Benchmarks.lean) | Nonnegative regret for arbitrary finite weighted quote cells. |
+| [Benchmarks](proofs/Figgie/Benchmarks.lean) | Nonnegativity of joint quote-cell regret for any finite experiment and randomized decision rule; no bound on its size. |
 | [Sequence](proofs/Figgie/Sequence.lean) | Symbolic follow-up and survival thresholds with a computed continuation witness. |
 | [MarketReset](proofs/Figgie/MarketReset.lean) | Optimal timed resets, reposting, and exact hazard examples. |
 | [OrderFlow](proofs/Figgie/OrderFlow.lean) | Timing-based inference, probe thresholds, and the effect of seller repricing. |
@@ -69,5 +69,10 @@ Run **lake build** from the repository root. [The umbrella module](proofs/Figgie
 | [Reachability](proofs/Figgie/Reachability.lean) | Bounded integer allocation, mandatory-sale inequalities, sorted-prefix feasibility. |
 | [Bargaining](proofs/Figgie/Bargaining.lean) | Pooled-bid thresholds, allocation incentives, minimum payments, reset incentives. |
 | [InformationValue](proofs/Figgie/InformationValue.lean) | Positive-part identity and weighted binary signal refinement. |
-| [Transport](proofs/Figgie/Transport.lean) | Finite transport sensitivity certificate and sharp one-move loss. |
-| [FourierSignals](proofs/Figgie/FourierSignals.lean) | Exact value of a signed posterior margin and legal third-order pivotal rows. |
+| [Transport](proofs/Figgie/Transport.lean) | Linear bound on the total transport gain from a uniform per-move slope bound, a cancellation showing the bound is attained, and one computed payout witness. |
+| [FourierSignals](proofs/Figgie/FourierSignals.lean) | Signed posterior margin value and integrated binary signal variance, plus two computed parity witnesses. |
+| [Sums](proofs/Figgie/Sums.lean) | List sum algebra and dot-product linearity shared by the quantitative modules. |
+| [General](proofs/Figgie/General.lean) | Settlement conservation, payout and pivotal gain for arbitrary seats, capacities, goal totals, redemption vectors and share rules; prior-weighted average bounds. |
+| [ConvexOrder](proofs/Figgie/ConvexOrder.lean) | Call dominance at every strike plus equal means implies dominance for every convex piecewise-linear payoff, with the converse instantiation. |
+| [Covariance](proofs/Figgie/Covariance.lean) | Exact linear-tilt sensitivity: the tilted expectation moves by ε times the covariance and the tilted score by ε times the Fisher information. |
+| [Belief](proofs/Figgie/Belief.lean) | Bayes consistency as a martingale identity, and posterior normalization for arbitrary finite signal sets. |
