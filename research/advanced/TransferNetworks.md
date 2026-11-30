@@ -21,9 +21,9 @@ The previous version's condition, $\sum_{i\in S}z_i\le\sum_{i\in S}c_i$, is the 
 
 *Proof.* The node-arc incidence matrix of a directed graph is totally unimodular; adjoining the identity for $x\le u$ preserves total unimodularity; an integral right-hand side then yields integral vertices [Hoffman]. $\square$
 
-**Theorem 3 (cut certificate and duality).** Infeasibility is certified by a single set $S$ with $b(S)>u(\delta^+(S))$, and the certificate can be chosen as $\mathbf 1_S$; the minimum cut is the dual optimum of the flow problem.
+**Theorem 3 (cut certificate).** Infeasibility is certified by a single set $S$ with $b(S)>u(\delta^+(S))$ (Theorem 1), and the certificate can be taken as $\mathbf 1_S$; equivalently the minimum cut of the augmented network is a dual optimum of the flow problem.
 
-*Proof.* Farkas' lemma on $\{x\ge0,\ x\le u,\ \mathrm{div}\,x=b\}$ produces a dual vector $y$; total unimodularity of the dual system with integral $b,u$ gives an integral optimal dual, which is a cut indicator. $\square$
+*Proof.* Farkas' lemma applied to $\{x\ge0,\ x\le u,\ \operatorname{div}x=b\}$ produces a dual vector; by the max-flow min-cut theorem on the augmented network a dual optimum is attained at a cut, and by Theorem 1 that cut is violated exactly when the flow is infeasible. $\square$
 
 **Theorem 4 (what integrality does not survive).** Theorems 2–3 concern a *fixed* right-hand side and a *linear* objective. They fail for
 
@@ -40,7 +40,7 @@ $$
 
 *Proof.* The receiver is a single node, so every binding cut of Theorem 1 is $\{i\}$ (supply) or the cash side (budget); both are necessary and jointly sufficient because receipts are free. $\square$
 
-Since $G\le10$ and a rival's holdings are bounded by $G$, the target involves at most seven purchases; the supply term, not the budget term, binds in the opening.
+Since $G\le10$ and $K_i\ge0$, the target involves at most ten purchases, so the constraint set of Theorem 5 is small; whether the supply or the budget term binds depends on $(H,p,S)$, and at the canonical scale ($H=200$, $p=20$) the budget allows ten cards, the largest possible purchase, so it is slack whenever any rival sells.
 
 **Theorem 6 (minimum expenditure).** Let rivals post reserve prices $p_1\le\dots\le p_M$, one per card. The minimum expenditure to acquire $d$ cards is $\sum_{k\le d}p_k$, attained by buying the $d$ cheapest; the function is convex and piecewise linear in $d$ with nondecreasing slopes $p_d$.
 
@@ -74,13 +74,13 @@ If $S$ is continuous and strictly increasing and $A$ continuous and strictly dec
 
 ## 4. The bonus is not a flow objective
 
-**Obstruction 9 (non-concavity).** Take the admissible configuration $G=8$, $r=10$, $B=120$: seat $1$ holds $1$ goal card, rivals hold $3,2,2$ (sum $8$), every rival card is offered at price $p$. The rivals' maximum is $3$, so seat $1$ wins outright from $K_1=4$. Its settlement value after buying $d$ cards is
+**Obstruction 9 (non-concavity).** Take the admissible configuration $G=8$, $r=10$, $B=120$: seat $1$ holds $1$ goal card, rivals hold $3,2,2$ (sum $8$), every rival card is offered at price $p$. The rivals' maximum is $3$, so seat $1$ wins outright only from $K_1=4$ and ties at $K_1=3$. With $h=1+d$ its settlement value is
 $$
-V(d)=10(1+d)+120\,\mathbf 1\{d\ge3\},
+V(d)=\begin{cases}10h,&h\le2,\\ 10h+60,&h=3,\\ 10h+120,&h\ge4,\end{cases}
 $$
-so $V(2)=30$ and $V(3)=160$: the third card is worth $130$, while the first two are worth $10$ each. The increments are $10,10,130$, so $V$ is not concave, no concave-programming relaxation applies, and the purchase rule is a threshold: buy three cards iff $160-3p>30-2p$, i.e. iff $p<130$; buy the first two only if $p<10$. The problem is a discrete knapsack, not a flow.
+so $V(0)=10$, $V(1)=20$, $V(2)=30+60=90$, $V(3)=40+120=160$: the increments are $10,70,70$, they *increase*, and $V$ is not concave. No concave-programming relaxation applies and the purchase rule is a threshold with a gap: buying three is optimal iff $160-3p\ge\max\{10,\,20-p,\,90-2p\}$, i.e.\ iff $p\le50$, and for $p>50$ nothing is bought — the seat never buys exactly one or two cards. The problem is a discrete knapsack, not a flow.
 
-With a tie the jump is half the bonus. Take $G=10$, $B=100$, seat $1$ holding $3$ and one rival holding $3$ (others $2,2$): at $K_1=3$ the seat ties and receives $30+50$; at $K_1=4$ it wins and receives $40+100$. The marginal value of the fourth card is $10+\tfrac12\cdot100=60$, not the whole bonus. The previous version's example used $G=2$, which is not an admissible goal total, and overstated the marginal value by a factor of two.
+With a tie the jump is half the pool. Take $G=10$, $B=100$, seat $1$ holding $3$ and one rival holding $3$ (others $2,2$): at $K_1=3$ the seat ties and receives $30+50$; at $K_1=4$ it wins and receives $40+100$. The marginal value of the fourth card is $10+\tfrac12\cdot100=60$, not the whole bonus. The previous version's example used $G=2$, which is not an admissible goal total, and omitted the half-pool the seat already collects at the tie, overstating the third card's marginal value as $130$ instead of $70$.
 
 **Obstruction 10 (leader constraints and timing).** If the seat bids before rivals' asks are revealed, the feasible set is a projection of the flow polytope and Theorem 2 does not apply; if a card bought at one reset cannot be resold before settlement, the time-expanded network is still a network only while every capacity is linear in time — "one trade per reset" or "no short sale" is a knapsack-type restriction and breaks total unimodularity as in Theorem 4(1).
 

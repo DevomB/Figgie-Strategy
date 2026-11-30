@@ -2,7 +2,9 @@
 
 [Canonical parameters, admissibility and settlement](../../Figgie.md).
 
-[Robust duality](RobustDuality.md) computed the robust value on an entropic ball and the critical radius for a binary payoff. This chapter supplies the geometry behind both: the *information projection* onto the sets that a trade must survive, its exact duality, and the thresholds that follow. The objects are general — a finite $\Omega$, a reference law $P$ with full support, and a payoff $G$ — so the results apply to any position in the canonical model, to a bundle of positions, and to the ambiguity about the deck and about the opponents' allocations jointly.
+[Robust duality](RobustDuality.md) computed the robust value on an entropic ball and the critical radius for a binary payoff. This chapter supplies the geometry behind both: the *information projection* onto the sets a trade must survive, its exact duality, and the thresholds that follow. The objects are general — a finite $\Omega$, a reference law $P$ with full support, and a payoff $G$ — so the results apply to any position in the canonical model, to a bundle of positions, and to ambiguity about the deck and about the opponents' allocations jointly.
+
+Throughout, $G:\Omega\to\mathbb R$ is a net transaction payoff, $m=\min_\omega G_\omega$, $M=\max_\omega G_\omega$, and $P$ has full support on the finite set $\Omega$. All infima are over probability laws $Q$ on $\Omega$; a law with $D(Q\|P)<\infty$ is automatically absolutely continuous with respect to $P$, which on a finite full-support $P$ means nothing more than $Q\ll P$, and the divergences are finite sums.
 
 ## 1. Information projections
 
@@ -13,87 +15,129 @@ $$
 D(Q\|P)=D(Q\|Q_\lambda)+D(Q_\lambda\|P).
 $$
 
-*Proof.* Write $\log\frac{dQ}{dP}=\log\frac{dQ}{dQ_\lambda}+\lambda\varphi-\log\mathbb E_Pe^{\lambda\varphi}$ and take $\mathbb E_Q$: $\mathbb E_Q[\varphi]=c=\mathbb E_{Q_\lambda}[\varphi]$ by construction, so the middle terms agree and the identity holds with both summands nonnegative. Uniqueness follows because $D(Q\|P)=D(Q_\lambda\|P)$ forces $D(Q\|Q_\lambda)=0$, i.e. $Q=Q_\lambda$. $\square$
+*Proof.* Write $\log\frac{dQ}{dP}=\log\frac{dQ}{dQ_\lambda}+\lambda\varphi-\log\mathbb E_Pe^{\lambda\varphi}$ and take $\mathbb E_Q$: $\mathbb E_Q[\varphi]=c=\mathbb E_{Q_\lambda}[\varphi]$ by construction, so the middle terms agree and the identity holds with both summands nonnegative. Uniqueness follows because $D(Q\|P)=D(Q_\lambda\|P)$ forces $D(Q\|Q_\lambda)=0$, i.e.\ $Q=Q_\lambda$. $\square$
 
-The identity is the Pythagorean theorem of information geometry, and it is exact — not an expansion. Its content for pricing is that the *worst* law in a family is the tilt, and every other member of the family is strictly farther from the prior.
+The identity is the Pythagorean theorem of information geometry and it is exact, not an expansion.
 
-**Theorem 2 (I-projection onto a half-space).** Let $\mathcal H=\{Q:\mathbb E_Q[G]\le0\}$. If $\mathbb E_P[G]\le0$ then the projection is $P$ itself. Otherwise the projection lies on the boundary $\mathbb E_Q[G]=0$ and equals $Q_{\lambda^\ast}\propto Pe^{-\lambda^\ast G}$ where $\lambda^\ast>0$ is the unique solution of
+## 2. The complete piecewise characterisation of the break-even radius
+
+**Definition 2.**
 $$
-\mathbb E_{Q_{\lambda^\ast}}[G]=0 .
+\rho^\ast(G)=\inf\bigl\{D(Q\|P):\ \mathbb E_Q[G]\le0\bigr\}\in[0,+\infty].
 $$
 
-*Proof.* The set $\mathcal H$ is a closed convex polytope slice of the simplex and $D(\cdot\|P)$ is strictly convex with compact sublevel sets, so the minimiser is unique. If $P\notin\mathcal H$ the minimiser cannot be interior to $\mathcal H$, so the constraint is active. The KKT condition is $\log(Q/P)+1+\lambda G+\nu=0$, i.e. $Q\propto Pe^{-\lambda G}$ with $\lambda\ge0$, and $\lambda=0$ is excluded by infeasibility. Uniqueness of $\lambda^\ast$ follows from strict monotonicity of $\lambda\mapsto\mathbb E_{Q_\lambda}[G]$. $\square$
-
-## 2. The exact break-even radius
-
-**Theorem 3 (break-even radius, primal–dual).** Define
+**Theorem 3 (four regimes, exact).** With $m=\min_\omega G_\omega$,
 $$
-\rho^\ast(G)=\min\{D(Q\|P):\ \mathbb E_Q[G]\le0\}.
+\boxed{
+\rho^\ast(G)=
+\begin{cases}
+0, & \mathbb E_P[G]\le0,\\[2pt]
++\infty, & m>0,\\[2pt]
+-\log P(G=0), & m=0,\ \mathbb E_P[G]>0,\\[4pt]
+-\log\mathbb E_P\bigl[e^{-\lambda^\ast G}\bigr], & m<0,\ \mathbb E_P[G]>0,
+\end{cases}}
 $$
-Then
+where in the last case $\lambda^\ast>0$ is the unique solution of $\mathbb E_P\bigl[Ge^{-\lambda^\ast G}\bigr]=0$, equivalently of $\mathbb E_{Q_{\lambda^\ast}}[G]=0$ for $Q_{\lambda^\ast}\propto Pe^{-\lambda^\ast G}$.
+
+*Proof.*
+
+*Regime 1.* $Q=P$ is feasible with $D(P\|P)=0$, so $\rho^\ast=0$.
+
+*Regime 2.* If $m>0$ then $\mathbb E_Q[G]\ge m>0$ for every law $Q$ on $\Omega$, feasible set empty, infimum $+\infty$.
+
+*Regime 3.* If $m=0$ and $\mathbb E_P[G]>0$, feasibility of $Q$ with $Q\ll P$ forces $Q(G<0)=0$, hence $Q$ supported on $\{G=0\}$; the divergence is minimised on that face by $Q=P(\cdot\mid G=0)$, with value $-\log P(G=0)$ by Theorem 1 applied to the linear family of laws on the face.
+
+*Regime 4.* Here $P(G<0)>0$ and $P(G>0)>0$ with $\mathbb E_PG>0$. The function $\Lambda(\lambda)=\log\mathbb E_P[e^{-\lambda G}]$ is $C^\infty$ on $[0,\infty)$ (finite because $\Omega$ is finite), with $\Lambda(0)=0$, $\Lambda'(0)=-\mathbb E_PG<0$, and $\Lambda''(\lambda)=\operatorname{Var}_{Q_\lambda}(G)>0$ for every $\lambda$, since $G$ is nonconstant under $Q_\lambda$; moreover $\Lambda'(\lambda)=-\mathbb E_{Q_\lambda}G\to-m>0$ as $\lambda\to\infty$, because $Q_\lambda$ concentrates on the level set $\{G=m\}$ on which $P$ has positive mass. Hence $\Lambda'$ is continuous and strictly increasing from a negative value to a positive one, so there is a unique $\lambda^\ast>0$ with $\Lambda'(\lambda^\ast)=0$, i.e.\ $\mathbb E_{Q_{\lambda^\ast}}[G]=0$. The value: $D(Q_{\lambda^\ast}\|P)=-\lambda^\ast\mathbb E_{Q_{\lambda^\ast}}G-\Lambda(\lambda^\ast)=-\Lambda(\lambda^\ast)$ by the Gibbs identity; and $\sup_{\lambda\ge0}-\Lambda(\lambda)=-\Lambda(\lambda^\ast)=-\log\mathbb E_P[e^{-\lambda^\ast G}]$ because $\Lambda$ is convex with minimum at $\lambda^\ast$. Optimality of $Q_{\lambda^\ast}$ over $\{Q:\mathbb E_QG\le0\}$ is the KKT argument of Theorem 4. $\square$
+
+**Theorem 4 (primal–dual and the correct scope of strong duality).** For every $G$,
 $$
-\rho^\ast(G)=\sup_{\lambda\ge0}\Bigl\{-\log\mathbb E_P\bigl[e^{-\lambda G}\bigr]\Bigr\},
+\rho^\ast(G)\ \ge\ \sup_{\lambda\ge0}\Bigl\{-\log\mathbb E_P\bigl[e^{-\lambda G}\bigr]\Bigr\}\qquad\text{(weak duality, always)},
 $$
-and the supremum is attained at $\lambda^\ast$ of Theorem 2, with $\rho^\ast(G)=D(Q_{\lambda^\ast}\|P)$.
-Moreover $\rho^\ast(G)>0$ iff $\mathbb E_P[G]>0$, $\rho^\ast=\infty$ iff $P(G>0)=1$, and
+with equality in regimes 1 and 4 of Theorem 3; in regime 2 both sides are $+\infty$; in regime 3 the supremum equals $-\log P(G=0)$ but is **not attained** at any finite $\lambda$, being approached as $\lambda\to\infty$.
 
-- **scale invariance:** $\rho^\ast(tG)=\rho^\ast(G)$ for every $t>0$;
-- **strike monotonicity:** $\rho^\ast(G-\theta)$ is nonincreasing in $\theta$, with equality to $0$ once $\mathbb E_P[G]\le\theta$.
+*Proof.* Weak duality is $\inf_Q\sup_{\lambda\ge0}\{D(Q\|P)+\lambda\mathbb E_QG\}\ge\sup_{\lambda\ge0}\inf_Q\{D(Q\|P)+\lambda\mathbb E_QG\}$, and the inner infimum is $-\log\mathbb E_Pe^{-\lambda G}$ by [RobustDuality](RobustDuality.md) Theorem 3. In regime 4 the pair $(Q_{\lambda^\ast},\lambda^\ast)$ satisfies the KKT conditions — feasibility $\mathbb E_{Q_{\lambda^\ast}}G=0$, multiplier $\lambda^\ast\ge0$, and stationarity of $D(\cdot\|P)+\lambda^\ast\mathbb E_\cdot G$ at $Q_{\lambda^\ast}$ because $\log(Q_{\lambda^\ast}/P)=-\lambda^\ast G-\Lambda(\lambda^\ast)$ — so there is no duality gap. Regime 3: the set $\{Q:\mathbb E_QG\le0\}$ is the face $\{Q:Q(G<0)=0\}$ of the simplex, which has empty interior in $\Delta$; Slater's condition fails. The supremum is $\sup_\lambda-\log\mathbb E_Pe^{-\lambda G}\to-\log P(G=0)$, not attained.
 
-*Proof.* Lagrangian duality for the convex program in Theorem 2: for $\lambda\ge0$, $\min_Q\{D(Q\|P)+\lambda\mathbb E_Q[G]\}=-\log\mathbb E_Pe^{-\lambda G}$ by Theorem 1 of [RobustDuality](RobustDuality.md) with $f=-\lambda G$; the minimax value is the supremum over $\lambda$ of that expression, and at $\lambda^\ast$ it equals $D(Q_{\lambda^\ast}\|P)$ by Theorem 1. Scale invariance holds because $\{Q:\mathbb E_Q[tG]\le0\}=\{Q:\mathbb E_Q[G]\le0\}$ and the divergence does not involve $G$. Strike monotonicity holds because the feasible set $\{\mathbb E_QG\le\theta\}$ grows with $\theta$. $\square$
+*Explicit witness for the non-attainment.* $\Omega=\{1,2\}$, $G=(0,1)$, $P=(\tfrac12,\tfrac12)$. Then $m=0$, $\mathbb E_PG=\tfrac12>0$, and $Q_\lambda=(\tfrac{1}{1+e^{-\lambda}},\tfrac{e^{-\lambda}}{1+e^{-\lambda}})$ has $\mathbb E_{Q_\lambda}G=\tfrac{e^{-\lambda}}{1+e^{-\lambda}}>0$ for every finite $\lambda$: no finite tilt satisfies the constraint, and $\rho^\ast=\log2$ is the limiting value. $\square$
 
-The scale-invariance is worth stating separately, because it is the exact sense in which the robustness of a trade depends on its *odds* and not on its size: doubling every payoff leaves the required ambiguity budget unchanged. Combined with the translation statement, it says that the only thing that matters is where the price sits relative to the two outcomes.
+Regime 3 is exactly the boundary regime in which a finite exponential tilt does not exist, and asserting attainment there — as an earlier version of this chapter did — is an error about the geometry of a face of the simplex rather than a small technicality.
 
-**Theorem 4 (binary trade, exact and interpretable).** Let a position have gain $G\in\{v_H-p,\,-(p-v_L)\}$ with $v_H>p>v_L$, prior win probability $q=\mathbb P(G=v_H-p)$. Then the break-even posterior is the price's position between the two values,
+**Corollary 5 (invariance and monotonicity).** For every $t>0$,
+$$
+\rho^\ast(tG)=\rho^\ast(G)\qquad\text{(scale invariance)},
+$$
+and for every $\theta$, $\rho^\ast(G-\theta)$ is nonincreasing in $\theta$, equal to $0$ once $\theta\ge\mathbb E_PG$.
+
+*Proof.* $\{\mathbb E_Q[tG]\le0\}=\{\mathbb E_Q[G]\le0\}$ for $t>0$, and the divergence does not involve $G$. The feasible set $\{\mathbb E_QG\le\theta\}$ increases with $\theta$. $\square$
+
+Scale invariance is the exact sense in which robustness depends on the trade's *odds*, not its size: doubling every payoff leaves the required ambiguity budget unchanged.
+
+**Theorem 6 (binary trade, exact).** Let a position have gain $g=v_H-p>0$ and loss $c=p-v_L>0$ with $v_H>p>v_L$, and prior win probability $q=\mathbb P(G=g)$. Then
 $$
 q_{\mathrm{be}}=\frac{c}{g+c}=\frac{p-v_L}{v_H-v_L},
-$$
-where $g=v_H-p$ and $c=p-v_L$, and
-$$
+\qquad
 \rho^\ast=D(q_{\mathrm{be}}\|q)=q_{\mathrm{be}}\log\frac{q_{\mathrm{be}}}{q}+(1-q_{\mathrm{be}})\log\frac{1-q_{\mathrm{be}}}{1-q},
 $$
-finite and positive iff $q>q_{\mathrm{be}}$.
+finite and positive iff $q>q_{\mathrm{be}}$, and $0$ otherwise.
 
-*Proof.* On a two-point space $Q$ is determined by $q'=Q(G=g)$; $\mathbb E_QG=q'(g+c)-c$; the constraint is $q'\le c/(g+c)$; $D(q'\|q)$ is strictly convex with minimum at $q'=q$, so the constrained minimiser is $q_{\mathrm{be}}$ when $q>q_{\mathrm{be}}$. $\square$
+*Proof.* On a two-point space $Q$ is determined by $q'=Q(G=g)$, $\mathbb E_QG=q'(g+c)-c$, the constraint is $q'\le q_{\mathrm{be}}$, $D(q'\|q)$ is strictly convex with minimum at $q'=q$; the constrained minimiser is $q_{\mathrm{be}}$ when $q>q_{\mathrm{be}}$ and $q$ otherwise. $\square$
 
-*Worked instance.* $g=10$, $c=100$, $q=0.95$: $q_{\mathrm{be}}=100/110$, $\rho^\ast\approx0.01433$ — the same number [RobustDuality](RobustDuality.md) obtained from the dual, and the dual supremum here is attained at $\lambda^\ast\approx5.84\times10^{-3}$ with tilt $0.90905$ against the target $0.90909$, confirming Theorem 3 numerically.
+*Worked instance.* $g=10$, $c=100$, $q=0.95$: $q_{\mathrm{be}}=\tfrac{100}{110}=0.90909$, $\rho^\ast=0.014334$. The tilt parameter is $\lambda^\ast=\tfrac{1}{110}\log 1.9=5.8353\times10^{-3}$, the tilted high-state mass is $0.909078$, and $-\log\mathbb E_P[e^{-\lambda^\ast G}]=0.014334$ — the dual of Theorem 4 evaluated directly.
 
 *Same odds, ten times the size.* $g=100$, $c=1000$, $q=0.95$ gives the identical $\rho^\ast$: scale invariance is not an approximation.
 
 ## 3. Several constraints at once
 
-When the position must survive ambiguity about two coordinates — the deck composition and the opponents' allocation — the admissible set is an intersection of half-spaces, $\mathcal H_1\cap\mathcal H_2$ with $\mathcal H_k=\{Q:\mathbb E_Q[G_k]\le0\}$, and the projection is a tilt by a *vector* of multipliers.
+When the position must survive ambiguity about two coordinates — the deck composition and the opponents' allocation — the admissible set is an intersection of half-spaces $\mathcal H=\bigcap_{k=1}^K\mathcal H_k$, $\mathcal H_k=\{Q:\mathbb E_Q[G_k]\le0\}$. This is a genuinely multivariate constraint system: $K$ distinct linear functionals, $K$ multipliers, and feasibility requires that the $K$-dimensional tilt program be consistent. A *single* constraint $\mathbb E_Q[G]\le0$, by contrast, is one linear functional on $\mathbb R^{\lvert\Omega\rvert}$ however large $\Omega$ is: one multiplier, one parameter to solve for. The distinction is the reason Theorem 3 has closed forms while Theorem 7 does not.
 
-**Theorem 5 (multi-constraint threshold).** Let $\mathcal H=\bigcap_{k=1}^{K}\mathcal H_k$ and suppose $\mathbb E_P[G_k]>0$ for at least one $k$. Then
+**Theorem 7 (multi-constraint threshold).** Suppose $\mathcal H\neq\varnothing$ and let $Q^\ast$ be the projection of $P$ onto $\mathcal H$ (unique, by strict convexity on the compact simplex). Then
 $$
-\rho^\ast=\min\Bigl\{D(Q\|P):\ Q\in\mathcal H\Bigr\}=\sup_{\lambda\in\mathbb R_{\ge0}^K}\Bigl\{-\log\mathbb E_P\Bigl[e^{-\sum_k\lambda_kG_k}\Bigr]\Bigr\},
+\rho^\ast=\min_{Q\in\mathcal H}D(Q\|P)=\sup_{\lambda\in\mathbb R_{\ge0}^K}\Bigl\{-\log\mathbb E_P\Bigl[e^{-\sum_k\lambda_kG_k}\Bigr]\Bigr\},
 $$
-the supremum is attained, the projection is $Q_{\lambda^\ast}\propto P\exp(-\sum_k\lambda_k^\ast G_k)$, and $\lambda_k^\ast>0$ exactly for the constraints that are active at the projection.
+the supremum is attained at a multiplier $\lambda^\ast$, and $Q^\ast\propto P\exp(-\sum_k\lambda_k^\ast G_k)$. Moreover
+$$
+\lambda_k^\ast>0\ \Longrightarrow\ \mathbb E_{Q^\ast}[G_k]=0\qquad(\text{complementary slackness}),
+$$
+while the converse fails: a constraint may be active at $Q^\ast$ with $\lambda_k^\ast=0$.
+*Proof.* Convexity, Slater's condition when $\mathcal H$ has nonempty interior in $\Delta$, and the KKT theorem give the multiplier and the form of $Q^\ast$; complementary slackness is the sign condition $\lambda_k^\ast\mathbb E_{Q^\ast}G_k=0$ with $\lambda_k^\ast\ge0$ and $\mathbb E_{Q^\ast}G_k\le0$, which forces $\lambda_k^\ast>0\Rightarrow\mathbb E_{Q^\ast}G_k=0$ only. The failure of the converse is structural: if $G_2=2G_1$ then the second constraint is implied by the first, both are active at the projection whenever $\mathbb E_{Q^\ast}G_1=0$, and the pair $(\lambda_1^\ast,\lambda_2^\ast)$ can be chosen with $\lambda_2^\ast=0$. $\square$
 
-*Proof.* The same Lagrangian computation componentwise; complementary slackness gives the support statement; compactness of the simplex and strict convexity of the divergence give attainment and uniqueness. $\square$
+**Proposition 8 (how the multi-constraint radius compares).**
 
-There is no closed form in general, and the multi-constraint radius is *not* the maximum of the single-constraint radii: each constraint can be satisfied by tilting along a different direction, and the tilt that satisfies both is generally more expensive than either alone but cheaper than the sum. The exact value is read off the dual, which is a concave maximisation in $K$ variables — the practical algorithm for the [market inference](../foundations/Inference.md) posteriors of the canonical model.
+1. $\rho^\ast(G_1,\dots,G_K)\ge\max_k\rho^\ast(G_k)$, because $\mathcal H\subseteq\mathcal H_k$ for every $k$, and the inequality can be strict.
+2. There is **no** upper bound of the form $\rho^\ast(G_1,\dots,G_K)\le\sum_k\rho^\ast(G_k)$, and none of the form $C\max_k\rho^\ast(G_k)$ with $C=2$ either: an intersection of half-spaces can be far more expensive than any single one.
+
+*Proof of (1) with a strict witness.* $P$ uniform on $\{1,2,3\}$, $G_1=(2,-1,0)$, $G_2=(2,0,-1)$. Each single constraint gives $\lambda^\ast=\tfrac13\log2$ and $\rho^\ast(G_k)=0.0373968$ (Theorem 3, regime 4). The joint constraint set forces $\mathbb E_QG_1\le0$ and $\mathbb E_QG_2\le0$; by symmetry the projection is a tilt in the direction $G_1+G_2=(4,-1,-1)$, and $\rho^\ast(G_1,G_2)=\rho^\ast((4,-1,-1))=0.0436921$, larger than $0.0373968$.
+
+*Proof of (2): counterexample.* $P$ uniform on $\{1,2,3\}$, $G_1=(1,0,0)$, $G_2=(0,0,1)$. Each is in regime 3 ($m=0$, $\mathbb E_PG_k=\tfrac13>0$), so $\rho^\ast(G_k)=-\log\tfrac23=0.405465$ and the sum is $0.810930$. The joint constraint requires $Q_1=0$ and $Q_3=0$, so $Q=\delta_2$ and $\rho^\ast(G_1,G_2)=\log3=1.098612$: the joint radius exceeds the sum. Perturbing to $G_1=(1,-a,0)$, $G_2=(0,-a,1)$ with $a=0.1$ keeps the intersection with nonempty interior (Slater holds, so the dual is exact) and gives singles $0.241591$ each and joint $0.532527>0.483182=2\times0.241591$: the failure is not an artifact of a boundary constraint set. Both the singles and the joint value are computed from the closed form of Theorem 3 and the two-dimensional dual of Theorem 7 respectively, agreeing to $10^{-12}$. $\square$
 
 ## 4. Relation to the other geometries
-
-Three distances from a belief to a decision set appear in this monograph, and they answer different questions.
 
 | distance | to the break-even set | what it measures | where |
 |---|---|---|---|
 | Kullback–Leibler | $\rho^\ast(G)$ | ambiguity budget that destroys a trade | here, [RobustDuality](RobustDuality.md) |
-| Hilbert projective | $\inf_{H}d_H(\mu,\cdot)$ | multiplicative belief error that flips a decision | [ProjectiveGeometry](ProjectiveGeometry.md), [DecisionBoundaryGeometry](DecisionBoundaryGeometry.md) |
-| Euclidean in the simplex | $\lvert\langle\Delta u,\mu\rangle\rvert/\lVert\widetilde{\Delta u}\rVert_2$ | additive belief error that ties two actions | [PolyhedralStrategy](PolyhedralStrategy.md) |
+| Hilbert projective | $\log(A/B)$ | multiplicative likelihood distortion that destroys a trade, exactly | [DecisionRobustness](DecisionRobustness.md) |
+| total variation | $\langle G,\mu\rangle_+/\operatorname{osc}(G)$ | mass of probability that must be moved | [DecisionRobustness](DecisionRobustness.md) Proposition 11 |
+| Euclidean in the simplex | $\langle G,\mu\rangle_+/\lVert G-\bar G\mathbf 1\rVert_2$, subject to feasibility | additive belief error that ties the trade | [PolyhedralStrategy](PolyhedralStrategy.md) |
 
-They are not interchangeable and they do not order one another. KL and $d_H$ are both exponential-family geometries but with different duals — KL is the Bregman geometry of the log-partition function, $d_H$ the Finsler geometry of the cone — and the Euclidean distance inside the simplex is the one a *sampling* error has.
+They are not interchangeable and none orders another. KL is the Bregman geometry of the log-partition function; $d_H$ is the Finsler geometry of the cone; TV is the geometry of mass transport without a cost; the Euclidean one is the geometry of sampling error.
 
-**Theorem 6 (local proportionality to the Fisher information).** On the tangent space of the simplex at an interior $\mu$, let $\lambda_{\min},\lambda_{\max}$ be the extreme eigenvalues of the Fisher information $I(\mu)$. Then the KL ball of radius $\rho$ has Euclidean radius $\sqrt{2\rho/\lambda_{\max}}+O(\rho)$ in the most expensive direction and $\sqrt{2\rho/\lambda_{\min}}+O(\rho)$ in the cheapest, and no single constant converts one distance into the other.
+**Theorem 9 (local proportionality to the Fisher information).** On the tangent space of the simplex at an interior $\mu$, let $\lambda_{\min},\lambda_{\max}$ be the extreme eigenvalues of the Fisher information $I(\mu)$. Then the KL ball of radius $\rho$ has Euclidean radius $\sqrt{2\rho/\lambda_{\max}}+O(\rho)$ in the most expensive direction and $\sqrt{2\rho/\lambda_{\min}}+O(\rho)$ in the cheapest, and no single constant converts one distance into the other.
 
 *Proof.* For a unit tangent vector $v$, $D(\mu+\epsilon v\|\mu)=\tfrac12\epsilon^2v^\top I(\mu)v+O(\epsilon^3)$; choose $\epsilon$ so that the leading term equals $\rho$ and optimise over $v$. $\square$
 
-The quadratic relation is why the [Fisher–Rao](FisherRao.md) metric and the entropic radius are locally proportional, and why neither is proportional to the Hilbert distance: $d_H$ grows linearly in the log-odds, KL quadratically in the probability difference.
+**Corollary 10 (convexity of the robust value versus the robustness discount).** For a payoff $G$ and radius $\rho\ge0$,
+$$
+V(\rho)=\inf_{D(Q\|P)\le\rho}\mathbb E_Q[G]
+$$
+is concave and nonincreasing in $\rho$, with $V(0)=\mathbb E_PG$ and $V(\rho)\to m$ as $\rho\to\infty$; the *discount* $V(0)-V(\rho)$ is concave, nondecreasing, and its derivative at $\rho=0^+$ is $-\lambda_0$ where $\lambda_0$ is the multiplier of the constraint $\mathbb E_QG=\mathbb E_PG$ (i.e.\ the local price of ambiguity). Writing the robust value as "convex in the radius" is a sign error: the value is the infimum of linear functions of $\rho$ in the dual, hence concave.
 
-## 5. Limits
+*Proof.* $V(\rho)=\sup_{\lambda\ge0}\{-\lambda\rho-\log\mathbb E_Pe^{-\lambda G}\}$ by [RobustDuality](RobustDuality.md) Theorem 3, a supremum of affine functions of $\rho$, hence concave; monotonicity because the ball grows; the limit because $\rho\to\infty$ admits every $Q\ll P$ and $\mathbb E_QG\ge m$. The derivative statement is Danskin applied to the dual at $\rho=0$. $\square$
 
-Theorem 3 needs $\mathbb E_P[e^{-\lambda G}]<\infty$ for some $\lambda>0$; without it the dual expresses $\rho^\ast=\infty$ and every positive radius destroys the trade, which is the heavy-tail collapse of [RobustDuality](RobustDuality.md) Theorem 11. Theorem 4 needs two outcomes; with three or more the break-even set is a polytope and the projection is a multi-constraint problem of Theorem 5. And every statement here is about *ambiguity over laws*, not about *strategic* behaviour: a rival who moves in response to the trade is not captured by a set of priors, and the correct object there is the equilibrium correspondence of [PolicySensitivity](PolicySensitivity.md).
+## 5. Limits, honestly stated
+
+On a finite $\Omega$ the moment generating function $\mathbb E_Pe^{-\lambda G}$ is finite for every $\lambda$, so the "heavy tail" obstruction of [RobustDuality](RobustDuality.md) cannot arise here: it requires an infinite state space on which $G$ is unbounded below, and in that extension the correct hypothesis for Theorem 4 is that $\Lambda(\lambda)<\infty$ for some $\lambda>0$ — a condition that fails for every $\lambda>0$ exactly when the left tail is heavier than exponential, in which case only weak duality survives and $\rho^\ast$ may be finite with the dual infinite.
+
+Theorem 6 needs two outcomes; with three or more the break-even set is a polytope and the projection is the single-constraint problem of Theorem 3 (regime 4) with $m<0$, which is still closed-form in $\lambda^\ast$ but not in elementary functions of the payoffs.
+
+Every statement here is about *ambiguity over laws*, not about *strategic* behaviour: a rival who moves in response to the trade is not captured by a set of priors, and the correct object there is the equilibrium correspondence of [PolicySensitivity](PolicySensitivity.md) §6.
 
 [Csiszár, $I$-divergence geometry of probability distributions and minimization problems](https://doi.org/10.1214/aop/1176996454) · [Ben-Tal and Nemirovski, Robust convex optimization](https://doi.org/10.1287/moor.23.4.769) · [Lam, Robust sensitivity analysis for stochastic systems](https://doi.org/10.1287/moor.2015.0747).

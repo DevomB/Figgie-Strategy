@@ -136,7 +136,7 @@ Consequently the speed is **not** constant unless $I$ is constant; for Bernoulli
 $$
 s(t)=2\arcsin\sqrt{\sigma(t\theta)}-2\arcsin\sqrt{\sigma(0)}\ \longrightarrow\ \frac{\pi}{2},
 $$
-the total Fisher–Rao distance is bounded by the diameter of the binary simplex, and the per-observation increment $s(t+1)-s(t)=\theta\sqrt{\sigma(t\theta)(1-\sigma(t\theta))}$ decays geometrically.
+the total Fisher–Rao distance from $\mu_0$ is bounded by the diameter of the binary simplex, and the per-observation increment $s(t+1)-s(t)=\int_t^{t+1}\theta\sqrt{\sigma(u\theta)(1-\sigma(u\theta))}\,\mathrm du$ satisfies $\sqrt{\sigma(u\theta)(1-\sigma(u\theta))}=e^{-u\theta/2}(1+o(1))$, so it decays geometrically with asymptotic ratio $e^{-\theta/2}$.
 
 *Proof.* $\mu_t=\mu_{t\theta}$ because the likelihood of $t$ observations is $\exp(\eta T)$ with $\eta=\sum_k\theta_k=t\theta$; the speed of a curve in a metric is $\sqrt{g}\,\lvert\mathrm d\eta/\mathrm d t\rvert$. The Bernoulli evaluation is $2\arcsin\sqrt p$ as arc length. $\square$
 

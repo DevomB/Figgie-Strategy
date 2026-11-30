@@ -26,3 +26,4 @@ import Figgie.General
 import Figgie.ConvexOrder
 import Figgie.Covariance
 import Figgie.Belief
+import Figgie.Projective

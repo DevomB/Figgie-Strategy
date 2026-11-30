@@ -78,29 +78,58 @@ The gap $t^\ast$ is the *domination margin*: $t^\ast>0$ is exactly the value of 
 
 **Corollary 5 (number of chambers).** With $n_A=\lvert\mathcal A\rvert$ and $N=\lvert\Omega\rvert$, the arrangement of the $\binom{n_A}{2}$ hyperplanes $H_{ab}$ cuts $\Delta_\Omega$ into $O(n_A^{N})$ cells, and at most that many distinct optimal actions occur.
 
-## 5. Exact distances to strategy boundaries
+## 5. Exact and sharp radii to a strategy boundary
 
-**Theorem 6 (distance inside the belief simplex).** Let $\bar u=\frac1N\sum_\omega u_\omega$ and $\tilde u=u-\bar u\mathbf 1$ be the projection onto $\{\sum_\omega x_\omega=0\}$. For $\mu\in\Delta_\Omega$ with $\langle u_a-u_b,\mu\rangle>0$,
+Fix $a\ne b$, put $d=u_a-u_b$, and let $m=\langle d,\mu\rangle>0$ be the margin by which $a$ beats $b$ at $\mu$. The object a robustness statement has to report is the distance from $\mu$ to the region where $b$ is at least as good:
 $$
-d_{\operatorname{aff}\Delta}(\mu,H_{ab})=\frac{\langle u_a-u_b,\mu\rangle}{\lVert\widetilde{u_a-u_b}\rVert_2},
-\qquad
-d_{\mathbb R^\Omega}(\mu,H_{ab})=\frac{\langle u_a-u_b,\mu\rangle}{\lVert u_a-u_b\rVert_2}.
+r_{ab}(\mu)=\inf\bigl\{\operatorname{TV}(\mu,\nu):\ \nu\in\Delta_\Omega,\ \langle d,\nu\rangle\le0\bigr\},\qquad \operatorname{TV}(\mu,\nu)=\tfrac12\lVert\mu-\nu\rVert_1 .
 $$
-The two differ, and only the first is the distance a belief-holder can actually travel; the second is attained by leaving the simplex when $u_a-u_b$ has a nonzero mean.
+It is a problem *on the simplex*. The ambient dual-norm computation of Theorem 7 solves a different problem, and the two answers differ by a factor that is exactly the capacity loss described in Theorem 6(4).
 
-*Proof.* Minimise $\lVert x-\mu\rVert_2$ over $x\in\operatorname{aff}\Delta\cap H_{ab}$. On $\operatorname{aff}\Delta$ the functional $\langle u_a-u_b,x\rangle$ equals $\langle\widetilde{u_a-u_b},x\rangle$, so the constrained minimisation is the standard distance to a hyperplane with normal $\tilde u=\widetilde{u_a-u_b}$, giving the first formula; the unconstrained one gives the second. $\square$
+**Theorem 6 (oscillation inequality and the simplex-constrained radius).**
 
-**Theorem 7 (sharp robustness radii).** Let $m=\min_{b\ne a}\langle u_a-u_b,\mu\rangle>0$ and let $\delta$ be a belief perturbation. Then $a$ remains the unique maximiser at $\mu+\delta$ for every perturbation with
+1. For all $\nu,\nu'\in\Delta_\Omega$ and all $d\in\mathbb R^\Omega$,
+$$
+\lvert\langle d,\nu-\nu'\rangle\rvert\le\tfrac12\operatorname{osc}(d)\,\lVert\nu-\nu'\rVert_1=\operatorname{osc}(d)\,\operatorname{TV}(\nu,\nu'),\qquad
+\operatorname{osc}(d)=\max_\omega d_\omega-\min_\omega d_\omega ,
+$$
+with equality iff the signed measure $\nu-\nu'$ is carried by $\arg\max d\cup\arg\min d$, positively on the first set and negatively on the second.
+2. Hence $r_{ab}(\mu)\ge m/\operatorname{osc}(d)$ for every $\mu$ with $m>0$. If $\min_\omega d_\omega>0$ the feasible set is empty and $r_{ab}(\mu)=+\infty$: $b$ is dominated by $a$ coordinatewise and no belief makes $b$ as good as $a$. If $\min_\omega d_\omega\le0$ the boundary is reachable, but when $\min_\omega d_\omega=0$ it is reached only on the face $\{d=0\}$, i.e. by putting mass on the worlds where $a$ and $b$ tie.
+3. (attainment) Let $D^+=\arg\max d$, $D^-=\arg\min d$ and $t=m/\operatorname{osc}(d)$. Then $r_{ab}(\mu)=t$ iff
+$$
+\mu(D^+)\ge t\qquad\text{and}\qquad 1-\mu(D^-)\ge t,
+$$
+and then the infimum is attained at
+$$
+\nu=\mu-t\,\frac{\mu|_{D^+}}{\mu(D^+)}+t\,\frac{(1-\mu)|_{D^-}}{(1-\mu)(D^-)} .
+$$
+4. (general value) When the capacity condition of (3) fails, $r_{ab}(\mu)>m/\operatorname{osc}(d)$, and the value is that of the transportation program
+$$
+\min\Bigl\{\tfrac12\sum_\omega(p_\omega+q_\omega):\ p,q\ge0,\ p_\omega\le1-\mu_\omega,\ q_\omega\le\mu_\omega,\ \sum_\omega p_\omega=\sum_\omega q_\omega,\ \sum_\omega d_\omega(p_\omega-q_\omega)=-m\Bigr\},
+$$
+attained, with an LP dual that certifies optimality of any proposed $\nu$. The capacity failure is exactly the failure of "move all mass between the two extreme worlds": mass must be drawn from less extreme worlds at a smaller gain per unit moved, so the true radius is larger.
+5. The $\ell_2$ radius $r^{(2)}_{ab}(\mu)=\min\{\lVert\mu-\nu\rVert_2:\nu\in\Delta_\Omega,\ \langle d,\nu\rangle\le0\}$ has no closed form in general: it is a convex quadratic program over the simplex, characterised by its KKT system, and it equals $m/\lVert d\rVert_2$ exactly when the ambient projection $\mu-(m/\lVert d\rVert_2^2)d$ lies in $\Delta_\Omega$.
+6. Inside the affine hull the Euclidean distance is available in closed form: with $\bar d=\frac1N\sum_\omega d_\omega$ and $\tilde d=d-\bar d\mathbf 1\ne0$,
+$$
+d_{\operatorname{aff}\Delta}(\mu,H_{ab})=\frac{m}{\lVert\tilde d\rVert_2},
+$$
+which is neither the simplex-constrained distance of (5) nor the ambient distance $m/\lVert d\rVert_2$ of Theorem 7. Both denominators vanish exactly when $d$ is constant, i.e. when the two actions have identical payoff vectors; then $H_{ab}=\mathbb R^\Omega$, $\mathcal C_a=\mathcal C_b$, and $r_{ab}=0$ for every $\mu$ — the two actions are the same action and the boundary question is vacuous.
 
-- $\lVert\delta\rVert_1\le\epsilon$ iff $\epsilon< m/\lVert u_a-u_b\rVert_\infty$ for all $b$;
-- $\lVert\delta\rVert_2\le\epsilon$ iff $\epsilon< m/\lVert u_a-u_b\rVert_2$ for all $b$;
-- $\lVert\delta\rVert_\infty\le\epsilon$ iff $\epsilon< m/\lVert u_a-u_b\rVert_1$ for all $b$.
+*Proof.* (1) $\langle d,\nu-\nu'\rangle=\langle d-c\mathbf 1,\nu-\nu'\rangle$ for every constant $c$; take $c=\tfrac12(\max d+\min d)$, so $\lvert d_\omega-c\rvert\le\tfrac12\operatorname{osc}(d)$ for every $\omega$, and apply Hölder with $\lVert\nu-\nu'\rVert_1$; equality in Hölder forces $\nu-\nu'$ to be supported, with the sign of $d-c$, on the two extreme sets. (2) $m=\langle d,\mu-\nu\rangle+\langle d,\nu\rangle\le\langle d,\mu-\nu\rangle\le\operatorname{osc}(d)\operatorname{TV}(\mu,\nu)$. (3) The displayed $\nu$ is a probability — $\sum_\omega\nu_\omega=1$ and nonnegativity is exactly the two capacity inequalities — it satisfies $\langle d,\nu\rangle=m-t\max d+t\min d=0$, and $\operatorname{TV}(\mu,\nu)=t$ because the mass moved is $t$; with (2) the infimum is $t$. Conversely, if $\operatorname{TV}(\mu,\nu)=t$ then equality holds in (1), so $\nu-\mu$ is carried by $D^+\cup D^-$ with the stated signs; that requires the mass $t$ to leave $D^+$ and enter $D^-$, which is possible only under the capacity inequalities. (4) With $p=(\nu-\mu)_+$ and $q=(\nu-\mu)_-$ the constraints are $\sum\nu=1$, $\nu\ge0$ and $\langle d,\nu\rangle\le0$, and the objective is $\operatorname{TV}(\mu,\nu)$; compactness gives attainment, and the LP dual is the standard certificate. (5) is the convex quadratic program over a polytope; its KKT conditions are $\nu-\mu+\theta d+\sigma\mathbf 1-\rho=0$ with $\rho\ge0$ supported on $\{\nu_\omega=0\}$, $\theta\ge0$ and $\theta\langle d,\nu\rangle=0$, and the multiplier-free case $\rho=\sigma=0$ is the ambient projection, feasible only if it lies in the simplex. (6) On $\operatorname{aff}\Delta_\Omega$ the functional $\langle d,\cdot\rangle$ equals $\langle\tilde d,\cdot\rangle+\bar d$, so $H_{ab}\cap\operatorname{aff}\Delta_\Omega=\{\langle\tilde d,\cdot\rangle=-\bar d\}$ and the distance is $\lvert\langle\tilde d,\mu\rangle+\bar d\rvert/\lVert\tilde d\rVert_2=m/\lVert\tilde d\rVert_2$. $\square$
 
-Each threshold is attained: at equality there is a perturbation of the stated norm that makes the margin zero, so no larger radius is possible.
+Theorem 6(3) is exact for binary supports whenever the boundary is reachable: there $D^+=\{i\}$, $D^-=\{j\}$ and $\mu(D^+)=1-\mu(D^-)$, so the two capacity inequalities are the single condition $t\le\mu_i$, which is equivalent to $d_j\le0$. With three or more worlds the condition can fail, as in $d=(1,0.9,0)$, $\mu=(0.2,0.2,0.6)$: there $m=0.38$, $\operatorname{osc}(d)=1$, $t=0.38>\mu(D^+)=0.2$, and the exact radius is $0.4$, obtained by draining both positive-margin worlds into the zero world.
 
-*Proof.* $\sup_{\lVert\delta\rVert_1\le\epsilon}\lvert\langle\Delta u,\delta\rangle\rvert=\epsilon\lVert\Delta u\rVert_\infty$ by Hölder, attained at $\delta=\epsilon\,\mathrm{sign}(\Delta u_j)e_j$ where $\lvert\Delta u_j\rvert=\lVert\Delta u\rVert_\infty$; the other two pairings are the dual-norm identities. $\square$
+**Theorem 7 (ambient radii: sharp over $\mathbb R^\Omega$, not belief-feasible).** For $d\ne0$,
+$$
+\sup_{\lVert\delta\rVert_1\le\epsilon}\lvert\langle d,\delta\rangle\rvert=\epsilon\lVert d\rVert_\infty,\qquad
+\sup_{\lVert\delta\rVert_2\le\epsilon}\lvert\langle d,\delta\rangle\rvert=\epsilon\lVert d\rVert_2,\qquad
+\sup_{\lVert\delta\rVert_\infty\le\epsilon}\lvert\langle d,\delta\rangle\rvert=\epsilon\lVert d\rVert_1,
+$$
+each attained at a dual extremal vector: $\delta=\epsilon\operatorname{sign}(d_j)e_j$ at a coordinate with $\lvert d_j\rvert=\lVert d\rVert_\infty$, $\delta=\epsilon d/\lVert d\rVert_2$, and $\delta=\epsilon\operatorname{sign}(d)$. Hence $a$ beats $b$ at every ambient perturbation of $\ell_1$-norm below $m/\lVert d\rVert_\infty$, and the threshold cannot be increased within $\mathbb R^\Omega$.
 
-The previous version offered $\epsilon\le m/(2\max_b\lVert u_a-u_b\rVert_\infty)$ and defended its "sharpness" by scale invariance. Scale invariance shows only that the bound is *homogeneous*, not that it is attained; the factor $2$ is exactly the loss from keeping the margin at $m/2$ instead of $m$, and the sharp $\ell_1$ radius is twice as large as claimed. Both the sharp radius and the conservative one are now stated, and the conservative one should be labelled as such: it guarantees strict optimality with margin $m/2$, which is what a stability argument needs, while the sharp radius only guarantees positivity of the margin.
+Two things this does not say. First, $\delta=\epsilon\operatorname{sign}(d_j)e_j$ is not the difference of two beliefs: adding it to $\mu$ leaves the simplex unless $\mu$ has slack at $j$ and a world to drain, so the ambient radius is only a lower bound for the simplex-constrained radius of Theorem 6, and the gap is exactly the capacity loss of Theorem 6(4). Second, the radius is a radius of strict optimality against *one* rival; the radius against all rivals is $\min_{b\ne a}r_{ab}(\mu)$, which is not the minimum of the ambient quantities unless a single world is extremal for every rival simultaneously.
+
+The previous version offered $\epsilon\le m/(2\max_b\lVert u_a-u_b\rVert_\infty)$ and defended its sharpness by scale invariance. Scale invariance shows homogeneity, not attainment; the factor $2$ is the loss incurred by insisting on margin $m/2$ rather than $m$, and the conservative bound remains useful — it guarantees a positive margin, which is what a stability argument needs — but it must be labelled conservative rather than sharp.
 
 ## 6. The Figgie instantiation
 
@@ -108,15 +137,17 @@ Fix a player, a suit $s$ and a target quantity $q$; the action is "end with $K_{
 
 1. **Chambers are deck-space polytopes, of two ranks.** On the $3$-dimensional composition simplex the redemption term is linear, $10\langle K_a,\gamma\rangle$, while the bonus term $\mathbb E_\mu[\alpha_a]$ depends on the joint holding law. A chamber that separates two quantities with the same bonus status is cut out by redemption hyperplanes only and is a polygon in $\Delta_3$; a chamber boundary that crosses a bonus threshold is a level set of a sum of $\binom{30}{10}$-scale combinatorial probabilities and has no closed form, though it is still a hyperplane in the *full* belief $\mu\in\Delta_\Omega$ by Theorem 1.
 2. **Break-even price.** Theorem 6 gives $p^\ast(q,q+1,\mu)=\langle u_{q+1}-u_q,\mu\rangle$, affine in the belief. Because the map $\mu\mapsto U_a(\mu)$ is linear, a trader who prices by the posterior mean behaves exactly like a risk-neutral trader with a deterministic value: ambiguity about the deck alone cannot create a bid-ask spread without a risk or inventory term. This is the same observation as [HilbertSpaces](HilbertSpaces.md) Theorem 6, in geometric form.
-3. **Distance to the pivotal boundary.** The bonus threshold is a hyperplane in $\Delta_\Omega$ and an unknown curved set in $\Delta_3$; Theorem 6 measures the distance in the full belief, and Theorem 7 converts estimation error into a radius. Along $\Delta_3$ the exact distance is not available in closed form, and the conservative bound of Theorem 7 in the $\ell_\infty$ norm on the full belief is what a finite-sample belief estimate supports.
+3. **Distance to the pivotal boundary.** The bonus threshold is a hyperplane in $\Delta_\Omega$ and an unknown curved set in $\Delta_3$; Theorem 6 measures the distance in the full belief, and Theorem 7 records the ambient $\ell_\infty$-duality bound, which is conservative precisely because the extremal perturbation is not a difference of beliefs.
 
 ## 7. Where polyhedrality fails, and where it does not
 
-**Theorem 8 (continuum of actions does not curve the chambers).** Let the action set be an arbitrary set $\mathcal A$ (finite or not) with linear payoff $U_a(\mu)=\langle u_a,\mu\rangle$. Then for every $a$, $\mathcal C_a=\{\mu\in\Delta_\Omega:\langle u_a-u_q,\mu\rangle\ge0\ \forall q\in\mathcal A\}$ is convex, and the boundary between two actions is a hyperplane. A continuum of actions produces a *finer* partition and possibly infinitely many chambers, but no curvature.
+**Theorem 8 (what an infinite action set does, and does not, do).** Let $\mathcal A$ be an arbitrary set with linear payoff $U_a(\mu)=\langle u_a,\mu\rangle$.
+1. *Convexity, always.* $\mathcal C_a=\{\mu\in\Delta_\Omega:\langle u_a-u_q,\mu\rangle\ge0\ \forall q\in\mathcal A\}$ is closed and convex, and each pairwise boundary lies in the hyperplane $\{\langle u_a-u_q,\mu\rangle=0\}$.
+2. *Finitely many actions: polyhedral.* If $\mathcal A$ is finite then $\mathcal C_a$ is a polytope (Theorem 1) and the arrangement has finitely many cells.
+3. *Infinitely many actions: polyhedrality is not automatic.* Take $\Omega=\{1,2,3\}$, $u_a=0$, and $u_t=(-1,2t,-t^2)$ for $t\in[0,1]$. Then $\mathcal C_a=\{\mu\in\Delta:\ - \mu_1+2t\mu_2-t^2\mu_3\le0\ \forall t\in[0,1]\}$. The left side is concave in $t$ with unconstrained maximiser $t^\ast=\mu_2/\mu_3$, so the condition is $\mu_1\mu_3\ge\mu_2^2$ when $t^\ast\le1$ and $\mu_1\ge2\mu_2-\mu_3$ when $t^\ast>1$. On the section $\mu_3=c$ with $0\le\mu_2\le c$ only the first case occurs (the line $\mu_1=2\mu_2-c$ lies below the parabola $\mu_1=\mu_2^2/c$), so the section is exactly $\{\mu_1\ge\mu_2^2/c\}$: a parabolic arc. At $c=\tfrac14$ the boundary points $(\mu_1,\mu_2)=(0.01,0.05),(0.04,0.10),(0.09,0.15)$ have successive slopes $0.6$ and $1.0$, so the arc is not a segment, and no polytope has a section of that shape. Hence $\mathcal C_a$ is closed, convex and *not* polyhedral.
+4. *Both earlier claims are false.* "A continuum of actions necessarily curves the chambers" fails when the payoff vectors repeat or lie in a fixed hyperplane arrangement; "a continuum never curves them" fails by part 3. Curvature in the linear-payoff model is produced exactly by an infinite facet family whose envelope is genuinely quadratic.
 
-*Proof.* $\mathcal C_a$ is an intersection of half-spaces, hence convex; the pairwise boundary is $\{\langle u_a-u_q,\mu\rangle=0\}$. $\square$
-
-The previous version claimed that continuous action sets necessarily produce curved belief chambers. That is false as stated: curvature requires a *nonlinear* objective or a *nonlinear* reparameterisation. Three genuine sources of curvature:
+Curvature also arises from three further sources, none of them about the cardinality of $\mathcal A$:
 
 1. **Concave utility.** With $u(q,\omega)=u(q\omega)$, $q$ strictly concave, the optimum solves $\mathbb E_\mu[u'(q\omega)\omega]=c'(q)$ and the level sets $\{q^\ast(\mu)=\text{const}\}$ are curved hypersurfaces, giving a semialgebraic stratification rather than a polyhedral one.
 2. **Nonlinear reparameterisation.** In log-odds coordinates the hyperplane $\langle\Delta u,\mu\rangle=0$ becomes a curved hypersurface; the chambers are the same sets, the picture is not.

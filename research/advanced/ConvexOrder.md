@@ -89,7 +89,7 @@ The long suit is $\ell=\arg\max_sd_s$, the $12$-card suit, unique because $(12,8
 - $\gamma\ne\ell$: the $12$-card suit is never the goal suit;
 - the goal total is $G=d_\gamma\in\{8,10\}$ and the bonus is $B=200-10G\in\{120,100\}$;
 - $\mathbb P(\text{goal}=s)=\mathbb P(d_{\operatorname{mate}(s)}=12)$, a push-forward of the deck law, generally *not* $\mathbb E[d_s]/40$;
-- the two suits of one colour cannot both be goal, and the goal-suit marginal is arbitrary in $\Delta_3$: it equals $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$ under the uniform law over the $12$ deck configurations by symmetry, and is a point mass elsewhere.
+- the two suits of one colour cannot both be goal, and the goal-suit marginal is an arbitrary point of the four-point simplex $\Delta_4$ (a three-dimensional set): it equals $(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$ under the uniform law over the $12$ deck configurations by symmetry (mate is a bijection and $d$ is exchangeable), and it can be concentrated on one suit if the deck law is.
 
 Pairing the goal with the long suit, or treating the goal suit as independent of the deck, is wrong. The redemption term is $10K_{i\gamma}$ with $\gamma=\operatorname{mate}(\ell)$.
 
