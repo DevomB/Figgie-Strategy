@@ -1,45 +1,26 @@
-# An equilibrium with a paid quote reset
+# When a costly reset separates seller types
 
-A quote reset can reveal information even when opponents choose their actions strategically. In the game below, a seller voluntarily spends \$30 to reset the book and thereby makes a \$95 goal-suit offer credible. The ordinary offer at the same price is rejected. The proof derives who is willing to pay for the signal and what the buyer learns from it.
-
-This is a finite trading protocol using the Figgie deck, settlements and quote resets. It gives the seller two ways to bring a fixed-price offer to market and solves their incentives. [Rules](RULES.md) · [Continuous-time reset study](Research.md) · [Signaling playbook](strategies/strategic-signaling.md).
+Use the [canonical game](Figgie.md) and the [general finite signaling theorem](research/foundations/Equilibria.md#equilibrium-of-a-last-quote). This reduced window holds the ask fixed and lets an informed seller choose pass, a free quote, or a costly publicly recognized reset followed by the quote. Termination follows the receiver decision. The fee $c>0$ is paid on the costly route regardless of execution. The receiver observes the route and price; any other observed details have a known likelihood and must be included in the message if they distinguish types.
 
 ## The two privately observed seller types
 
-The goal suit has eight cards. A focal buyer holds two, a named seller A holds two or three, and B and C are outsiders. At five seats append a zero goal holding for the fifth seat. Public information fixes the buyer's starting hand and limits the goal-count vector to the rows below. Other suits fill the remaining hand slots. A observes their own goal count, which identifies their type. The buyer sees the same hand in every row.
-
-| Seller type | Goal counts in buyer, A, B, C order | Buyer's gross value | A's gross sale cost |
-| --- | --- | ---: | ---: |
-| Strong | $(2,2,2,2)$ | \$100 | \$40 |
-| Weak | $(2,3,0,3)$ or $(2,3,3,0)$ | \$70 | \$70 |
-
-In the strong state, the buyer's bonus share jumps from one quarter to one. A's share falls from one quarter to zero. In the weak states, A loses half the bonus, and the buyer goes from behind to a two-way tie with the outsider holding three. Adding the \$10 face amount gives the table. In the strong state the buyer and A can jointly gain \$60 at the outsiders' expense. In the weak states their transfer has zero joint surplus.[^positions]
-
-With uniform original deals and the stated public announcement, the strong row has weight $\binom m2^3$, and the two weak rows have total weight $2\binom m3^2$. This counts the residual goal slots after conditioning on the buyer's hand. Hence the strong prior $q$ is $405/533$ with four seats and $7/9$ with five. Both are below $5/6$.[^prior]
+Suppose the seller privately knows $\theta\in\{H,L\}$ with $\Pr(H)=q\in(0,1)$; buyer caps are $v_H>v_L$ and seller floors $w_H<w_L$. Work in the nondegenerate ask region $v_L<p<v_H,\ p>w_L$. Define $g_\theta=p-w_\theta>0$, and buyer posterior cutoff $t=(p-v_L)/(v_H-v_L)$. A favorable posterior above $t$ strictly justifies accepting, and one below $t$ strictly justifies passing.
 
 ## Solve the signaling game
 
-The seller can pass, offer directly at \$95, or execute a \$30 purchase of a non-goal card from an outsider to clear the book and then offer at \$95. These are mutually exclusive routes. The public protocol makes the non-goal purchase available on the paid route. In each feasible state the supplier has a non-goal card, and any card-specific information on that route arrives after the seller has chosen it. The buyer sees whether the execution occurred. The opportunity settles after the buyer takes or passes, and the supplied stakes cover each permitted purchase.
-
-At \$95 the buyer gains \$5 in the strong state and loses \$25 in the weak states. If the buyer assigns probability $b$ to the strong type after the quote, the expected increment is $30b-25$. Thus they take at $b>5/6$. The strong seller earns \$55 on a direct execution or \$25 after paying for the reset. The weak seller earns \$25 on a direct execution or loses \$5 after a reset. In particular, even guaranteed acceptance cannot make the weak type willing to pay for the reset.[^incentives]
-
-There is a separating equilibrium. The strong seller pays for the reset and posts, while the weak seller posts directly. The buyer takes only after the reset. Both routes occur with positive probability, so Bayes' rule assigns the correct type in each route. The strong seller prefers earning \$25 to passing or offering directly and facing rejection. The weak seller gets zero on the direct route and would lose at least \$5 by resetting. Once the reset is sunk, the strong seller optimally posts and the buyer optimally takes. These comparisons also give sequential rationality in the two-route protocol. On a realized strong-state execution, the buyer earns \$5, the seller retains \$25, and the reset payment transfers \$30 to the supplier.[^incentives]
+Assume $g_L<c<g_H$ and $q<t$. The costly route is profitable for $H$ if accepted and strictly unprofitable for $L$ at every acceptance probability. Thus the separating profile where $H$ resets, $L$ quotes for free and the buyer accepts only the reset is sequentially rational. Both routes can be reached, so their beliefs follow Bayes. When the reset is an actual purchase from a supplier, the fee is a cash transfer under the canonical accounting; the supplier's payoff and willingness to execute must be feasible in the modeled protocol.
 
 ### Characterize every equilibrium with trade
 
-The result extends to any fixed price $p$ and reset fee $c$ satisfying
+In the stated region, if the free route executes with positive probability, $L$ strictly prefers it to passing or resetting and uses it surely. Conditional on a free quote the favorable posterior is then at most $q<t$, contradicting acceptance. Only the costly route can execute. When it does, $L$ never uses it, the buyer accepts surely, and $H$ strictly prefers it to all other choices and uses it surely. Thus every active outcome has this same execution rule. On the strong state, the joint gains of sender and receiver excluding the fee recipient sum to $v_H-w_H-c$. Their individual margins are $g_H-c$ and $v_H-p$. Other regions permit pooling or mixed execution and are classified separately. [All two-route regimes](AlgebraicEquilibria.md).
+
+Both types can instead pass if unused messages are attributed to $L$. At each unused message this belief is generated by smaller trembles from $H$ than from $L$, provided the messages are feasible for both types. Under the equilibrium-dominance refinement, the costly deviation cannot be attributed to $L$, whose net is strictly negative even if accepted. At a zero-payoff inactive profile the credible deviation then reveals $H$, is accepted, and is strictly profitable. This implication requires that the reset-related evidence and the possible seller actions satisfy the specified support. [Refinement test](EquilibriumRefinements.md#refinement-and-deviations-on-unused-routes).
+
+## Official settlement realization
+
+Use an eight-card goal and rows $(2,2,2,2)$ for $H$, and $(2,3,0,3)$ or $(2,3,3,0)$ for $L$, in buyer, named seller, outsider order. Additional zero goal holdings preserve the comparisons. The [unit valuation theorem](research/foundations/Valuation.md#unit-purchase-and-sale-regimes) gives
 $$
-70<p<100,\qquad p-70<c<p-40,\qquad q<\frac{p-70}{30}
+(v_H,w_H)=(r+3B/4,r+B/4),\qquad
+(v_L,w_L)=(r+B/2,r+B/2).
 $$
-with both types possible and sufficient cash. The first inequality makes the receiver's signs opposite. The middle inequalities make a sure reset execution strictly profitable for the strong type and strictly unprofitable for the weak type. The last inequality makes an uninformative offer unprofitable to take.
-
-To see why all equilibria with trade have the same outcome, suppose a direct offer is accepted with positive probability. Then the weak type strictly prefers offering directly to either passing or paying the fee, and so always offers directly. The strong type's direct posting probability can be at most one. Bayesian conditioning therefore gives a strong posterior of at most the prior $q$ upon seeing a direct offer. The buyer must reject, contradicting positive acceptance. Trade can thus occur only on a paid route. If the paid route is reached, the weak type's strict loss excludes them, the buyer takes, and the strong type submits through that route with probability one. The reasoning allows arbitrary mixed play on the available actions.[^characterization]
-
-There can also be a no-trade equilibrium supported by a pessimistic belief after an unused paid route. Supposing both types initially offer directly, the buyer passes at the prior. A belief assigning the reset to the weak type can sustain rejection there as well. This belief can arise as the limit of weak-type reset trembles that vanish more slowly than strong-type trembles. Feasible paid-route details can have common support across the types, for example when the supplier randomizes over the non-goal suits they can deliver. The conclusion about all active equilibria is independent of this off-path selection.
-
-If the buyer rules out an off-path type for whom the deviation could never improve utility, the pessimistic belief is unavailable. The weak seller could not recover the fee even with acceptance. The strong seller could profit if taken. Applying that restriction selects the trading outcome in this model. The mathematical point is that the reset fee creates a credible difference in incentives, even though the purchased card itself carries no payoff.
-
-[^positions]: [costly_reset_holdings](proofs/Figgie/Signaling.lean) checks each buyer value and seller cost for four and five seats.
-[^prior]: [costly_reset_priors](proofs/Figgie/Signaling.lean) checks the exact prior masses and the pooling threshold.
-[^incentives]: [Signaling](proofs/Figgie/Signaling.lean) checks both sides' best responses, the rejection margin on the free route, and the exact gains. The proof in the text supplies the beliefs and the route protocol.
-[^characterization]: If the weak type posts directly with probability one and the strong type does so with probability $r\le1$, the direct offer's joint buyer margin is $qr(100-p)+(1-q)(70-p)$, bounded above by its value at $r=1$. The stated upper bound on $q$ makes that quantity strictly negative.
+The strong row funds surplus from outsider shares and the weak rows only redistribute within the pair. Under the uniform deal, after conditioning on the buyer's hand and these rows, the strong weight is $\binom{h_A}{2}\binom{h_B}{2}\binom{h_C}{2}$ and the weak weight is $\binom{h_A}{3}(\binom{h_B}{3}+\binom{h_C}{3})$ for named capacities $h_A,h_B,h_C$. The prior is the strong weight divided by their sum. It also admits public announcement likelihood multipliers if the model specifies such evidence. The price, fee, affordability and prior then enter the same inequalities above. The Lean proofs cover the settlement witness with arbitrary zero padding and the symbolic receiver and seller threshold comparisons. [Signaling](proofs/Figgie/Signaling.lean).

@@ -14,17 +14,13 @@ theorem outsider_continuation_payouts :
     payout 8 3 [1, 1, 3] - payout 8 2 [1, 2, 3] = 70 ∧
     payout 8 3 [0, 0, 5] - payout 8 2 [0, 1, 5] = 10 := by decide +kernel
 
-theorem outsider_pooling_caps :
-    (135 / 149 : Rat) * 70 + (14 / 149) * 10 = 9590 / 149 ∧
-    10 + (9590 / 149 : Rat) - 25 - 49 = 54 / 149 ∧
-    10 + (9590 / 149 : Rat) - 64 = 1544 / 149 ∧
-    (1544 / 149 : Rat) < 12 := by decide +kernel
 
-theorem outsider_path_prior_threshold (prior : Rat) :
-    0 < 20 + 60 * prior - (49 + 25) ↔ 9 / 10 < prior := by grind
+theorem outsider_path_markup_threshold (firstFace secondFace premium prior firstAsk secondAsk : Rat) :
+    0 < firstFace + secondFace + prior * premium - firstAsk - secondAsk ↔
+      (firstAsk - firstFace) + (secondAsk - secondFace) < prior * premium := by grind
 
-theorem downstream_tick_bounds_first_price (face continuation downstream : Rat)
-    (tick : continuation < downstream + 1) :
-    face + continuation - downstream < face + 1 := by grind
+theorem downstream_tick_bounds_first_price (face continuation downstream tick : Rat)
+    (nearCap : continuation ≤ downstream + tick) :
+    face + continuation - downstream ≤ face + tick := by grind
 
 end Figgie

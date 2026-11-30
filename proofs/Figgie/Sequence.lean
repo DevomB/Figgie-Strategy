@@ -3,16 +3,33 @@ import Figgie.Settlement
 
 namespace Figgie
 
-theorem sequential_figgie_values (extra : List Nat) (h : extra = [] ∨ extra = [0]) :
-    payout 8 2 ([3, 2, 1] ++ extra) - payout 8 1 ([4, 2, 1] ++ extra) = 10 ∧
-    payout 8 2 ([1, 1, 4] ++ extra) - payout 8 1 ([2, 1, 4] ++ extra) = 10 ∧
-    payout 8 2 ([4, 1, 1] ++ extra) - payout 8 1 ([4, 2, 1] ++ extra) = 10 ∧
-    payout 8 2 ([2, 0, 4] ++ extra) - payout 8 1 ([2, 1, 4] ++ extra) = 10 ∧
-    payout 8 3 ([3, 1, 1] ++ extra) - payout 8 2 ([3, 2, 1] ++ extra) = 70 ∧
-    payout 8 3 ([1, 0, 4] ++ extra) - payout 8 2 ([1, 1, 4] ++ extra) = 10 := by
-  rcases h with rfl | rfl <;> decide +kernel
+theorem sequential_figgie_values (extra : Nat) :
+    payout 8 2 ([3, 2, 1] ++ List.replicate extra 0) - payout 8 1 ([4, 2, 1] ++ List.replicate extra 0) = 10 ∧
+    payout 8 2 ([1, 1, 4] ++ List.replicate extra 0) - payout 8 1 ([2, 1, 4] ++ List.replicate extra 0) = 10 ∧
+    payout 8 2 ([4, 1, 1] ++ List.replicate extra 0) - payout 8 1 ([4, 2, 1] ++ List.replicate extra 0) = 10 ∧
+    payout 8 2 ([2, 0, 4] ++ List.replicate extra 0) - payout 8 1 ([2, 1, 4] ++ List.replicate extra 0) = 10 ∧
+    payout 8 3 ([3, 1, 1] ++ List.replicate extra 0) - payout 8 2 ([3, 2, 1] ++ List.replicate extra 0) = 70 ∧
+    payout 8 3 ([1, 0, 4] ++ List.replicate extra 0) - payout 8 2 ([1, 1, 4] ++ List.replicate extra 0) = 10 := by
+  simp (disch := first | decide | simp) only [payout, payout_append_zeros]
+  decide +kernel
 
--- All continuation margins below are joint over the observed quote and the world.
+theorem follow_up_threshold (prior good bad : Rat) (positive : 0 < good + bad) :
+    0 < prior * good - (1 - prior) * bad ↔ bad / (good + bad) < prior := by
+  rw [Rat.div_lt_iff positive]
+  grind
+
+theorem first_execution_cap (firstSettlement cost : Rat) (takeMargins passMargins : List Rat) :
+    0 < firstSettlement - cost + (takeMargins.map positivePart).sum -
+        (passMargins.map positivePart).sum ↔
+    cost < firstSettlement + (takeMargins.map positivePart).sum -
+        (passMargins.map positivePart).sum := by grind
+
+theorem positive_survival_threshold (loss followUp survival : Rat) (positive : 0 < followUp) :
+    0 < -loss + survival * followUp ↔ loss / followUp < survival := by
+  rw [Rat.div_lt_iff positive]
+  grind
+
+-- Official witness. Continuation margins are joint over the quote and the world.
 def expensiveMargin (favorable : Rat) : Rat :=
   favorable * (3 / 4) * (70 - 30) + (1 - favorable) * (1 / 8) * (10 - 30)
 

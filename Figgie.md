@@ -1,67 +1,53 @@
-# Figgie strategy from first principles
+# A parameterized model of Figgie
 
-Figgie is a market for state-contingent claims with a contest for the largest position. A goal card pays \$10 on its own. Its remaining value comes from what the transfer does to the race for the bonus. Both the identity of the seller and the seller's willingness to trade can change the price a buyer should pay.
+Figgie combines trade in assets with a settlement prize determined by final inventories. The [official rules](RULES.md) fix a particular deck family, trading mechanism and prize. The following model separates those choices so that a result can state precisely which it uses.
 
-The practical policy is to infer the deck and the live positions jointly, value each transfer against its named counterparty, and reserve a premium for sequences of trades that can actually reach a useful position. The equilibrium analysis gives two exact results. Universal waiting is a Nash equilibrium of the ordinary trading game. A restricted last-quote game has a separating equilibrium with trade, and its price shows how an apparently profitable offer becomes a bad buy once seller selection is accounted for.
+## Parameters and admissibility
 
-The [strategy by position and table size](Regimes.md) develops the leader-gap rules, provides a census of four- and five-seat openings, and derives what changes in a two-player variant.
+| Object | Domain and interpretation |
+| --- | --- |
+| $I,S$ | Nonempty finite player and suit sets, with $n=\lvert I\rvert$, $m=\lvert S\rvert$. |
+| $D=(d_s)_{s\in S},N$ | Nonnegative integer deck margins with $\sum_s d_s=N$. A hidden deck has a law $\pi$ on an admissible set of compositions. |
+| $h=(h_i)_{i\in I}, X$ | Nonnegative integer hand sizes with $\sum_i h_i=N$. $X\in\mathbb Z_{\ge0}^{I\times S}$ has row margins $h$ and column margins $D$. If capacities are random, condition on their observations and include them in the hidden state where needed. |
+| $K_t,\Delta_t$ | Live inventory $K_t=X+\Delta_t$, with $\Delta_t$ the cumulative signed transfer ledger. Live row totals can change. Column sums are invariant for internal transfers. |
+| $C_t,a,P$ | Cash, contributions $a_i\ge0$, and fixed pool $P\ge0$, with $\sum_i a_i=P$. Use $C_0$ after contributions. Cash or credit limits are part of admissibility. |
+| $g,r_s,\alpha$ | Measurable goal function $g(D)\in S$, nonnegative per-card redemptions $r_s(D)$, and bonus shares $\alpha(D,K)\in\Delta(I)$. The number of suits with positive redemption can vary. |
+| $t,T,\tau$ | Present time, settlement horizon and remaining time $\tau=T-t$. Reduced games may use event dates. |
+| $\mathcal F_t^i,\mathcal F_t^0$ | Player $i$'s filtration and public filtration, respectively, with $\mathcal F_t^0\subseteq\mathcal F_t^i$. $\mathcal F_t$ without a superscript denotes the filtration of the decision maker under study. |
+| $\mu_0,\sigma_{-i}$ | Initial probability law on admissible worlds and the opponents' history-dependent strategy profile. Worlds may include persistent types, private signals and hidden mechanism state. |
+| $Q,R,\mathcal A_i,p$ | Quote generation and execution kernel $Q$, market reset kernel $R$, admissible actions $\mathcal A_i$ and cash transfer price $p$ in a specified domain. The protocol also specifies chance moves, observations, priority, consent, credit, costs and any execution limits. |
 
-The [strategy playbook](Strategy.md) groups the decisions by when to use them, with links to the [opening benchmarks](Benchmarks.md) and [two-trade puzzle](Sequences.md).
+An elementary transfer of suit $s$ from $j$ to $i\ne j$ adds $e_i-e_j$ to column $s$ and debits $p$ from $C_i$ while crediting $C_j$. Require $K_{js}\ge1$, admissible cash on both sides and any further protocol constraints. An ordered bundle must meet those conditions at every prefix. A simultaneous clearing rule can instead admit terminal net changes under its own constraints. Pass and waiting leave the player's action under their control, while the mechanism and rivals may continue to change the state.
 
-The [unified mathematical strategy](OptimalStrategy.md) derives how those decisions fit into one conditional optimization problem and identifies what can be solved exactly in each regime.
+The protocol is part of the model. In discrete time use a stochastic kernel for feasible actions, state transitions and observations. In continuous time require a well-defined nonexplosive law and specify the stopping and impulse rules. General decision and equilibrium results below add finiteness, integrability, recall, or continuity only as their proofs require. A finite hidden deck can coexist with continuous time or quotes.
 
-The [research note on quote resets](Research.md) develops continuous-time models of delaying a rival fill and buying information from fresh order flow.
+## Settlement and objective
+<a id="rules-and-objective"></a>
 
-The [public-belief models](CommonInformation.md) derive sequential incentives over two trade windows. [Inventory conditioning](InventoryConditioning.md) and [selective probing](PartialIdentification.md) give exact strategy inputs when quotes restrict or only partly identify the joint holdings.
-
-## Rules and objective
-
-Let $n\in\{4,5\}$ and $m=40/n$. Write the suits in order $S,C,H,D$, with same-color pairs $S,C$ and $H,D$. A deck type $d$ specifies a 12-card suit and a distinct 8-card suit. Assume a uniform draw among these 12 types and a uniform assignment of the 40 labeled cards to equal hands. Players start with \$350 and ante \$50 at four seats or \$40 at five. The public sources give conflicting Standard durations. Timed examples below state their own horizons. Treat exact fractional bonus shares as chips. The objective is expected net chips in one round, with cash feasibility imposed where the model requires it. A session objective such as probability of finishing first requires the bankroll vector and remaining rounds in the state. [Supplied rules](RULES.md).
-
-Let $g(d)$ be the mate of the 12-card suit, $G=d_{g(d)}$, and $B(G)=200-10G$. If $k_i$ is seat $i$'s final goal count, its share and gross payout are
+Require $B(D)=P-\sum_s r_s(D)d_s\ge0$. Terminal gross settlement and net chips relative to cash before the contribution are
 $$
-T=\max_j k_j,\qquad
-F_i(k)=\frac{\mathbf 1\{k_i=T\}}{\#\{j:k_j=T\}},\qquad
-P_i(k;G)=10k_i+B(G)F_i(k).
+U_i(D,K)=\sum_s r_s(D)K_{is}+B(D)\alpha_i(D,K),\qquad
+Y_i=C_{iT}-C_{i0}-a_i+U_i(D,K_T).
 $$
-Net profit is $P_i$ plus receipts minus payments minus $200/n$. The goal counts sum to $G$, the shares sum to one, and every cash payment has two opposite entries. Thus the sum of net profits is zero on every completed round. Before the deal, each seat's expected net profit with universal waiting is zero by exchangeability. A particular hand can have a substantially higher or lower settlement value.[^payoff]
+For the single-goal equal-split rule put $x_i=K_{i,g(D)}$, $G=d_{g(D)}$, $r=r_{g(D)}$, $r_s=0$ for all other $s$, and
+$$
+M(x)=\{i:x_i=\max_j x_j\},\qquad
+F_i(x)=\frac{\mathbf1_{\{i\in M(x)\}}}{|M(x)|},\qquad \alpha_i(D,K)=F_i(x).
+$$
+The same share convention covers $G=0$ and $n=1$. An alternative objective, such as finishing first in a session, adds the relevant bankrolls and future rounds and applies a utility to that state.
 
-## Foundations by topic
+**Conservation.** On every feasible outcome $\sum_i U_i=P$. With purely internal cash transfers, $\sum_i Y_i=0$. The proof uses the column sums, $\sum_i\alpha_i=1$, and cancellation of all internal payments. External fees reduce aggregate net chips by their realized amount. Under an exchangeable law, exchangeable contributions and no actions, each seat has zero expected net chips. When seats differ, the expected no-trade net is $\mathbb E[U_i]-a_i$.
 
-<a name="the-opening-posterior"></a>
-<a name="evidence-during-trading"></a>
-<a name="what-the-ledger-proves"></a>
-<a name="what-actions-suggest"></a>
-<a name="sensitivity-to-seller-behavior"></a>
+## Official specialization
 
-- [Deck inference and the trading ledger](research/foundations/Inference.md#the-opening-posterior)
+Set $I$ to four or five seats, $S=\{S,C,H,D\}$, $N=40$, $h_i=40/n$, and take the distinct permutations of $(12,8,10,10)$ as the possible decks. The same-color involution exchanges spades with clubs and hearts with diamonds. The rule $g$ takes the mate of the long suit. Set $r=10$, $P=200$, and $a_i=P/n$. The starting balance before the first round's contribution is $350$. Use equal bonus shares, unit transactions, and a reset that clears the entire quote book on execution. The uniform deck prior and uniform labeled deal are the research opening model. The public descriptions give different Standard durations and leave some execution and credit details unresolved. Reduced finite windows, reset hazards and nonstandard capacities specify their own mechanisms. [Public rule details](RULES.md).
 
-<a name="pricing-cards-and-positions"></a>
-<a name="the-final-transfer"></a>
-<a name="who-funds-the-gains-from-trade"></a>
-<a name="exact-opening-examples"></a>
-<a name="complementarity-and-continuation"></a>
+## Mathematical dependencies
 
-- [Pricing cards, positions and trade bundles](research/foundations/Valuation.md#pricing-cards-and-positions)
+- [Opening law, marked coefficients and trading evidence](research/foundations/Inference.md#the-opening-posterior).
+- [Piecewise valuations and bilateral or coalition surplus](research/foundations/Valuation.md#pricing-cards-and-positions).
+- [Finite signaling and full-table equilibrium](research/foundations/Equilibria.md#equilibrium-of-a-last-quote).
+- [Optimal strategy and choice of exact reduction](OptimalStrategy.md) and [strategy reference](Strategy.md).
+- [Scope, preservation and formal-verification record](Research.md#scope-and-formal-verification).
 
-<a name="equilibrium-of-a-last-quote"></a>
-<a name="the-buyer-names-the-price"></a>
-<a name="game-theory-of-the-full-table"></a>
-<a name="a-nash-equilibrium-with-universal-waiting"></a>
-<a name="a-finite-model-for-active-play"></a>
-
-- [Last-quote and full-table game theory](research/foundations/Equilibria.md#equilibrium-of-a-last-quote)
-
-## A decision procedure for play
-
-Track the [trade ledger](research/foundations/Inference.md#what-the-ledger-proves) and update the joint distribution of the deck and holdings. Use the [strategy playbook](Strategy.md) to find the decision rule for an immediate take, a quote you post, or a plan with later fills. Each rule names the information it uses and the alternative it prices against.
-
-## Proof notes and mathematical background
-
-The deck and ledger calculations use multivariate hypergeometric sampling and generating functions. Together they show why initial rival counts for one suit are easy to marginalize and why revealed transfers in several suits couple the calculation across columns.
-
-The majority bonus connects the trade problem to discrete optimization. The bundle example is a concrete failure of a diminishing-returns assumption. The last-quote example connects the same payoff to information economics by showing that a seller’s opportunity cost and the buyer’s value depend on a common hidden state. Extensive-form game theory combines the two by making both the payoff from a transfer and the belief induced by the quote part of a single strategic model.
-
-The Lean project uses Lean 4.31.0 and the standard library. Run `lake build` from the repository root. The proof notes distinguish kernel-checked theorems, numerical evaluations, and derivations in the text. [Lean umbrella module](proofs/Figgie.lean) · [Module map](Strategy.md#lean-modules).
-
-[^payoff]: Lean proves the exact pot identity for any nonempty count vector in [pot_conservation](proofs/Figgie/Settlement.lean#L101) and conserves the buyer's and seller's combined cash in [cash_conservation](proofs/Figgie/Settlement.lean#L114). Exchangeability plus conservation gives the pre-deal zero expectation in the text.
+The Lean project verifies selected symbolic results using Lean 4.31.0 and its standard library. The umbrella module records the build entry point. [Lean umbrella](proofs/Figgie.lean).

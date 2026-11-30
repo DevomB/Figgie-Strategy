@@ -1,21 +1,23 @@
 # Exact inventory conditioning and global draws
 
+[Canonical parameters, admissibility and settlement](Figgie.md).
+
 A row-local quote likelihood admits an exact posterior even if the observed quotes split the inventory support into disconnected pieces. The calculation gives the probabilities needed to price a named trade and clarifies when a common suit relabeling preserves them.
 
 ## A row factorization theorem
 
-Fix deck $d$, focal hand $h$ and the public record. Subtract the focal row from the deck totals. Derive the lower bounds $L_{is}$ from the greatest observed prefix deficit at each seat and suit. Initial row $i$ determines its inventory trajectory along the record because the transfers and seat identities are already observed.
+Fix deck $D$, focal hand $A_i=a$ and the public record. Subtract the focal row from the deck totals. Derive the lower bounds $L_{js}$ from the greatest observed prefix deficit at each seat and suit. The initial row of a seat determines its inventory trajectory along the record because the transfers and seat identities are already observed.
 
 Suppose the likelihood factors as $\ell(X)=\prod_i\ell_i(X_i)$. This holds when each observed action contributes a likelihood that depends on the actor’s initial row and public prefix. With independent persistent seat types, integrate the product of each seat's likelihood terms over its type before multiplying across seats. For a shared latent type, condition on it first or keep the joint evidence. Treating successive actions by a persistent seat as marginally independent can change the answer.
 
-For residual vector $r$ and next rival row $i$, the recurrence is
+For residual vector $r$ and next rival row $j$, the recurrence is
 $$
-Z_i(r)=\sum_{\substack{\sum_s a_s=m\\L_{is}\le a_s\le r_s}}
-\ell_i(a)\left(\prod_s {r_s\choose a_s}\right)Z_{i+1}(r-a).
+Z_j(r)=\sum_{\substack{\sum_s a_s=h_j\\L_{js}\le a_s\le r_s}}
+\ell_j(a)\left(\prod_s {r_s\choose a_s}\right)Z_{j+1}(r-a).
 $$
-The boundary is one if the remaining vector is zero after the final row, zero otherwise. Choosing the labeled suit cards for row $i$ leaves the same residual state for each choice with that count vector. Multiplication over rows counts each labeled deal once and telescopes to $\prod_s d_s!/\prod_{i,s}X_{is}!$ before likelihood weighting. Restore the focal binomial weight when comparing decks.
+The boundary is one if the remaining vector is zero after the final row, zero otherwise. Choosing the labeled suit cards for row $j$ leaves the same residual state for each choice with that count vector. Multiplication over rows counts each labeled deal once and telescopes to the factorial weight on the residual margins before likelihood weighting. Restore the focal binomial weight when comparing decks.
 
-Draw each next row with probability equal to its summand divided by $Z_i(r)$. Multiplying the row probabilities telescopes to the full posterior mass, giving an exact posterior law even for disconnected support. A joint likelihood instead conditions the resulting whole-table distribution. [Markov-basis foundations](https://statistics.stanford.edu/technical-reports/algebraic-algorithms-sampling-conditional-distributions).
+Draw each next row with probability equal to its summand divided by $Z_j(r)$. Multiplying the row probabilities telescopes to the full posterior mass, giving an exact posterior law even for disconnected support. A joint likelihood instead conditions the resulting whole-table distribution. [Markov-basis foundations](https://statistics.stanford.edu/technical-reports/algebraic-algorithms-sampling-conditional-distributions).
 
 ## A global proposal with a rate certificate
 
@@ -29,25 +31,21 @@ If $L=L_0L_1$ and $L_0$ factors by row, incorporate it in the direct proposal. T
 
 In the [two-table quote model](InventorySampling.md#three-local-quotes-can-disconnect-the-global-posterior), the marked history restricts each rival row to one of two vectors. Column conservation leaves tables $T$ and $U$. The factorial weight ratio is $W(U)/W(T)=1/4$, so the posterior gives $T$ probability $4/5$ and $U$ probability $1/5$.
 
-The probability of those marks under the mechanical prior is the sum of the two table weights divided by the number of labeled assignments to the three remaining hands. With the focal hand fixed and residual column totals $r=(9,6,8,7)$, this is
-$$
-\frac{\prod_s r_s!}{30!/(10!)^3}
-\left(\frac{1}{\prod_{i,s}T_{is}!}+\frac{1}{\prod_{i,s}U_{is}!}\right)
-=\frac{17640000}{4405553009}.
-$$
-The two components give different buy margins. At a 90-chip quote from B, $T$ gives 10 and $U$ gives −20. The posterior average is four chips, so conditioning on the marks preserves a profitable trade even though one of the remaining states has a loss. [Exact table weights and payout](proofs/Figgie/InventoryFiber.lean).
+
+The two components can imply different unit purchase regimes, so a local sampling chain trapped in one component can reverse a trading recommendation. The exact evidence probability is the sum of the two factorial weights divided by the number of labeled assignments to the remaining hands, as in the recurrence. The disconnected support is the obstruction. [Support and settlement witness](InventorySampling.md#three-local-quotes-can-disconnect-the-global-posterior) · [Lean witness](proofs/Figgie/InventoryFiber.lean).
 
 ## Mechanical suit symmetry
 
-If $m(s)$ pairs same-color suits, a relabeling $g$ preserves the rules when $gm=mg$. There are eight such permutations. The goal transforms as $m(g(s_{12}))=g(m(s_{12}))$. Relabel hands, offers, transfers and ledger columns together. The maximum defining the ledger bound commutes with the relabeling, and the product of binomials is invariant. A canonical mechanical key can therefore be reused across equivalent histories. Quote-conditioned reuse additionally requires an equivariant likelihood.
+Let $\Gamma$ be the subgroup of $\mathfrak S_I\times\mathfrak S_S$ preserving the canonical parameters, action and observation spaces, initial law, transition and reset kernels, and settlement and utility functions up to relabeling. In particular, for $(\rho,\pi)\in\Gamma$ require $h_{\rho i}=h_i$, $g(\pi D)=\pi g(D)$, $r_{\pi s}(\pi D)=r_s(D)$, and $\alpha_{\rho i}(\pi D,(\rho,\pi)K)=\alpha_i(D,K)$. Match contributions, private information and credit under $\rho$ as well. These stabilizer conditions are closed under products and inverses. A mechanical model uses the mechanical data only; a strategic posterior additionally needs the likelihood to transform with the relabeled histories. Under these conditions a relabeled prior and query produce the relabeled posterior and the same corresponding valuation. The proof changes variables in the uniform-deal factorials, the prefix constraints and Bayes' rule.
 
-The group has one identity, two elements of cycle type $(2,1,1)$, three of type $(2,2)$ and two four-cycles. Count the fixed hand compositions for total $m$ and average over the group:
+For unconstrained hand compositions of size $h_i$, a permutation's fixed compositions are counted by
 $$
-\frac18\left[{m+3\choose3}
-+2\sum_{j=0}^{\lfloor m/2\rfloor}(m-2j+1)
-+3\mathbf1_{2\mid m}(m/2+1)+2\mathbf1_{4\mid m}\right].
+[z^{h_i}]\prod_{C\ \mathrm{cycle}}\frac{1}{1-z^{|C|}}.
 $$
-This yields **47** and **29** hand orbits at four and five seats. Joint deck-hand orbit counts are **440 of 3,384** and **260 of 1,980**. An eight-card-goal deck has a two-element stabilizer swapping the opposite-color suits. A ten-card-goal deck has trivial stabilizer. For ten-card hands there are 282 feasible hands per deck, since four of the 286 compositions exceed the eight-card suit limit. For the eight-card-goal deck, 34 hands are fixed by the nonidentity stabilizer element, so that deck contributes $(282+34)/2=158$ joint orbits. The ten-card-goal deck contributes 282. For eight-card hands all 165 compositions are feasible and 25 are fixed by the swap; the two deck classes contribute 95 and 165. Lifting a policy requires equivariance of the modeled information sets and opponent prescriptions as well as the mechanical book.
+A fixed deck restricts each cycle count to its common capacity, giving a truncated geometric series. Burnside's lemma averages these fixed counts to give the orbit count over the appropriate group or stabilizer. This follows by counting pairs $(\pi,a)$ with $\pi a=a$; each orbit contributes $|\Gamma|$ such pairs for the acting group. In the official mechanical suit model $\Gamma$ on suits centralizes the color involution. One may interchange the two members of each pair independently and swap the pairs, giving a group of order eight. An asymmetric quote or goal law can break some or all of these symmetries.
+
+If a posterior transition operator on a finite invariant state set commutes with the relabeling action, it preserves the subspace of invariant functions and its complement under the averaging projection $\mathcal R f=|\Gamma|^{-1}\sum_{\gamma\in\Gamma}\gamma f$. This follows by commuting the operator with each summand. The invariant part is exactly the space of functions on orbits, so its Markov transition has the same conditional values for invariant queries. In a fixed-opponent decision problem, equivariant action sets and kernels permit an optimal equivariant randomized policy by transporting maximizing actions and averaging over their stabilizers. For individual private decision makers the group must preserve or transport their information and actions. Averaging full strategy profiles does not preserve Nash incentives in general because the payoffs are multilinear across players and a correlated mixture need not be independent.
+
 
 ## Minimal balanced changes on restricted supports
 

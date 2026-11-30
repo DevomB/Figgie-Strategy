@@ -1,5 +1,7 @@
 # Lead targets and lock acquisition
 
+[Canonical parameters, admissibility and settlement](../../Figgie.md).
+
 These simpler thresholds isolate one-seller and common-price cases. The [general reachability theorem](../../Reachability.md) extends them to sorted rival groups, nonlinear committed costs and hidden inventories.
 
 ## Planning for a tie or a lead
@@ -19,6 +21,6 @@ r_j=\max(0,y_j-x-k+\eta)
 $$
 cards. The target is feasible precisely when every $r_j\le b_j$ and $\sum_j r_j\le k\le\sum_j b_j$. Necessity follows from the final count inequalities and conservation. For sufficiency, assign $r_j$ cards to each seller, then allocate the remaining integer units within the unused capacities. This exposes a common trap. There may be enough total cards on offer, yet too few from the leaders who must be weakened for the chosen endpoint.[^targets]
 
-In a known state with committed fills and fixed prices, buy the mandatory $r_j$ from each seller first. Then buy remaining units from the cheapest unused capacity. If a plan uses a more expensive optional unit while a cheaper unit is available, swapping them preserves the target and reduces cost. This prices the minimum cost of reaching at least the target. Exact tie payoffs can still differ across allocations. With live quotes, capacities are scenarios. Every trade clears the book. In the two-purchase example from the main notes, the first fill costs \$10 net and the successful follow-up adds \$50 net. The opener needs a follow-up probability above $20\%$. If the next eligible fill after reset arrives at a constant rate $\lambda$ over $\tau$ remaining minutes, that chance is $1-e^{-\lambda\tau}$. The condition becomes $\lambda\tau>\log(5/4)\approx0.2231$. The assumed rate refers to a follow-up at the required price and from a source that completes the target.
+In a known state with committed fills and fixed prices, buy the mandatory $r_j$ from each seller first. Then buy remaining units from the cheapest unused capacity. If a plan uses a more expensive optional unit while a cheaper unit is available, swapping them preserves the target and reduces cost. This prices the minimum cost of reaching at least the target. Exact tie payoffs can still differ across allocations. With live quotes, capacities are scenarios. Every trade clears the book. If the first fill loses $c>0$ at immediate settlement and a single follow-up earns conditional net $v>c$, first fill requires effective follow-up probability above $c/v$. For a fixed eligible fill hazard $\lambda$ over remaining time $\tau$, the threshold is $\lambda\tau>-\log(1-c/v)$. [General selected continuation](../../Sequences.md).
 
 [^targets]: For one seller, rewrite $x+k\ge M+\eta$ and $x+k\ge y-k+\eta$ as lower bounds on integer $k$. For multiple sellers each interval $[r_j,b_j]$ has integer endpoints, so their achievable sums fill the interval from $\sum_j r_j$ to $\sum_j b_j$.

@@ -15,64 +15,43 @@ def resetBuyerValue : ResetSeller → Rat
   | .strong => 100
   | .weak => 70
 
-theorem costly_reset_holdings (extra : List Nat) (h : extra = [] ∨ extra = [0]) :
-    payout 8 3 ([1, 2, 2] ++ extra) - payout 8 2 ([2, 2, 2] ++ extra) =
+theorem costly_reset_holdings (extra : Nat) :
+    payout 8 3 ([1, 2, 2] ++ List.replicate extra 0) - payout 8 2 ([2, 2, 2] ++ List.replicate extra 0) =
       resetBuyerValue .strong ∧
-    payout 8 2 ([2, 2, 2] ++ extra) - payout 8 1 ([3, 2, 2] ++ extra) =
+    payout 8 2 ([2, 2, 2] ++ List.replicate extra 0) - payout 8 1 ([3, 2, 2] ++ List.replicate extra 0) =
       resetSellerCost .strong ∧
-    payout 8 3 ([2, 0, 3] ++ extra) - payout 8 2 ([3, 0, 3] ++ extra) =
+    payout 8 3 ([2, 0, 3] ++ List.replicate extra 0) - payout 8 2 ([3, 0, 3] ++ List.replicate extra 0) =
       resetBuyerValue .weak ∧
-    payout 8 3 ([2, 0, 3] ++ extra) - payout 8 2 ([3, 0, 3] ++ extra) =
+    payout 8 3 ([2, 0, 3] ++ List.replicate extra 0) - payout 8 2 ([3, 0, 3] ++ List.replicate extra 0) =
       resetSellerCost .weak := by
-  rcases h with rfl | rfl <;> decide +kernel
-
-def strongResetPrior (handSize : Nat) : Rat :=
-  let strong := choose handSize 2 ^ 3
-  let weak := 2 * choose handSize 3 ^ 2
-  (strong : Rat) / ((strong + weak : Nat) : Rat)
-
-theorem costly_reset_priors :
-    strongResetPrior 10 = 405 / 533 ∧ strongResetPrior 8 = 7 / 9 ∧
-    strongResetPrior 10 < 5 / 6 ∧ strongResetPrior 8 < 5 / 6 := by
+  simp (disch := first | decide | simp) only [payout, payout_append_zeros]
   decide +kernel
 
-inductive OfferRoute where
-  | free | reset | pass
 
-def resetSignalStrategy : ResetSeller → OfferRoute
-  | .strong => .reset
-  | .weak => .free
-
--- The sequential strategy accepts only following a paid reset.
-def routeGain (kind : ResetSeller) : OfferRoute → Rat
-  | .free => 0
-  | .reset => 95 - resetSellerCost kind - 30
-  | .pass => 0
-
-theorem costly_reset_seller_best_response (kind : ResetSeller) (route : OfferRoute) :
-    routeGain kind route ≤ routeGain kind (resetSignalStrategy kind) := by
-  cases kind <;> cases route <;> decide +kernel
-
-theorem costly_reset_receiver_best_responses :
-    0 < resetBuyerValue .strong - 95 ∧ resetBuyerValue .weak - 95 < 0 := by
-  decide +kernel
-
-theorem weak_type_never_recovers_reset (chanceTaken : Rat) (valid : chanceTaken ≤ 1) :
-    chanceTaken * (95 - resetSellerCost .weak) - 30 ≤ -5 := by
-  unfold resetSellerCost
+/-- Either positive receiver margin or negative margin is determined by the
+    weighted mass of types using the route. -/
+theorem two_type_route_margin (favorable unfavorable gain loss : Rat)
+    (positiveGain : 0 < gain) :
+    0 < favorable * gain - unfavorable * loss ↔
+      unfavorable * loss / gain < favorable := by
+  rw [Rat.div_lt_iff positiveGain]
   grind
 
-theorem early_pooling_rejected (prior strongEarly : Rat)
-    (positive : 0 ≤ prior) (below : prior < 5 / 6) (frequency : strongEarly ≤ 1) :
-    prior * strongEarly * 5 - (1 - prior) * 25 < 0 := by
-  have mass := Rat.mul_le_mul_of_nonneg_left frequency positive
+theorem unfavorable_type_cannot_profit (gain fee acceptance : Rat)
+    (nonnegativeGain : 0 ≤ gain) (boundedAcceptance : acceptance ≤ 1) (costly : gain < fee) :
+    acceptance * gain - fee < 0 := by
+  have scaled := Rat.mul_le_mul_of_nonneg_right boundedAcceptance nonnegativeGain
+  rw [Rat.one_mul] at scaled
   grind
 
-theorem costly_reset_gains :
-    routeGain .strong .reset = 25 ∧
-    resetBuyerValue .strong - 95 = 5 ∧
-    strongResetPrior 10 * (resetBuyerValue .strong - 95) = 2025 / 533 ∧
-    strongResetPrior 8 * (resetBuyerValue .strong - 95) = 35 / 9 := by
-  decide +kernel
+theorem free_route_rejected_below_pooling_cutoff (prior favorableFrequency gain loss : Rat)
+    (priorNonnegative : 0 ≤ prior) (gainNonnegative : 0 ≤ gain)
+    (boundedFrequency : favorableFrequency ≤ 1)
+    (pooledLoss : prior * gain - (1 - prior) * loss < 0) :
+    prior * favorableFrequency * gain - (1 - prior) * loss < 0 := by
+  have mass := Rat.mul_le_mul_of_nonneg_left boundedFrequency priorNonnegative
+  rw [Rat.mul_one] at mass
+  have scaled := Rat.mul_le_mul_of_nonneg_right mass gainNonnegative
+  grind
 
 end Figgie

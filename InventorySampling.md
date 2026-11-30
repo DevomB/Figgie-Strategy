@@ -1,18 +1,25 @@
 # Inventory sampling after strategic quotes
 
-The Figgie inventory posterior has an exact combinatorial structure. With mechanical ledger constraints alone, small inventory swaps connect every feasible deal of a fixed deck. A quote likelihood can split that support even when each quote depends only on the trader's own hand. The example below gives a connected mechanical problem, a disconnected conditioned problem, and a \$90 buying decision that flips if inference gets stuck.
+[Canonical parameters, admissibility and settlement](Figgie.md).
+
+The Figgie inventory posterior has an exact combinatorial structure. With mechanical ledger constraints alone, small inventory swaps connect every feasible deal of a fixed deck. A quote likelihood can split that support even when each quote depends only on the trader's own hand. The example below gives a connected mechanical problem, a disconnected conditioned problem, and a nonempty range of asks whose take decision flips if inference gets stuck.
 
 The [inventory-conditioning model](InventoryConditioning.md) derives the exact posterior for row-local evidence, including this disconnected support.
 
 ## Reach every mechanically feasible table
 
-Fix the deck $d$ and the focal starting hand $h$. For the rival seats retain initial suit counts $X_{is}$. Each row sums to its original hand size, and each column sums to the deck count minus the focal holding. The execution ledger requires $X_{is}\ge L_{is}$, where $L_{is}$ is the deepest cumulative deficit for that cell. Subtract those lower bounds and work with $A=X-L$. The resulting tables are nonnegative integers with fixed row and column sums. Each seat and suit pair can hold any nonnegative slack consistent with those margins. [Ledger derivation](research/foundations/Inference.md#what-the-ledger-proves).
+Fix the deck $D$ and the focal starting hand $A_i=a$. For the rival seats retain initial suit counts $X_{is}$. Each row sums to its original hand size, and each column sums to the deck count minus the focal holding. The execution ledger requires $X_{is}\ge L_{is}$, where $L_{is}$ is the deepest cumulative deficit for that cell. Subtract those lower bounds and work with $A=X-L$. The resulting tables are nonnegative integers with fixed row and column sums. Each seat and suit pair can hold any nonnegative slack consistent with those margins. [Ledger derivation](research/foundations/Inference.md#what-the-ledger-proves).
 
 A move deletes one unit from cells $(i,j),(\ell,k)$ and adds one to $(i,k),(\ell,j)$, for distinct rows $i,\ell$ and columns $j,k$. Apply it only when both deleted amounts are positive. The move preserves the margins and nonnegativity.
 
 To connect a current table $A$ to a target table $B$, choose a row $i$ where they differ. Equal row sums give an excess cell $j$ and a deficit cell $k$. Because $A_{ik}<B_{ik}$ and the column $k$ sums match, some other row $\ell$ has $A_{\ell k}>B_{\ell k}$. Use the move just described. Both decremented cells remain nonnegative. Three cells get one unit closer to the target, while $(\ell,j)$ can get at most one unit farther away. Thus that move decreases $\sum_{i,s}|A_{is}-B_{is}|$ by at least two. Repeating terminates at $B$ in at most half the initial sum of absolute differences.[^connectivity]
 
 This argument concerns a fixed deck, lower bounds, and the known focal row. A sampler across deck types needs separate transitions or exact averaging over the possible deck margins.
+
+
+### Structural restrictions and legal moves
+
+When all integer tables satisfy the same entrywise intervals (including structural zeros), subtract their lower bounds. For two feasible tables orient a bipartite edge from row to column where the source has a surplus and in reverse where it has a deficit, repeating edge multiplicities by the absolute differences. At each vertex the oriented degrees balance by the margins, so this difference decomposes into directed alternating cycles. Changing one card along each cycle toward the destination never overshoots an entry, hence preserves every interval including zeros and upper bounds. This proves connectivity under all allowed alternating simple cycles. A chordless allowed cycle of length greater than four can give a fiber with only its two alternating unit matchings (unit margins on its vertices and zero elsewhere); four-cell switches cannot connect those matchings. Strategic row support is richer than entrywise bounds and can require the [balanced row moves in the lifted fiber](InventoryConditioning.md#minimal-balanced-changes-on-restricted-supports). For arbitrary positive filtering, connectivity of the proposal graph induced by positive-posterior vertices is necessary and sufficient for irreducibility of a Metropolis kernel with positive two-way proposals on graph edges. A lazy holding probability guarantees aperiodicity. [Diaconis and Sturmfels, Markov bases](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Diaconis/Diaconis8.pdf).
 
 ## Weight the moves by observed actions
 
@@ -48,11 +55,8 @@ $$
 $$
 The posterior therefore assigns probability $4/5$ to $T$ and $1/5$ to $U$. The underlying proposal can include the six-cell cycle in either orientation. If the two orientations have equal proposal probability, this move accepts from $T$ to $U$ with probability $1/4$ and in the other direction with probability one.[^ratio]
 
-This error can affect a feasible trade. Suppose B offers one club at \$90. At $T$ the four seats are tied on two clubs. Taking B's card gives the focal seat the whole bonus and is worth \$100. At $U$ the club holdings are $(2,3,1,2)$ in focal, A, B, C order. Buying from B ties A, so the card is worth \$70. B's cost is \$40 at $T$ and \$10 at $U$, below the ask in both. The exact buyer margin is
-$$
-\frac45(100-90)+\frac15(70-90)=4.
-$$
-A sampler initialized at $U$ returns a margin of $-20$ and recommends passing. Its beliefs satisfy every observed local constraint, yet the posterior average is wrong.[^pricing]
+
+Consider a standing ask $p$ from B. On $T$ all goal counts tie and buying from B makes the focal seat sole leader, giving cap $V_T=r+3B/4$. On $U$ a buy ties A, giving $V_U=r+B/2$. B’s cost is at most $r+B/4$ in either world. For $B>0$ every affordable ask in $(V_U,\Pr(T\mid\text{marks})V_T+\Pr(U\mid\text{marks})V_U)$ yields a strict true posterior buy and a strict pass if the chain sees only $U$. An overpriced quote above the true cap but below $V_T$ gives the reverse error if the chain sees only $T$. This sensitivity requires different component values and posterior selection that gives positive mass to both. [Exact posterior and verified witness](InventoryConditioning.md#the-disconnected-quote-posterior). [^pricing]
 
 ## A diagnostic for almost disconnected support
 

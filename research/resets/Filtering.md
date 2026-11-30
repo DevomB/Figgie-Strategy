@@ -1,6 +1,6 @@
 # Quote arrivals, silence and impulse control
 
-A trade clears the book in every suit. The equations here describe the resulting response law under fixed opponent policies and specified event intensities. [Reset research index](../../Research.md).
+The [canonical model](../../Figgie.md) supplies the transition and reset kernels. The equations apply with fixed opponent policies and specified event intensities; the official reset clears the whole book. [Reset research index](../../Research.md).
 
 ## Treat waiting as an observation
 
@@ -23,6 +23,15 @@ During silence, differentiation gives $\dot b_w=b_w(\bar\Lambda-\Lambda(t,w))$, 
 
 Your own decision enters the response law as an intervention. Other players can learn from that same decision. For example, a public observer who thinks your reset policy plays a given action $a$ with probability $\sigma(a\mid w,\mathcal H)$ reweights their belief by $\sigma(a\mid w,\mathcal H)$ on seeing it. The two updates address different observers. In a strategic model, their new beliefs can change their prices and intensities.
 
+
+### Hidden motion between marks
+
+For an unobserved finite-state jump chain with predictable rate matrix $A_t$ along the public no-mark path, and mark transition probabilities $Q_m(t,w,w')$, let $\eta$ be the unnormalized filter as a row vector. Between marks it solves
+$$
+\dot\eta=\eta A_t-\eta\,\mathrm{diag}(\Lambda(t,\cdot)).
+$$
+At a mark replace its coordinates by $\eta'_{w'}=\sum_w\eta_w\lambda_m(t,w)Q_m(t,w,w')$. Divide by total mass whenever it is positive. The no-mark equation follows by taking one short interval with either a single hidden jump or no observed arrival. Normalizing yields $\dot b=b A_t+b(\bar\Lambda-\Lambda)$ coordinatewise. The mass lost to the observed hazard reappears in the mark likelihood; a hidden jump and an observed jump are disjoint modeled transitions unless a joint update is explicitly included in $Q_m$. These formulas extend the static-world filter while retaining the exact quote reset kernel.
+
 ## Write the reset as a stopping problem
 
 With fixed rival policies, let $I$ contain belief, live holdings known to the focal player, cash, the book and any public memory needed for future mark rates. Value $V(t,I)$ in future trading cash flows plus settlement. Current cash determines feasibility and is outside that payoff sum. While the focal player waits, a mark can change $I$ and realize cash flow $r_m$. If $z$ denotes the deterministic public coordinates, the waiting generator acting on $V$ has terms
@@ -43,6 +52,13 @@ $$
 \max\{\partial_t V+\mathcal L_t V,\ \mathcal M V-V\}=0.
 $$
 The waiting term is zero in a waiting region. The intervention term is zero where executing is optimal. At the state **after the last permitted action**, the terminal value is expected settlement. If there is a separate final take opportunity, take its maximum before applying settlement. This argument specifies the control equations for a given transition law. The two models below solve the decisions directly.[^control]
+
+
+### Verification for admissible impulses
+
+Suppose the belief and public state define a nonexplosive piecewise-deterministic Markov process under waiting. Assume bounded reward and integrable total absolute impulse and jump cash flows, a finite horizon, and admissible controls with finitely many impulses almost surely. Require a bounded candidate $v$ in the extended waiting generator domain with a true integrable compensated martingale along each waiting segment and enough integrability to telescope through random impulse counts. Assume $\partial_t v+\mathcal L_t v\le0$ and $v\ge\mathcal M v$ and that $v$ dominates the terminal settlement expectation. Then $v$ bounds the performance of every admissible control. The candidate plus earned cash has nonpositive conditional drift while waiting and nonpositive conditional mean jump at every impulse. Optional sampling on truncated impulse counts and uniform integrability (for example bounded $v$ and integrable total absolute cash flow) gives the bound at settlement.
+
+If a feasible policy waits where the waiting residual is zero, takes a maximizing impulse when the intervention residual is zero, and stops with terminal equality, the same calculation gives equality and verifies optimality. This requires actual attainment, information-adapted intervention times and a nonaccumulating intervention path. The formal local maximum equation alone does not imply these. A finite intervention budget with attained maxima and well-defined first contact is one way of meeting the switching requirements. [Davis, piecewise-deterministic Markov processes](https://doi.org/10.1111/j.2517-6161.1984.tb01308.x) · [Explicit defended order regions](Defense.md).
 
 ## Inference from the duration of each book state
 

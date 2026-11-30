@@ -1,5 +1,7 @@
 # Build a position or wait
 
+[Canonical parameters, admissibility and settlement](../Figgie.md).
+
 **Use when** taking, selling, or passing changes the chance of future fills, a majority position, or the cash available for later actions.
 
 [Playbook](../Strategy.md) · [Figgie rules](../RULES.md).
@@ -14,11 +16,9 @@ J(I)=\max_{a\in A(I)}\sum_o\Pr(o\mid I,a)J(I^{a,o}).
 $$
 At settlement, $J$ is the posterior expectation of terminal utility. To derive the recursion, fix the first action and condition on its observable outcomes. Within each outcome choose the best remaining admissible plan, then compare the first actions. A random mixture of first actions cannot beat the best value because its expectation is a convex combination of their values. The Lean proof verifies both dominance and attainability for finite observation trees. Its chance branches must be observations the player receives. Invisible holdings must be integrated in the branch probabilities and payouts.[^bellman]
 
-## Worked sequence
+## First-price and survival cutoffs
 
-In the [two-trade puzzle](../Sequences.md), the first fill loses \$10 at immediate settlement. Under the stated quote law, taking it and then only the favorable follow-up earns \$3.75 in expectation. Starting requires at least \$50 for both payments, and the stated reset window must survive with probability above $8/11$. The same puzzle derives the downside penalty at which passing becomes optimal.
-
-The [two-window equilibrium](../CommonInformation.md#the-g2-continuation-externality) shows when the first seller bears a future bonus loss and when downstream repricing removes the buyer’s incentive to start the path.
+A first action that costs $c>0$ versus immediate settlement is justified by a single further opportunity with probability $q$ and conditional incremental value $v>0$ precisely when $qv>c$, if passing has no such opportunity. The [two-window theorem](../Sequences.md) prices general selected quotes with different branches after taking and passing. Check the first seller's own [continuation floor](../CommonInformation.md#the-g2-continuation-externality), which can reflect a later loss of bonus share.
 
 ## When to wait
 

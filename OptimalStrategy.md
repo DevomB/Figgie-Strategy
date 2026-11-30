@@ -16,9 +16,18 @@ The action set includes waiting and all its implications for availability, and t
 
 At a named executable terminal ask at price $p$ this reduces to
 $$
-p < \mathbb E\left[\mathbf1_{g(d)=s}\left(10+B\Delta w_i\right)\mid h,\text{available ask}\right]
+p < \mathbb E\left[\mathbf1_{\{g(D)=s\}}\left(r_s(D)+B(D)\Delta F_i\right)\mid h,\text{available ask}\right]
 $$
-for a strict buy. Here $g(d)$ is the goal suit and $B=200-10d_{g(d)}$ is the bonus in that world. At an earlier *guaranteed* fill, the maximum payment equals the continuation difference before the cash payment only when price enters additively and does not change future feasibility, beliefs, or strategic responses. Otherwise evaluate the whole action at its proposed price. Even a zero-face trade can have positive value if its next state is valuable enough.
+for a strict buy. The displayed rule assumes single-goal equal-split settlement; under arbitrary settlement insert the statewise difference of $U_i$. At an earlier *guaranteed* fill, the maximum payment equals the continuation difference before the cash payment only when price enters additively and does not change future feasibility, beliefs, or strategic responses. Otherwise evaluate the whole action at its proposed price. Even a zero-face trade can have positive value if its next state is valuable enough.
+
+
+## Comparative statics of optimal continuation
+
+Fix a feasible policy set and a response law under which a friction parameter $\lambda$ only charges $\lambda$ per focal execution. The gain of policy $\pi$ is $m_\pi-\lambda q_\pi$, where $q_\pi$ is its expected execution count. With a common bound $q_\pi\le K$, the optimal value is convex, nonincreasing and $K$-Lipschitz in $\lambda$. It is piecewise affine if the pure policy set is finite. The expected count of any optimum at a larger fee is at most the count of any optimum at a smaller fee: add the two optimality inequalities. If costs change affordability or behavior, include the affected kernels and feasible sets explicitly. An exogenous fee that only shrinks feasible policies at a higher level preserves the weak ordering of optimal value under the natural common-law comparison, even when convexity fails.
+
+For a fixed unchanged menu, the conditional value is the maximum of linear functions of the posterior and is convex. A more informative experiment in the Blackwell order increases the average value, since its posterior means refine the coarser ones. This is an ordering of decision opportunities under a common prior and payoff law. If the rival also learns and can reprice, the continuation menu is different and the information surplus can go to the rival. [Information and leakage](InformationSynergy.md) · [Repricing bound](research/resets/Probe.md#let-the-seller-consent-in-every-world).
+
+A larger horizon weakly increases value if every shorter policy can be executed with the same law and can freeze its earlier terminal payoff through the extra interval. Such nesting can fail under rival trading. For example a live opposing order eroding a sole lead can add risk during extra time. Raising a state-independent harmful hazard at fixed loss and no intervention lowers pass value by first-order stochastic dominance of fill time. The decision to reset depends on the difference between two survival laws and has no general monotone ordering if aggressiveness changes both. [Exact reset schedule](research/resets/Defense.md).
 
 ## Which exact reductions to use
 
@@ -27,7 +36,7 @@ for a strict buy. Here $g(d)$ is the goal suit and $B=200-10d_{g(d)}$ is the bon
 | Final executable quote, correct posterior | [Conditional settlement](strategies/terminal-trades.md) | Face value and named-seller bonus increment versus price. |
 | Final bid or offer controlled by the focal seat | [Bargaining and selected fills](Bargaining.md) | Joint margin on the set of types that fill. |
 | Known goal, committed sellers, sufficiently many fills | [Reachability and minimum cost](Reachability.md) | Largest-rival prefix sums, seller capacities, tie target and cash. |
-| Comparing distributions of rival holdings | [Majorization](Majorization.md) | Pointwise sorted-rival dominance orders acquisition counts under unrestricted access. |
+| Comparing distributions of rival holdings | [Majorization](Majorization.md) | Prefix-sum majorization orders acquisition counts under unrestricted access. |
 | Fixed later quote and new observations | [Martingales](Martingales.md), [information synergy](InformationSynergy.md), and [Fourier cue values](research/signals/FourierSignals.md) | Posterior margins crossing zero, joint value of signals, and survival-adjusted continuation. |
 | Executing changes the lifetime of a dangerous quote | [Defensive resets](strategies/defensive-resets.md) | Settlement at risk times change in fill probability under the reset protocol. |
 | A costly action can change inference about the actor | [Algebraic equilibrium regions](AlgebraicEquilibria.md) | Buyer posterior cutoff and cost relative to type-specific seller rents. |
@@ -52,7 +61,7 @@ There are three distinct optimality questions.
 
 ## What transfers across table sizes
 
-The public rules describe four and five seats. Payout conservation and the conditional decision principle also define mathematical variants. With two seats, a terminal transfer redistributes a fixed total entirely within the pair, so both parties cannot strictly gain at a common known settlement. With three or more, outsiders can fund the gain. Four and five seats share the acquisition and pricing formulas, while the number of ties, the initial hand law and the seller mixtures can differ. The same reset fee can separate the same two types at both sizes. The favorable-type prior changes from $405/533$ to $7/9$ in the worked game. Specific rates of opening or execution do not follow from table size alone. [Table-size regimes](Regimes.md) · [Reset prior and parameters](AlgebraicEquilibria.md).
+Settlement conservation, controlled inference and continuation optimization apply to every admissible parameter vector in [Figgie](Figgie.md). A two-player veto produces a zero-sum security value under exchangeability. For more players, compare capacities under an explicit slot coupling and compare the distributions of outsider prize displacement. Neither marginal value nor equilibrium execution frequency is determined by seat count alone. [Table-size regimes](Regimes.md) · [Finite signaling strata](research/foundations/Equilibria.md#equilibrium-of-a-last-quote).
 
 ## Established scope and open problems
 

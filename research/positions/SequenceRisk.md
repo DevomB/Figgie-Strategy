@@ -1,8 +1,16 @@
 # Risk and selection in the two-trade position
 
+[Canonical parameters, admissibility and settlement](../../Figgie.md).
+
 Use the positions, observation law and policy from the [two-trade derivation](../../Sequences.md). This note computes risk penalties and sensitivity to how quotes select hidden states.
 
-## Compare objectives beyond expected chips
+## General downside and selection thresholds
+
+For any complete feasible path policy with realized net gain $Y$, the one-parameter objective $\mathbb E[Y-\ell Y_-]$, $\ell\ge0$, gives its exact strict threshold over a zero baseline. If $\mathbb E[Y_-]>0$, require $\ell<\mathbb E[Y]/\mathbb E[Y_-]$; if the denominator is zero, use the sign of $\mathbb E Y$. For two policies compare the difference of these affine functions, using its slope's sign to orient the inequality. The optimal value over finitely many policies is convex piecewise affine and nonincreasing in $\ell$; as $\ell$ increases, the expected downside of any optimal policy cannot increase between two distinct penalty values. Add the two optimality inequalities to obtain this order. This threshold also applies conditionally to each feasible terminal quote. For maximizing strict-profit probability evaluate the terminal utility $\mathbf1_{\{Y>0\}}$ against the same accumulated cash and settlement baseline, rather than the local marginal trade payoff.
+
+Any bounded likelihood distortion of a complete path is covered by the [sharp gain/loss ratio](../foundations/Inference.md#sensitivity-to-seller-behavior). Marginal distortions at separate quotes can be dependent, and using the same prior or event factor at every path is valid only when supplied by the joint likelihood.
+
+## An objective-dependent choice in the two-window witness
 
 Under the expected-chip rule at the half prior with full continuation and cash, the terminal gain distribution over the initial decision is
 

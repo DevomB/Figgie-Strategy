@@ -1,5 +1,7 @@
 # No-trade results with endogenous allocation
 
+[Canonical parameters, admissibility and settlement](Figgie.md).
+
 Consider a reduced Bayesian trading protocol with a common prior, risk-neutral payoffs, and an opt-out fallback that each designated contracting player can obtain by vetoing the **entire** proposed agreement. The fallback specifies inventories, cash and all relevant subsequent play. Write $X_i$ for the realized gain relative to that fallback. Let $\mathcal I_i$ be participant $i$'s information when the agreement is voluntary.
 
 **No strictly beneficial agreement.** If $\mathbb E[\sum_{i\in C} X_i]\le0$ and every participant's interim participation constraint holds almost surely, then
@@ -18,7 +20,7 @@ The payout sum and all in-game payments are conserved. For a grand-coalition agr
 
 **Two-seat security value.** In an exchangeable two-seat extension where every execution requires both seats' participation, a policy of never quoting or accepting locks in the no-trade settlement regardless of the opponent's strategy. Before the deal, that settlement has expected net payoff zero by symmetry and conservation. Both seats can secure zero, so the ex ante zero-sum value is zero and mutual nonparticipation is a saddle point. The argument works for any timing and observation law that retains the veto and fixed settlement. At a larger table, sitting out does not prevent rival executions from eroding a lead.
 
-**Counterexample.** Under complete information, an eight-card goal with holdings $(2,2,2,2)$ initially pays \$50 to each seat. A named seller transferring one card to the buyer creates $(3,1,2,2)$, which settles at $(150,10,20,20)$ before the payment. A \$70 price gives each participant \$30 more and each outsider \$30 less. The initial and final deals are legal goal rows, each party can afford to transact under ordinary starting stakes, and private information plays no role. Appending a zero fifth holding preserves the surplus. Local efficiency within the contracting coalition is what fails.
+**Counterexample.** Let $n\ge3$, $B>0$, and all players tie at a positive goal count. A named purchase makes the buyer sole leader. The cap is $r+B(1-1/n)$, the floor $r+B/n$, and the affordable midpoint $p=r+B/2$ gives both participants $B(1/2-1/n)>0$ if it is executable. Each outsider loses $B/n$. This family violates the aggregate nonpositive-gain premise under complete information and has an official realization at the all-two allocation for an eight-card goal. The strict gain region vanishes at $n=2$.
 
 ## Unilateral equilibrium versus voluntary blocking
 

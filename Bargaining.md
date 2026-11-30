@@ -1,5 +1,7 @@
 # Bilateral bargaining with a mutable prize
 
+[Canonical parameters, admissibility and settlement](Figgie.md).
+
 A buyer and a named seller compare execution with the same no-deal fallback. In a known state let $b$ denote the buyer's gross gain and $c$ the seller's gross loss, both measured before the execution payment. These can be continuation differences if future behavior and the two branches have been specified. At price $p$ the two incremental gains are $b-p$ and $p-c$. At settlement, $b-c$ equals the outsiders' loss. [Coalition externalities](CoalitionExternalities.md) · [Continuation externalities](CommonInformation.md).
 
 ## Complete information
@@ -24,7 +26,22 @@ q>\frac{c_H-b_L}{b_H-b_L},\qquad q=\Pr(H).
 $$
 Below $c_H$ the low-cost type yields a nonpositive margin. At $c_H$ the buyer pools types, and above it increasing price only lowers the value. Thus strict bilateral surplus in one state does not guarantee a viable bid.[^quote]
 
-**Legal example.** Fix an eight-card goal and focal buyer count two. The weak row $(2,1,5,0)$ has $(b_L,c_L)=(10,10)$ and the strong row $(2,2,2,2)$ has $(b_H,c_H)=(100,40)$. The named seller privately distinguishes them by their goal count. Both rows coexist with the same buyer hand, and appending zero gives a five-seat instance. An exogenous public signal can select just these rows and deliver $q=1/4$. To implement that prior under uniform dealing, if the two row masses conditional on the buyer hand are $w_H,w_L>0$, choose signal likelihoods $a_H,a_L\in(0,1]$ with $a_H/a_L=w_L/(3w_H)$. The resulting participation threshold is $1/3$. The strong row has \$60 surplus but no posted bid has positive expected gain. This is a reduced protocol with an explicit information structure.
+**Legal adverse-selection witness.** The eight-card goal rows $(2,1,5,0)$ and $(2,2,2,2)$ give $(b_L,c_L)=(r,r)$ and $(b_H,c_H)=(r+3B/4,r+B/4)$ by the unit valuation formula. The buyer sees the same hand in both worlds and the seller's count identifies the row. For $B>0$ the pooled positive-gain threshold with continuous prices is $q>1/3$. The strong row has surplus $B/2$ but no posted bid earns strictly positive profit at $q\le1/3$. Indeed serving only the weak state yields nonpositive margin and serving both at a price covering the high cost needs a pooled cap strictly above $r+B/4$. Any $q\in(0,1)$ can be induced from positive original row masses $w_H,w_L$ by a public event with likelihood ratio $q w_L/((1-q)w_H)$, scaled to valid probabilities. This is a reduced information protocol with a constant-sum settlement realization.
+
+
+## Finite private costs and optimal allocation
+
+Assume a risk-neutral seller has ordered positive-prior private costs $c_1<\cdots<c_K$, buyer values $v_i$, allocation probabilities $z_i\in[0,1]$ and expected transfers $t_i$ from buyer to seller. A reporting mechanism can commit to these outcomes. Seller incentive compatibility is possible exactly when $z_i$ is nonincreasing in cost. Adding the two cross-report inequalities gives necessity. For any such allocation the componentwise least payments compatible with seller participation and truthful reporting are
+$$
+t_i^*=c_i z_i+\sum_{j=i}^{K-1}(c_{j+1}-c_j)z_{j+1}.
+$$
+Write $u_i=t_i-c_i z_i$. Local downward cost incentives give $u_i\ge u_{i+1}+(c_{i+1}-c_i)z_{i+1}$, with $u_K\ge0$, proving the lower bounds. Equality in these local constraints yields all cross-report inequalities because every intervening allocation lies between the endpoints of the interval. It also yields nonnegative rents.
+
+Let $\pi_i$ be the type probabilities. The largest ex ante buyer net compatible with that allocation is $\sum_i\pi_i(v_i-\tilde c_i)z_i$, with
+$$
+\tilde c_i=c_i+\frac{\sum_{j<i}\pi_j}{\pi_i}(c_i-c_{i-1})
+$$
+and the second term zero at $i=1$. Interchange the sums in the transfers to obtain the formula. Every nonincreasing allocation is a mixture of deterministic cost cutoffs and zero, with cutoff weights $z_i-z_{i+1}$ at each prefix. Thus a cutoff maximizing the prefix virtual surplus is optimal, and any randomization is over tied best cutoffs. This argument handles nonmonotone virtual surpluses directly through the prefix sums. If the largest nonempty prefix value is nonpositive, no mechanism with strict ex ante buyer participation exists in this class. Ex post buyer participation, private buyer information, budget feasibility in each execution and consent after a report can impose additional constraints. [Finite last-quote games](research/foundations/Equilibria.md).
 
 ## An efficient-allocation obstruction
 

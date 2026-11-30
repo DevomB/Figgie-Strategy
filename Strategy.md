@@ -1,6 +1,6 @@
 # Figgie strategy playbook
 
-Choose a family by the decision in front of you. Use expected net chips for one round unless the model explicitly uses a different objective. Four- and five-seat play use the supplied rules. The same leader-gap formulas also apply to the [table-size variants](Regimes.md). [Rules](RULES.md) · [First-principles derivations](Figgie.md).
+Use the [canonical parameters and constraints](Figgie.md) and the information available at the action. Expected net chips is the default objective. The [official rules](RULES.md) supply the standard parameter specialization.
 
 ## Strategy families
 
@@ -49,23 +49,23 @@ Run **lake build** from the repository root. [The umbrella module](proofs/Figgie
 | Module | Scope |
 | --- | --- |
 | [Rules](proofs/Figgie/Rules.lean) | Suits, decks, bonus sizes, prior. |
-| [Inference](proofs/Figgie/Inference.lean) | Hand weights, slot enumeration, mechanical ledger feasibility. |
-| [Settlement](proofs/Figgie/Settlement.lean) | Conservation, division of the bonus, strict locks and pivotal transfers. |
+| [Inference](proofs/Figgie/Inference.lean) | Pascal and Vandermonde, suit-swap likelihood order, prior-weighted finite means and ledger feasibility. |
+| [Settlement](proofs/Figgie/Settlement.lean) | Arbitrary pool and redemption conservation, share invariance, strict locks, pivotal criteria and parity. |
 | [Decision](proofs/Figgie/Decision.lean) | Take or pass, regret, selection sensitivity, pennies, Bellman verification. |
-| [Opening](proofs/Figgie/Opening.lean) | Opening hand values and table-size census. |
+| [Opening](proofs/Figgie/Opening.lean) | Heterogeneous slot allocations with exact support and normalization, weighted recurrence and named quote moments. |
 | [Examples](proofs/Figgie/Examples.lean) | Worked positions and card bundles. |
-| [Equilibrium](proofs/Figgie/Equilibrium.lean) | Best-response inequalities for the strategic last-quote games. |
-| [Benchmarks](proofs/Figgie/Benchmarks.lean) | Exact all-hand policy comparisons under a declared quote protocol. |
-| [Sequence](proofs/Figgie/Sequence.lean) | Continuation thresholds, reset effects, and risk in the worked puzzle. |
+| [Equilibrium](proofs/Figgie/Equilibrium.lean) | Symbolic last-ask and fixed-fill price inequalities, with a parameterized settlement witness. |
+| [Benchmarks](proofs/Figgie/Benchmarks.lean) | Nonnegative regret for arbitrary finite weighted quote cells. |
+| [Sequence](proofs/Figgie/Sequence.lean) | Symbolic follow-up and survival thresholds with a computed continuation witness. |
 | [MarketReset](proofs/Figgie/MarketReset.lean) | Optimal timed resets, reposting, and exact hazard examples. |
 | [OrderFlow](proofs/Figgie/OrderFlow.lean) | Timing-based inference, probe thresholds, and the effect of seller repricing. |
-| [Signaling](proofs/Figgie/Signaling.lean) | Type-dependent value and best responses in the costly-reset equilibrium. |
+| [Signaling](proofs/Figgie/Signaling.lean) | Symbolic sender and receiver thresholds with a costly-reset settlement witness. |
 | [Identification](proofs/Figgie/Identification.lean) | Exact cue interaction and the value of joint observation. |
 | [Robustness](proofs/Figgie/Robustness.lean) | Exact guarantees under persistent and branch-specific ambiguity. |
 | [InventoryFiber](proofs/Figgie/InventoryFiber.lean) | Disconnected quote-conditioned support and its pricing effect. |
 | [LikelihoodBounds](proofs/Figgie/LikelihoodBounds.lean) | Minorization for an independent inventory proposal. |
-| [ContinuationExternality](proofs/Figgie/ContinuationExternality.lean) | Two-window seller costs and downstream quote-grid effects. |
-| [PartialIdentification](proofs/Figgie/PartialIdentification.lean) | Joint-cell intervals, robust monotonicity, and probe thresholds. |
+| [ContinuationExternality](proofs/Figgie/ContinuationExternality.lean) | Symbolic markup and tick bounds with two-window settlement witnesses. |
+| [PartialIdentification](proofs/Figgie/PartialIdentification.lean) | Finite payoff certificate, binary intervals and probe thresholds. |
 | [Reachability](proofs/Figgie/Reachability.lean) | Bounded integer allocation, mandatory-sale inequalities, sorted-prefix feasibility. |
 | [Bargaining](proofs/Figgie/Bargaining.lean) | Pooled-bid thresholds, allocation incentives, minimum payments, reset incentives. |
 | [InformationValue](proofs/Figgie/InformationValue.lean) | Positive-part identity and weighted binary signal refinement. |

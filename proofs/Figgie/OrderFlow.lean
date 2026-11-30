@@ -19,13 +19,17 @@ def probeGain (goodGain badLoss cutoffSurvival : Rat) : Rat :=
   (goodGain * (1 - cutoffSurvival * cutoffSurvival) -
     badLoss * (1 - cutoffSurvival)) / 2
 
-theorem probe_figgie_values (extra : List Nat) (h : extra = [] ∨ extra = [0]) :
-    payout 10 3 ([3, 2, 2] ++ extra) - payout 10 2 ([4, 2, 2] ++ extra) = 60 ∧
-    payout 10 3 ([1, 4, 2] ++ extra) - payout 10 2 ([2, 4, 2] ++ extra) = 10 := by
-  rcases h with rfl | rfl <;> decide +kernel
+theorem probe_figgie_values (extra : Nat) :
+    payout 10 3 ([3, 2, 2] ++ List.replicate extra 0) - payout 10 2 ([4, 2, 2] ++ List.replicate extra 0) = 60 ∧
+    payout 10 3 ([1, 4, 2] ++ List.replicate extra 0) - payout 10 2 ([2, 4, 2] ++ List.replicate extra 0) = 10 := by
+  simp (disch := first | decide | simp) only [payout, payout_append_zeros]
+  decide +kernel
 
-theorem probe_buy_on_early_mark (survival : Rat) :
-    0 < (25 : Rat) * (2 * survival) - 25 ↔ (1 / 2 : Rat) < survival := by grind
+theorem probe_buy_on_early_mark (earlyGain loss likelihoodFactor : Rat)
+    (positive : 0 < earlyGain) :
+    0 < earlyGain * likelihoodFactor - loss ↔ loss / earlyGain < likelihoodFactor := by
+  rw [Rat.div_lt_iff positive]
+  grind
 
 theorem probe_silence_and_censored_mark (survival : Rat)
     (positive : 0 < survival) (before : survival < 1) :
@@ -59,33 +63,17 @@ theorem probe_exact_values :
     probeGain 24 26 (13 / 24) - 3 = -23 / 48 := by
   decide +kernel
 
-def voluntaryProbePrior (handSize : Nat) : Rat :=
-  let favorable := choose handSize 1 * choose handSize 3 * choose handSize 2
-  let stranded := choose handSize 1 * choose handSize 1 * choose handSize 4
-  (favorable : Rat) / ((favorable + stranded : Nat) : Rat)
-
-def voluntaryProbeGain (prior price cutoffSurvival : Rat) : Rat :=
-  probeGain (2 * prior * (70 - price)) (2 * (1 - prior) * (price - 10)) cutoffSurvival
-
-theorem voluntary_probe_payouts (extra : List Nat) (h : extra = [] ∨ extra = [0]) :
-    payout 8 3 ([0, 3, 2] ++ extra) - payout 8 2 ([1, 3, 2] ++ extra) = 70 ∧
-    payout 8 3 ([0, 1, 4] ++ extra) - payout 8 2 ([1, 1, 4] ++ extra) = 10 ∧
-    payout 8 1 ([2, 3, 2] ++ extra) - payout 8 0 ([3, 3, 2] ++ extra) = 10 ∧
-    payout 8 1 ([2, 1, 4] ++ extra) - payout 8 0 ([3, 1, 4] ++ extra) = 10 := by
-  rcases h with rfl | rfl <;> decide +kernel
-
-theorem voluntary_probe_exact_values :
-    voluntaryProbePrior 10 = 18 / 25 ∧ voluntaryProbePrior 8 = 14 / 19 ∧
-    voluntaryProbeGain (voluntaryProbePrior 10) 54 (77 / 144) = 4489 / 1800 ∧
-    voluntaryProbeGain (voluntaryProbePrior 10) 54 (1 / 4) = 39 / 25 ∧
-    voluntaryProbeGain (voluntaryProbePrior 8) 55 (15 / 28) = 2535 / 1064 ∧
-    voluntaryProbeGain (voluntaryProbePrior 8) 55 (1 / 4) = 225 / 152 := by
+theorem voluntary_probe_payouts (extra : Nat) :
+    payout 8 3 ([0, 3, 2] ++ List.replicate extra 0) - payout 8 2 ([1, 3, 2] ++ List.replicate extra 0) = 70 ∧
+    payout 8 3 ([0, 1, 4] ++ List.replicate extra 0) - payout 8 2 ([1, 1, 4] ++ List.replicate extra 0) = 10 ∧
+    payout 8 1 ([2, 3, 2] ++ List.replicate extra 0) - payout 8 0 ([3, 3, 2] ++ List.replicate extra 0) = 10 ∧
+    payout 8 1 ([2, 1, 4] ++ List.replicate extra 0) - payout 8 0 ([3, 1, 4] ++ List.replicate extra 0) = 10 := by
+  simp (disch := first | decide | simp) only [payout, payout_append_zeros]
   decide +kernel
 
-theorem shared_signal_rent_bound (buyerValue : Rat) (price : Nat)
-    (nextTickRejected : ¬ ((price + 1 : Nat) : Rat) < buyerValue) :
-    buyerValue - (price : Rat) ≤ 1 := by
-  simp only [Rat.natCast_add, Rat.natCast_ofNat] at nextTickRejected
-  grind
+
+theorem shared_signal_rent_bound (buyerValue price tick : Rat)
+    (nextTickRejected : ¬ price + tick < buyerValue) :
+    buyerValue - price ≤ tick := by grind
 
 end Figgie

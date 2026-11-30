@@ -98,14 +98,14 @@ theorem sum_bonus_awards (top : Nat) (award : Rat) (counts : List Nat) :
       simp [Rat.natCast_add, Rat.add_mul, Rat.add_comm]
     · simp [hx, Rat.zero_add]
 
-theorem pot_conservation (counts : List Nat) (h : counts ≠ []) :
+theorem pot_conservation (counts : List Nat) (h : counts ≠ []) (pool redemption : Rat) :
     let top := counts.max h
     let winners := (counts.count top : Rat)
-    10 * (counts.sum : Rat) + bonusAwards top (bonus counts.sum / winners) counts = 200 := by
+    redemption * (counts.sum : Rat) +
+      bonusAwards top ((pool - redemption * (counts.sum : Rat)) / winners) counts = pool := by
   dsimp
   rw [sum_bonus_awards, Rat.mul_comm (counts.count (counts.max h) : Rat), Rat.div_mul_cancel]
-  · unfold bonus
-    grind
+  · grind
   · intro hz
     have := Rat.natCast_eq_zero_iff.mp hz
     have := List.count_pos_iff.mpr (List.max_mem h)
@@ -113,8 +113,49 @@ theorem pot_conservation (counts : List Nat) (h : counts ≠ []) :
 
 theorem cash_conservation (buyer seller price : Rat) :
     (buyer - price) + (seller + price) = buyer + seller := by grind
+def payoutWith (redemption bonusAmount : Rat) (own : Nat) (rivals : List Nat) : Rat :=
+  redemption * (own : Rat) + bonusAmount * shareAgainst own rivals
+
 def payout (goalSize own : Nat) (rivals : List Nat) : Rat :=
-  10 * (own : Rat) + bonus goalSize * shareAgainst own rivals
+  payoutWith 10 (bonus goalSize) own rivals
+
+/-- Padding below the focal level, or changing only outsiders when already behind,
+    cannot affect the focal share. -/
+theorem share_append_irrelevant (own : Nat) (rivals extra : List Nat)
+    (irrelevant : (∀ x ∈ extra, x < own) ∨ ∃ x ∈ rivals, own < x) :
+    shareAgainst own (rivals ++ extra) = shareAgainst own rivals := by
+  rcases irrelevant with below | ⟨x, member, greater⟩
+  · have noGreater : extra.any (fun x => decide (own < x)) = false := by
+      apply List.any_eq_false.mpr
+      intro x member
+      have hx := below x member
+      simp [show ¬ own < x by omega]
+    have noTies : extra.count own = 0 := by
+      apply List.count_eq_zero.mpr
+      intro member
+      have hx := below own member
+      omega
+    simp [shareAgainst, noGreater, noTies]
+  · have behind : rivals.any (fun x => decide (own < x)) = true :=
+      List.any_eq_true.mpr ⟨x, member, by simp [greater]⟩
+    simp [shareAgainst, behind]
+
+/-- An arbitrary number of empty goal holdings preserves a share on a positive goal. -/
+theorem payout_append_zeros (redemption bonusAmount : Rat) (own : Nat) (rivals : List Nat)
+    (extra : Nat) (positive : 0 < own ∨ ∃ x ∈ rivals, 0 < x) :
+    payoutWith redemption bonusAmount own (rivals ++ List.replicate extra 0) =
+      payoutWith redemption bonusAmount own rivals := by
+  unfold payoutWith
+  have irrelevant : (∀ x ∈ List.replicate extra 0, x < own) ∨ ∃ x ∈ rivals, own < x := by
+    by_cases owns : 0 < own
+    · left
+      intro x member
+      have zero := (List.mem_replicate.mp member).2
+      simpa [zero] using owns
+    · right
+      obtain ⟨x, member, greater⟩ := positive.resolve_left owns
+      exact ⟨x, member, by omega⟩
+  rw [share_append_irrelevant own rivals _ irrelevant]
 -- Bonus changes for one transfer.
 
 theorem share_positive_iff (own : Nat) (rivals : List Nat) :
@@ -203,11 +244,32 @@ theorem buy_pivotal_iff (own seller : Nat) (outsiders : List Nat) :
       exact notSolo
     · grind
 
-theorem heads_up_pivots :
-    ∀ (buyer seller : Fin 11), 0 < seller →
-      (buyer.val + seller.val = 8 ∨ buyer.val + seller.val = 10) →
-      let half := (buyer.val + seller.val) / 2
-      shareAgainst (buyer.val + 1) [seller.val - 1] - shareAgainst buyer.val [seller.val] =
-        if buyer.val = half ∨ buyer.val + 1 = half then 1 / 2 else 0 := by decide +kernel
+
+theorem heads_up_share (own rival : Nat) :
+    shareAgainst own [rival] =
+      if own < rival then 0 else if own = rival then 1 / 2 else 1 := by
+  by_cases lt : own < rival
+  · simp [shareAgainst, lt]
+  · by_cases eq : own = rival
+    · subst rival
+      simp [shareAgainst]
+    · simp [shareAgainst, lt, eq, Ne.symm eq]
+      decide +kernel
+
+theorem heads_up_even (buyer seller half : Nat) (hasCard : 0 < seller)
+    (total : buyer + seller = 2 * half) :
+    shareAgainst (buyer + 1) [seller - 1] - shareAgainst buyer [seller] =
+      if buyer = half ∨ buyer + 1 = half then 1 / 2 else 0 := by
+  simp only [heads_up_share]
+  repeat' first | omega | split
+  all_goals decide +kernel
+
+theorem heads_up_odd (buyer seller half : Nat) (hasCard : 0 < seller)
+    (total : buyer + seller = 2 * half + 1) :
+    shareAgainst (buyer + 1) [seller - 1] - shareAgainst buyer [seller] =
+      if buyer = half then 1 else 0 := by
+  simp only [heads_up_share]
+  repeat' first | omega | split
+  all_goals decide +kernel
 
 end Figgie

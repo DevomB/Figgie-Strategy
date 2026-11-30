@@ -1,5 +1,7 @@
 # Algebraic equilibrium regimes for strategic quote resets
 
+[Canonical parameters, admissibility and settlement](Figgie.md).
+
 A parameterized finite Figgie protocol can have genuinely different active equilibria. Here is a classification that allows randomized signals and randomized execution. The same model also shows which payoff equalities create boundaries.
 
 ## The protocol and the parameters
@@ -26,7 +28,7 @@ It remains to take $r_F=0$. Only the costly route can execute. If only $H$ uses 
 
 **Proof of sufficiency and consistency.** Substitute each row into the two seller comparisons and the buyer posterior rule. For free pooling a reset can be rejected. For costly pooling an unused free route can be rejected, and for separating or costly mixing the free route is either low-only or unused. A pessimistic belief after any such unused route is the limit of completely mixed strategies where the low type trembles onto that route with probability $\epsilon$ and the high type with probability $\epsilon^2$. The two routes can receive these perturbations simultaneously. Positive-probability beliefs obey Bayes. This verifies sequential equilibrium of the reduced protocol. Passing by both types with both routes rejected is also sustainable at any prior with such off-path beliefs.[^rules]
 
-**Figgie instance.** The legal strong row $(2,2,2,2)$ and weak rows $(2,3,0,3)$ and $(2,3,3,0)$ yield $g_H=55,g_L=25,d_H=5,d_L=25$ at a \$95 ask. At four seats the stated public conditioning gives $q=405/533$ and $t=5/6$. A \$15 fee yields costly mixing. The weak seller uses the reset with probability $81/128$, the buyer accepts a costly offer with probability $3/5$, and the high seller earns \$18 in expectation. A \$30 fee yields separation, certain acceptance on the costly route, and \$25 for the high seller. With five seats the same rows append zero and the initial prior changes to $7/9$. The fee thresholds stay the same. If the public signal changes the prior above $5/6$, free pooling and mixing on the free route coexist for the \$30 fee. [Deal weights, reset availability and prior](StrategicSignals.md).
+**Official payoff realization.** The strong row $(2,2,2,2)$ and weak rows $(2,3,0,3)$, $(2,3,3,0)$ give the margins by substituting into the [unit valuation](research/foundations/Valuation.md). On an interval of feasible asks with $d_H,d_L>0$, the price influences both the receiver threshold $t$ and the two sender fee cutoffs $g_L,g_H$. The prior $q$ is determined by the named capacities and any public announcement. [Capacity-dependent weights and route realization](StrategicSignals.md).
 
 ## Equality cases and unused routes
 
@@ -38,7 +40,7 @@ The following conditions parameterize all execution outcomes including $q=t$, $c
 - **Only the costly route executes and both types use it.** The high seller always resets. Let $\ell\in(0,1]$ be the low seller's reset probability and $r\in(0,1]$ the buyer's costly-route acceptance. The exact conditions are
   $$
   r\ge c/g_L,\qquad
-  r>c/g_L\ Longrightarrow\ \ell=1,qquad
+  r>c/g_L\Longrightarrow\ \ell=1,qquad
   \begin{cases}
   \ell\le \ell^*, & r=1,\\
   \ell=\ell^*, & 0<r<1,
@@ -50,6 +52,8 @@ The following conditions parameterize all execution outcomes including $q=t$, $c
 For costly-only outcomes an unused free route can be rejected with a pessimistic belief. If it is reached, Bayes requires the favorable posterior to be at most $t$ for rejection. The free offer can be used by any residual seller probability receiving zero payoff, provided this posterior condition holds. The same condition covers inactive play, where the costly route is unused and both types may pass or pool on a rejected free offer. Completeness follows from the same seller comparisons. If an unused free route was assigned positive acceptance in a costly pooling assessment, lowering its acceptance to zero leaves its execution outcome feasible.
 
 ## Why finite protocol regimes are semialgebraic
+
+The [finite type and message theorem](research/foundations/Equilibria.md#equilibrium-of-a-last-quote) includes route and price as components of the same message. This section extends the parameter-region argument to extensive forms.
 
 Consider a finite game tree of fixed structure, fixed information sets with perfect recall, fixed positive chance support, and polynomial chance probabilities and payoffs in a parameter $\theta$ restricted to a semialgebraic domain. Use strategy probabilities and values as variables. In the finite strategic form, require simplex constraints and
 $$

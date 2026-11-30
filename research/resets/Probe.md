@@ -1,55 +1,32 @@
 # Using a quote reset to buy information
 
-Resetting the book can induce new order flow. The following cases vary which events are observed and which fills are voluntarily supplied. [Filtering and reset control](Filtering.md).
+Use the [canonical settlement](../../Figgie.md) and the [marked process filter](Filtering.md). A probe may be a reset, an observation purchase or another action that changes later evidence. Fix a feasible later trade and a committed price, and compare policies that can afford the probe and the trade. Repricing or changing the later menu is part of the payoff and observation experiment.
 
 ## A reset that buys information
 
-Now the reset prevents no damaging rival trade. Its only purpose is to generate order flow. Use a known ten-card goal suit with a \$100 bonus. The public information fixes the focal hand and says the goal counts are one of two legal rows. The two states swap rival seats A and B, so the conditional deal weights are equal. A fifth seat can be added with zero goal cards. The focal seat holds two goal cards in both worlds. A will offer one goal card at \$35 at settlement, independently of what happens earlier.
-
-| World | Goal counts, focal then A, B and C | Gross value of buying from A | Gain at \$35 |
-| --- | --- | ---: | ---: |
-| $H$ | $(2,4,2,2)$ | \$60 | \$25 |
-| $L$ | $(2,2,4,2)$ | \$10 | −\$25 |
-
-In $H$ a purchase from A creates a two-way tie. In $L$ it leaves B ahead. Without a probe, the buyer has zero expected gain at \$35. Before this final offer the focal seat can pay \$3 for a known non-goal card from an unaffected seat, clearing the book. If it does, A may post one nonexecuting marker quote before the final offer. The first marker arrives at rate $2\mu$ in $H$ and $\mu$ in $L$. If the focal seat passes on the reset, there is no marker. The scripted final offer and payoff stay the same. Thus the reset fee purchases a signal about where the cards sit; the deck and immediate payout are already known.[^probe]
-
-Put $u=e^{-\mu t}$. A marker observed at exact time $t$ has likelihood ratio $2u$ for $H$ versus $L$. After silence through $t$ the posterior on $H$ is $u/(1+u)$. A marker observed only as “arrived by $t$” has posterior $(1+u)/(2+u)$. At one half-life the three posteriors are $1/2$ for the exact arrival density, $1/3$ for silence and $3/5$ for the censored arrival. Exact arrival at time $t$ is priced using its density. The censored event pools earlier and later arrivals.
-
-The subsequent trade is profitable when the posterior on $H$ is greater than one half. With the exact trace, buy only if the marker arrived before $t_c=(\log 2)/\mu$. Arrival after $t_c$ and silence both lead to a pass. If the deadline is $T$, write $s=\min(T,t_c)$. The gross value of the experiment is
+Let $w$ have posterior mass $\pi_w$ and let $f_w$ be the later net take margin. An observable mark-and-time pair has a density with respect to counting measure on marks and Lebesgue measure on time. A no-mark deadline observation is an atom. If conditional densities are $l_w(o)$ against the combined reference measure $\nu$, the exact optional take value after probing is
 $$
-\frac{25}{2}\left[(1-e^{-2\mu s})-(1-e^{-\mu s})\right]
-=\frac{25}{2}(e^{-\mu s}-e^{-2\mu s}).
+\int \left(\sum_w \pi_w f_w l_w(o)\right)_+\,d\nu(o).
 $$
-The first term is expected profit when an accepted mark occurs in $H$. The second subtracts expected loss from accepted marks in $L$. A buyer who sees only the end-of-window bit buys on any arrival and passes on silence. The formula for that buyer uses $s=T$ even when $T>t_c$, so it also takes late marks that are individually bad. A binary observer allowed to choose an earlier observation cutoff can recover the exact trace policy in this particular problem by recording “arrived before $t_c$.”[^timing]
+Include availability in the observation and use zero on branches with no trade. For an unchanged trade with no other signal the strict probe fee cap is this value minus $(\sum_w\pi_w f_w)_+$. Under a coarsening, integrate the signed density over each coarsened observation before taking its positive part. The precise trace strictly improves on a finite coarsening exactly when a positive-mass coarse cell contains both positive and negative fine joint margins on sets of positive measure. This follows from the positive/negative-part identity. If possible before the probe, an optimal binary message reporting the sign of the posterior margin recovers the entire value for this one decision; it need not preserve value at other prices or with other actions.
 
-At $\mu=\log 2$ per minute and a two-minute deadline, the precise timing protocol is worth **\$3.125** before the fee and **\$0.125** after the fee. The end-of-window bit is worth **\$2.34375** before the fee and **−\$0.65625** after the fee, so a buyer with only that bit should pass on the reset. Timing adds **\$0.78125** per candidate experiment before deciding whether to run it. Both experiments learn zero bits about the goal suit. The decision depends on the direction and timing of evidence about the rival leader.[^timing]
+For two payoff classes let $a=\pi_H f_H>0$ and $b=-\pi_L f_L>0$. Let the first mark arrive at rates $\lambda_H>\lambda_L>0$, with no subsequent informative event. Buy on an arrival at $t$ exactly when $a\lambda_H e^{-\lambda_Ht}>b\lambda_L e^{-\lambda_Lt}$. The accepted interval has endpoint
+$$
+t_*=\min\{T,\max\{0,\log(a\lambda_H/(b\lambda_L))/(\lambda_H-\lambda_L)\}\}.
+$$
+Add $(a e^{-\lambda_H T}-b e^{-\lambda_L T})_+$ for silence. The total value before fee is $a(1-e^{-\lambda_Ht_*})-b(1-e^{-\lambda_Lt_*})$ plus that silence term. This is obtained by integrating the signed first-mark density over its positive interval. The terminal arrival bit instead chooses whether to act on the whole time interval, so use the positive part of the same signed integral with $T$ substituted for $t_*$. In the region $a\le b$ silence and no-probe value are zero. For $a\lambda_H>b\lambda_L$, a long enough deadline puts both positive and negative times in the arrival cell. A fee strictly between the two values then makes exact observation profitable and the arrival bit unprofitable. This is an open parameter condition.
 
 ### Charge for revealing the probe
 
-Suppose A's final price rises by $\delta\ge0$ following a public reset, with the same marker law and the no-reset price remaining \$35. The favorable margin becomes $a=25-\delta$ and the unfavorable loss becomes $b=25+\delta$. A marker justifies buying when $2e^{-\mu t}>b/a$ for $a>0$. For $0\le\delta<25/3$ and a deadline long enough to reach the crossing, integrate up to the remaining survival factor $b/(2a)$. The gross signal value is
-$$
-\frac12\left[a\left(1-\left(\frac{b}{2a}\right)^2\right)
-             -b\left(1-\frac{b}{2a}\right)\right]
-=\frac{(25-3\delta)^2}{8(25-\delta)} .
-$$
-At or above $\delta=25/3$, even the fastest possible mark cannot make the purchase strictly profitable. An added dollar within the active range reduces the gross value in the example to $121/48$ dollars, below the \$3 fee. Solving the gross value equal to \$3 gives a break-even surcharge of $7-\tfrac43\sqrt{26}$ dollars, about \$0.2013. The surcharge is an input to a sensitivity experiment. A strategic account of the seller choosing it needs a model of what the seller learns and how they quote.[^price]
+If a public probe adds a price surcharge $\delta$, replace $f_w$ by $f_w-\delta$ for surviving executable quotes. Holding the evidence and feasibility law fixed, the optimal gross probe continuation is convex and nonincreasing in $\delta$, with slope between minus one and zero. Each posterior branch contributes the positive part of an affine function, and dominated convergence gives the one-sided slopes as execution probabilities with the respective tie conventions. At $a\le b$, a positive arrival margin disappears when $a\lambda_H\le b\lambda_L$. This provides a sharp no-signal region while the shape of the fee threshold follows from the integral.
 
 ### Let the seller consent in every world
 
-The equal-prior example uses a committed final quote. Its high-value world would cost seller A \$60 to sell, above the \$35 ask. A second probe keeps the information result while giving the seller a positive margin in both worlds. Use an eight-card goal and the two rows $(2,1,3,2)$ and $(2,1,1,4)$, in the same seat order. A holds one goal card and is behind in both worlds, so selling costs A exactly \$10. Buying from A gives the focal seat a tie in the first row and leaves it behind in the second. The gross values are \$70 and \$10. Let B post the marker at rates $2\mu$ and $\mu$, based on B's own goal count of three or one.
+Suppose all relevant seller floors are at most $W_{\max}$, and the buyer values in two classes are $V_H>V_L$. A committed common ask $p$ is strictly acceptable to sellers in every world and gives the buyer a nonpositive prior gain, but positive early-mark gain, if
+$$
+p>W_{\max},\quad p\ge\pi V_H+(1-\pi)V_L,\quad
+p<\frac{\pi\lambda_H V_H+(1-\pi)\lambda_L V_L}{\pi\lambda_H+(1-\pi)\lambda_L}.
+$$
+Assume $0<\pi<1$. The upper endpoint is strictly above the pooled cap because the early likelihood favors the high-payoff state. These are the exact conditions for this regime, with a positive remaining interval and $V_L<p<V_H$. Capacity-dependent $\pi$ follows from the [rival column weights](../foundations/Inference.md#rival-column-law-and-marked-coefficients). Official settlement realizes constant seller cost $r$ and buyer values $r+B/2,r$ with goal counts $(2,1,3,2)$ and $(2,1,1,4)$. The price and fee can be chosen from the preceding intervals, with the modeled grid and cash constraints checked separately.
 
-Given the focal hand, the first row's weight is $\binom m1\binom m3\binom m2$, and the second's is $\binom m1^2\binom m4$. A reset offer scripted from A's possession of a selected non-goal suit can be conditioned on without changing that ratio. A has the same number of non-goal slots in both worlds and the non-goal cards fill those slots uniformly. The favorable prior $\pi$ is $18/25$ at four seats and $14/19$ at five. Use a fixed final integer ask $p=54$ at four seats or $p=55$ at five. The prior-based buyer passes at either price, and the seller earns a positive margin whenever a sale occurs.
-
-Write $a=\pi(70-p)$ and $b=(1-\pi)(p-10)$ for the weighted gain and loss. The exact timestamp rule buys when $2a e^{-\mu t}>b$. At the clipped optimal cutoff $v=e^{-\mu t}$ the gross value is $a(1-v^2)-b(1-v)$. The following results use the same two-minute deadline and clock rate $\mu=\log 2$ per minute, with a \$2 reset fee.
-
-| Seats | Buy-on-arrival cutoff $e^{-\mu t}>$ | Net gain, exact time | Net gain, terminal arrival bit |
-| ---: | ---: | ---: | ---: |
-| 4 | $77/144$ | $889/1800\approx0.494$ | $-11/25=-0.44$ |
-| 5 | $15/28$ | $407/1064\approx0.383$ | $-79/152\approx-0.520$ |
-
-In both cases the seller can profitably honor the offer regardless of where B's signal points. The result still depends on the price being committed. Suppose instead A and the buyer share the posterior induced by the public signal, A can freely set an affordable integer price afterward, and A has the only sell opportunity. At a profitable accepted quote, the buyer's expected surplus is at most \$1. If it were greater, A could raise the ask by a dollar, still get execution, and earn more. The bankroll is assumed sufficient for that increment. With only this follow-up trade, the buyer cannot recover a \$2 probe cost under that pricing rule. The timing signal needs price commitment, restricted repricing, or a different market structure to deliver the calculated buyer surplus.[^voluntary]
-
-[^probe]: [probe_figgie_values](../../proofs/Figgie/OrderFlow.lean) checks the two Figgie payoffs and their persistence at five seats. The equal prior uses equal hand sizes and the interchange of A and B under a uniform deal.
-[^timing]: [OrderFlow](../../proofs/Figgie/OrderFlow.lean) proves the buy-on-early-mark inequality and the completed-square identity for the information value. It checks the exact net figures for both observation protocols.
-[^price]: [probe_gain_at_cutoff](../../proofs/Figgie/OrderFlow.lean) verifies the maximizing cutoff's quadratic identity. The fee condition follows by multiplying the positive denominator and solving $9\delta^2-126\delta+25=0$ on the active interval.
-[^voluntary]: [OrderFlow](../../proofs/Figgie/OrderFlow.lean) checks seller costs, both prior weights, the four gross gains, and the one-tick bound for the accepted monopoly price. The event-density sign gives the policy and the quadratic payoff integral gives its value.
+If buyer and seller share the posterior and a single seller can freely reprice after the experiment on an affordable grid of tick $\delta>0$, a profitable applied ask cannot leave buyer margin strictly greater than $\delta$ whenever the next tick is feasible. Raising the price by one tick would preserve strict buyer acceptance and improve seller payoff. Under that hypothesis a fee above $\delta$ cannot be recovered through that one follow-up trade. The information technology and the mechanism allocating its rents are distinct parameters. [Finite signaling](../foundations/Equilibria.md) · [Lean two-rate examples and grid bound](../../proofs/Figgie/OrderFlow.lean).

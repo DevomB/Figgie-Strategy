@@ -1,44 +1,14 @@
-# Trading assumptions and exact opening sums
+# Opening evaluation under a specified quote mechanism
 
-This derivation specifies the opening action law and the exact quantity underlying the [benchmark comparisons](../../Benchmarks.md).
+Inherit the [state and deal law](../../Figgie.md). Fix a terminal quote experiment $L(e\mid D,X)$, where $e$ is a complete observable cell including the focal hand, side, named counterparty and suit when revealed. A price can be part of the observation or a common experimental input. Take likelihood zero on infeasible quotes and allocate remaining probability to no opportunity.
 
-## Trading model
-
-Fix one focal seat and a named counterparty. Deal as in the supplied rules at four or five seats. Select one suit uniformly, independently of the deal. Schedule exactly one terminal quote at price $p$ in that suit.
-
-- In the **offer model**, the counterparty offers one card if they hold at least $k$ cards of the sampled suit. The focal seat can buy or pass.
-- In the **bid model**, the counterparty bids for one card if they already hold at least $k$ cards of the sampled suit. The focal seat can sell or pass if they hold one.
-- With no execution the opening holdings settle as dealt. A scheduled opportunity that produces no quote or no legal fill contributes zero incremental chips.
-
-The counterparty's inventory threshold $k$ is either one or two. It is the complete posting policy in the model. Price and suit selection follow the stated design. The focal player observes their complete hand and any quote. The post-ante bankroll is a hard cash limit in this model. At the displayed prices it can cover any one purchase.
-
-This model isolates the consequences of getting the final action right. It specifies the quote-generating policy as an input and evaluates an optimal response to that policy. Equilibrium selection belongs to the separate strategic model in which the quoting player can choose price and participation. [Last-quote equilibrium](../foundations/Equilibria.md#equilibrium-of-a-last-quote).
-
-## Exact enumeration
-
-Fix the focal hand $h$, the sampled suit $s$, deck $d$, and number of seats $n$. Each initial hand has size $m=40/n$. Let $Y$ be the named rival's count of $s$, $r=d_s-h_s$, and $w_d(h)=\prod_v\binom{d_v}{h_v}$. The probability the quote appears is
+For each cell $e$, use
 $$
-F_k(d,h,s)=\Pr(Y\ge k\mid d,h)
-=\frac{\sum_{y=k}^{\min(m,r)}\binom{m}{y}\binom{(n-2)m}{r-y}}
-       {\binom{(n-1)m}{r}}.
+m_e=\sum_{D,X}\mu_0(D,X)L(e\mid D,X),\qquad
+G_e=\sum_{D,X}\mu_0(D,X)L(e\mid D,X)\,[U_i(D,K')-U_i(D,K)+c_e^{\rm cash}],
 $$
-Omit decks with $w_d(h)=0$. The numerator chooses the named seat's slots and all other rivals' slots independently given $y$. Summing over $y$ counts the allowed selections. For a whole rival count vector $a$, its weight conditional on $d,h$ is $\prod_j\binom m{a_j}/\binom{(n-1)m}{r}$. This gives the different bonus shares before and after the transfer.
+where $c_e^{\rm cash}$ is the signed incremental cash leg. For cells with hidden counterparties, sum over the conditional counterparties as part of the likelihood and payoff. The optimum against passing contributes $(G_e)_+$ and the optimal conditional margin is $G_e/m_e$ on positive mass. Any predictable policy taking with probability $q_e$ contributes $q_eG_e$; its difference from the optimum is the [sign-weighted regret](../../Benchmarks.md#bayes-value-regret-and-execution-rates).
 
-Define the unnormalized quote mass $D$, goal-and-quote mass $Q$, buy value $A$, and sale cost $C$ for this hand and suit:
-$$
-\begin{aligned}
-D &= \sum_d w_d(h)F_k(d,h,s),\\
-Q &= \sum_{d:g(d)=s} w_d(h)F_k(d,h,s),\\
-A &= \sum_{d:g(d)=s} w_d(h)\mathbb E_d[\mathbf 1\{Y\ge k\}(P_i(K^{\rm buy})-P_i(K^{\rm old}))\mid h],\\
-C &= \sum_{d:g(d)=s} w_d(h)\mathbb E_d[\mathbf 1\{Y\ge k\}(P_i(K^{\rm old})-P_i(K^{\rm sell}))\mid h].
-\end{aligned}
-$$
-In the payout subscripts, the superscripts indicate the goal-count vectors before and after the specified transfer. Evaluate the sale only when $h_s>0$. The bonus changes account for both transacting seats, and $P_i$ includes the \$10 face value. The joint margins are $A-pD$ for buying and $pD-C$ for selling. The optimal conditional action takes the trade if and only if the applicable joint margin is positive. The threshold follows by dividing by $D$ when $D>0$.[^enumeration]
+For a count gate $X_{js}\ge k$ following a uniform labeled deal, the named slot marginal sums $\binom{h_j}{y}\binom{H-h_j}{R_s-y}$ over $y\ge k$, divided by $\binom H{R_s}$. Use the marked coefficient for outsiders at each $y$ to compute the conditional settlement moment. At fixed $H,R_s,h_j$, quote frequency decreases weakly as $k$ increases. For normalized valuation there is no such general order: conditioning on a larger $y$ can enter or leave a pivotal cell and can also change deck odds. On the seller side include the focal possession test and use the reverse transfer.
 
-The average chip gain per scheduled trial is the sum of the accepted joint margins over $h,s$, divided by
-$$
-4\cdot12\binom{40}{m}.
-$$
-The factor four comes from the uniform choice of suit. Each of the 12 decks has the same number of possible focal hands. The benchmark passes at exact indifference. Adding $D$ for each accepted hand and suit before dividing gives execution probability. Adding $D-Q$ gives the probability a trial executes a non-goal trade. The ratio of these two quantities is the probability of a non-goal conditional on execution.
-
-[^enumeration]: [openingQuoteTrials](../../proofs/Figgie/Benchmarks.lean) implements the sums. It uses an integer common multiple of the slot-count denominators and 60 units per chip, since every possible tie denominator at four or five seats divides 60. The fractions come from summing the modeled quote and payoff masses before rounding. The sign rule and pointwise regret have deductive proofs in [Decision](../../proofs/Figgie/Decision.lean).
+A uniform scheduled suit, a named rival drawn independently of the holdings, and a possession gate can be substituted to obtain an official-deal illustration. It measures the policy under that experiment. All-deal enumeration is optional because the masses are covered by the [marked coefficient law](../foundations/Inference.md#rival-column-law-and-marked-coefficients), including unequal capacities and any suit size.

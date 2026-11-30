@@ -32,6 +32,23 @@ theorem probe_strict_improvement (gain loss goodProbability fee : Rat) :
      (gain + loss) * goodProbability - loss < gain * goodProbability - fee) ↔
     (fee < gain * goodProbability ∧ fee < loss * (1 - goodProbability)) := by grind
 
+/-- A feasible dual certificate bounds expected payoff under every nonnegative
+    mass on a finite support, once the moments fix the certificate's mean. -/
+theorem finite_payoff_certificate {World : Type} (worlds : List World)
+    (mass payoff certificate : World → Rat)
+    (valid : ∀ w ∈ worlds, 0 ≤ mass w ∧ certificate w ≤ payoff w) :
+    (worlds.map fun w => mass w * certificate w).sum ≤
+      (worlds.map fun w => mass w * payoff w).sum := by
+  induction worlds with
+  | nil => simp
+  | cons w rest ih =>
+    have localBound := valid w (by simp)
+    have head := Rat.mul_le_mul_of_nonneg_left localBound.2 localBound.1
+    have tail := ih (fun v hv => valid v (List.mem_cons_of_mem _ hv))
+    simp only [List.map_cons, List.sum_cons]
+    grind
+
+-- A finite arithmetic witness to the strict selective-probe interval.
 theorem asymmetric_cue_example :
     cuePolicyBranch 30 30 6 (7 / 10) (1 / 2) 1 0 = 54 / 5 ∧
     cuePolicyBranch 30 30 6 (7 / 10) (1 / 2) 0 1 = 9 ∧

@@ -1,65 +1,73 @@
-# Pricing cards, positions and trade bundles
+# Settlement valuation and transfer regimes
 
-The payoff comparisons below use the [settlement formula](../../Figgie.md#rules-and-objective). The deck and inventories can be known or averaged over a [private posterior](Inference.md).
+Use the [canonical settlement](../../Figgie.md#settlement-and-objective). Fix a feasible move $K\mapsto K'$ and let $L_i=\sum_s r_s(D)(K'_{is}-K_{is})$. Under any bonus rule the statewise gross gain is $L_i+B(D)(\alpha_i(D,K')-\alpha_i(D,K))$. The explicit regimes below assume equal splitting at the maximum in the goal suit. They apply before averaging over an arbitrary posterior.
 
 ## Pricing cards and positions
 
-### The final transfer
+For a named transfer the buyer cap is $V=U_i(D,K')-U_i(D,K)$, and the seller floor is $W=U_j(D,K)-U_j(D,K')$. With both agents informed of the same state, strict individual gains require $W<p<V$. Intersect this interval with the price domain and cash constraints. For a grid $\eta+\delta\mathbb Z$ with $\delta>0$, the cheapest grid price strictly above $W$ is $\eta+\delta(\lfloor(W-\eta)/\delta\rfloor+1)$; compare it to $V$ after imposing any lower price bound. Both sides may accept at their own equality without a strict gain.
 
-A proposed purchase in suit $s$ from $j$ changes both counts if $g=s$. In a possible world with current goal counts $k$ and that seller able to deliver, define the buyer's gross marginal value as
-$$
-V_i(\omega;s,j)=
-\mathbf 1\{g=s\}\bigl[10+B(G)\{F_i(k+e_i-e_j)-F_i(k)\}\bigr].
-$$
-Here $e_j$ is the vector with one at $j$ and zero elsewhere. To evaluate the share, set $x=k_i$, $y=k_j$, and let $M$ be the largest outsider count with multiplicity $a$. The buyer is behind when $x<\max(y,M)$, alone when $x>\max(y,M)$, and otherwise has share $1/(1+\mathbf 1\{y=x\}+a\mathbf 1\{M=x\})$. Recompute with $(x+1,y-1)$. The corresponding cost for a sale to $j$ is
-$$
-C_i(\omega;s,j)=
-\mathbf 1\{g=s\}\bigl[10+B(G)\{F_i(k)-F_i(k-e_i+e_j)\}\bigr].
-$$
-A transfer toward a seat cannot reduce its bonus share. If it already had a positive share, the extra card and the seller's loss make it the sole leader. If it had zero, any new share is weakly higher. Reversing this argument gives monotonicity for the seller. Conditional on the suit being the goal, either gross marginal is between \$10 and $10+B(G)$.[^shares]
+### Unit purchase and sale regimes
 
-If the game settles after the trade or the pass, the reservation bid is the conditional mean of $V_i$ and the reservation offer is the conditional mean of $C_i$, using the information available at acceptance. A one-dollar tick permits buying at an integer strictly below the cap and selling at an integer strictly above the floor. At indifference both actions give the same expected chips under this model. The \$10 face term has mean $10\Pr(g=s\mid\text{information})$. The bonus term is a probability-weighted change in share. A single common price per suit discards both position and counterparty.
+Write $x$ for the pre-trade buyer count, $y\ge1$ for the seller count, and $b,\ell$ for the outsider maximum and its multiplicity, with $(-\infty,0)$ for no outsiders. Define
+$$
+q_o=1+\mathbf1_{\{y=x\}}+\ell\mathbf1_{\{b=x\}},\qquad
+q_f=1+\mathbf1_{\{y=x+2\}}+\ell\mathbf1_{\{b=x+1\}}.
+$$
+The buyer's share increment $\phi(x,y,b,\ell)$ is
+$$
+\begin{cases}
+0 & x>\max(y,b),\\
+1-1/q_o & x=\max(y,b),\\
+1 & x<\max(y,b),\quad y\le x+1,\ b\le x,\\
+1/q_f & x<\max(y,b),\quad y\le x+2,\ b\le x+1,\quad (y=x+2\ \text{or}\ b=x+1),\\
+0 & x<\max(y,b),\quad (y\ge x+3\ \text{or}\ b\ge x+2).
+\end{cases}
+$$
+The first two cells cover a pre-trade lead: the buyer is sole leader after the move since every rival weakly decreases while the buyer increases. In the remaining cells the old share is zero. Comparing $x+1$ to $\max(y-1,b)$ gives the strict lead, tie or failure inequalities. Integer counts make these cells mutually exclusive and exhaustive. The second cell breaks a tie involving the buyer. The fourth creates one involving the buyer, which may include the seller or surviving outsiders.
 
-For an open bid, let $J$ be the seat that fills it and let $F$ be the event that it fills. If posting can only change whether this transfer executes and settlement follows the opportunity, the bid's value over standing pat is $\Pr(F)\mathbb E[V_i(\omega;s,J)-p\mid F]$. The fill event is selected by the sellers and competing actions. Likewise an open offer earns $\Pr(F)\mathbb E[p-C_i(\omega;s,J)\mid F]$. A one-dollar improvement in priority is worthwhile only if the resulting changes in the fill distribution and continuation cover its price effect. Quotes in all suits clear together after the first execution, so two displayed prices cannot automatically be valued as two guaranteed fills.
+Apply the same table to the reverse transfer to get the seller's share loss. Thus the buyer cap and seller floor for a goal transfer are
+$$
+V=r+B\phi(x,y,b,\ell),\qquad W=r+B\phi(y-1,x+1,b,\ell).
+$$
+The six relevant integer boundaries are comparisons of the initial and final participant counts against one another and the outsider maximum. In particular the buyer can trail an outsider by at most one and the seller by at most two. Seller pivotality follows independently from the reversed inequalities. The leader set is preserved if both comparisons yield the same leaders, which can be read directly from the two participant comparisons and the outsider comparison below. Either participant can be pivotal while the other is not.
+
+For either side $0\le\phi\le1$, and a strictly positive increment is at least $1/n$. This follows from the tie terms and $q_o,q_f\le n$. A move breaking a tie involving the buyer increases the share by at least $1/2$. The full gain is attained exactly in the sole-entry cell. If $n=2$, conserved total $G=2k$ gives gain $1/2$ for $x\in\{k-1,k\}$ and zero elsewhere on the feasible domain. If $G=2k+1$, gain is one at $x=k$ and zero elsewhere. Both are immediate from comparing the two counts before and after. Values as a function of the position can rise at the entry cells and fall to the face value once a sole lead is held.
 
 ### Who funds the gains from trade
 
-In a known state, let $V_b$ be the buyer's gross gain and $C_s$ the seller's gross loss from the same goal transfer. The buyer gains $V_b-p$ and the seller gains $p-C_s$. Their combined surplus is
+For each outsider at $b$, its share before the trade is $1/(\ell+\mathbf1_{\{x=b\}}+\mathbf1_{\{y=b\}})$ if $b\ge x,y$, and zero otherwise. Replace $x,y$ by $x+1,y-1$ for its share after. Every other outsider has zero change because they always trail another outsider. With no outsiders set aggregate outsider share to zero. Let $O,O'$ denote aggregate outsider share before and after. The identity $V-W=B(O-O')$ follows from conservation. This yields a signed classification by whether outsiders are eligible:
+
+- They lose the entire pre-trade share if $b\ge x,y$ and $b<\max(x+1,y-1)$.
+- They gain the entire post-trade share if $b<\max(x,y)$ and $b\ge x+1,y-1$.
+- If eligible on both sides, the sign of $O-O'$ is the sign of the change in the number of eligible participants at $b$, and the exact shares use the two denominators above.
+- If ineligible both times, the bilateral surplus is zero.
+
+These cases are an exhaustive disjoint partition. The seller can relinquish a lead in a way that raises outsiders' shares, so bilateral surplus can be negative. In heads-up play $O=O'=0$ even when both participants' margins are large.
+
+## Bundles and coalitions
+
+Let $v\in\mathbb Z^I$ be the goal-column displacement of any feasible bundle, with $\sum_i v_i=0$; the same requirement holds separately in every other column. Fix original leader set $M$. A proposed nonempty final leader set $A$ is realized exactly when $x_i+v_i=x_j+v_j$ for $i,j\in A$ and $x_i+v_i>x_k+v_k$ for $i\in A,k\notin A$. These affine equality and strict inequality cells partition all feasible displacements by the maximal level. On each cell the gross gain is the affine function
 $$
-V_b-C_s=-B(G)\sum_{j\text{ outside the trade}}\bigl[F_j(k')-F_j(k)\bigr].
+L_i+B
+\begin{cases}
+0 & i\notin M\cup A,\\
+1/|A| & i\in A\setminus M,\\
+-1/|M| & i\in M\setminus A,\\
+1/|A|-1/|M| & i\in A\cap M .
+\end{cases}
 $$
-The face payments cancel and total bonus share stays one. Both can strictly gain at a continuous price exactly when $C_s<V_b$, and a one-dollar grid requires an affordable integer strictly between them. With $G=10$, positions $(2,2,3,3)$ become $(3,1,3,3)$ when seat one buys from seat two. The seller's cost is \$10 and the buyer's value is $130/3$ dollars. The outsiders' combined bonus share falls from one to $2/3$, funding the $100/3$-dollar surplus. The same buyer at two cards facing the seller at four in $(2,4,2,2)$ has a \$60 value and the seller has a \$60 cost. The same trade now redistributes the bonus only between the two participants.[^surplus]
+This is a complete piecewise function for purchases, sales, same-counterparty blocks, and multisuit or multilateral transfers. Focal accumulation with opponents only selling is monotone in its achieved share as the goal purchases accumulate, because each prefix increment is nonnegative. Bundle price is bounded by the conditional expected gain when its cash is additive. Settlement telescopes over feasible prefixes; choice and probability of later prefixes require a continuation model. Reaching a target with restricted seller capacities is a separate [reachability theorem](../../Reachability.md).
 
-### Exact opening examples
+For an internal coalition $H\subseteq I$ the aggregate gain on each cell is $B(|A\cap H|/|A|-|M\cap H|/|M|)$ because the face legs cancel within $H$. It equals the negative of the outsiders' aggregate gain. With free enforceable budget-balanced transfers within $H$, positive aggregate gain is necessary and sufficient for all members to gain strictly: redistribute the gross gains to any positive vector with that sum. With bilateral consent at each prefix, grids, credit, or restrictions on cash routes, this criterion is necessary for strict aggregate improvement and need not be sufficient for implementation. [Coalition capture and consent](../../CoalitionExternalities.md).
 
-The buy numbers below condition on a fixed named rival being able to sell a card at the opening. The sell numbers assume a fixed named buyer. They use the hand and mechanical possession only, with no likelihood adjustment for an actual decision to quote or fill. For a buy, sum the value over the feasible seller states and divide by the unconditional probability, given the hand, that the rival holds the suit. For a sell, your own card is already known. With exchangeable rivals at the opening, the answer is the same for any fixed rival. The opening formulas above give all terms in the sums.[^prices]
+**Failure of diminishing returns.** Suppose two committed sellers each hold a card of a goal suit and the buyer at $x$ can buy one from either. If in either single-purchase state the buyer still trails, but buying both reaches a tie or lead, the second purchase has strictly greater marginal settlement value after the first whenever $B>0$. This condition follows from the affine leader cells and is realized by any outsider at $x+2$ when each seller starts below that outsider and no higher position exists. For a minimal official illustration use $x=1$ and goal counts $(1,2,2,3)$. The first card earns only face value; the second additionally earns half the bonus. A supermodularity claim also fails when the first of two interchangeable purchases wins the whole prize and it remains locked after the second. Consequently fixed per-card premiums can overprice locked positions and underprice attainable entries.
 
-| Seats and starting hand | Quantity | Spades | Clubs | Hearts | Diamonds |
-| --- | --- | ---: | ---: | ---: | ---: |
-| 4, $(4,2,3,1)$ | Goal probability | 20.02% | 37.98% | 14.56% | 27.45% |
-| | Buy cap | \$3.62 | \$17.68 | \$8.60 | \$3.19 |
-| | Sell floor | \$13.80 | \$4.37 | \$7.51 | \$2.75 |
-| 5, $(3,1,3,1)$ | Goal probability | 17.72% | 32.28% | 17.72% | 32.28% |
-| | Buy cap | \$7.83 | \$5.06 | \$7.83 | \$5.06 |
-| | Sell floor | \$11.98 | \$3.23 | \$11.98 | \$3.23 |
+## Posterior, price and continuation thresholds
 
-The no-trade expected gross payouts are \$48.33 and \$39.22, respectively. Subtracting the antes gives approximately −\$1.67 and −\$0.78. In the five-seat example clubs and diamonds are nearly twice as likely to be the goal as spades and hearts, yet buying spades or hearts is worth more at settlement. The extra card is more often pivotal when added to the three already held.
+For any quote observation $E$ with positive probability, condition on the player's information and quote/feasibility evidence. The buy cap is $\mathbb E[V\mid E,\mathcal F_t]$ and the sell floor is $\mathbb E[W\mid E,\mathcal F_t]$, each with the participant's information. For a single-goal rule the conditional buy cap is $\mathbb E[\mathbf1_{\{g(D)=s\}}(r+B\phi)\mid E,\mathcal F_t]$. For fixed $r,B$ in goal worlds, writing $q=\Pr(g(D)=s\mid E,\mathcal F_t)$ and $\rho=\Pr(g(D)=s,\phi>0\mid E,\mathcal F_t)$ gives the bounds $rq+B\rho/n\le V_{\rm cap}\le rq+B\rho$. The coefficients follow from the piecewise table and can be attained by distributions supported on the corresponding share increments when those cells are feasible. A fixed-seller belief and an execution-selected seller distribution generally give different caps. [Marked coefficient evaluation](Inference.md#rival-column-law-and-marked-coefficients).
 
-### Complementarity and continuation
+At a fixed posterior and redemption, increasing the pool increases each equal-split unit buy cap and sell floor weakly. The slopes in $P$ are the respective conditional expected share increments, and bilateral surplus slopes can have either sign. Within the one-goal rule, changing $r$ at fixed $P,D$ has statewise slope $1-G\phi$ in a goal world, which can have either sign. A fixed proportional increase in transaction fees lowers gains dollar for dollar and can remove profitable prices at grid boundaries.
 
-A live position with $x>G/2$ goal cards owns the bonus against any redistribution of the other goal cards. Holding $x=G/2$ guarantees at least half, since at most one other seat can match $x$. These are sufficient conditions under arbitrary rival reallocations. Smaller positions can win outright against particular rival holdings. When the goal is uncertain, average these statewise guarantees over the posterior. This gives a lower bound on the final gross payout if you keep your cards, even while rivals trade among themselves.[^shares]
+At earlier opportunities use the difference in optimal continuation values between the action and its feasible fallback, holding the opponent model fixed. If the price affects the comparison only as a known debit, the gross continuation difference is an exact cap. If price changes subsequent feasibility, belief, or execution law, a threshold requires further assumptions. For example, if the two compared policies and transition laws are fixed and incremental payments are $p$ per execution, their gain is $A-pq$ with $q$ the expected incremental number of payments, and it decreases in $p$ when $q>0$. An action that only opens additional opportunities with free disposal has weakly positive option value; intervening rival executions invalidate that nesting in general. [Optimal strategy](../../OptimalStrategy.md).
 
-Marginal values can increase after the first purchase. With $G=8$, take positions $(1,2,2,3)$ and suppose both middle seats will sell a card for \$20, sequentially reposting as needed. Either purchase alone adds \$10 and costs \$20. Together they reach $(3,1,1,3)$ and add \$20 in face value plus half of the \$120 bonus. The two trades gain \$40 net. For the buyer's set of available purchases, the marginal gain of the second rises from −\$10 alone to \$50 after the first. This violates submodularity, which would require marginal gains to weakly decrease as the set grows. The same payout saturates once the bonus is locked, so a fixed per-card premium misses both effects.[^bundle]
-
-If the second \$20 fill is available with probability $q$ after the first in this same state, and otherwise settlement follows, the first decision is worth $-10+50q$ over passing. The break-even probability is $1/5$. Reposting, remaining time, cash, counterparty willingness and intervening executions all affect $q$. Counting the second displayed quote as guaranteed would set $q=1$, valuing the decision to start the sequence at \$40 net.
-
-More generally, for a specified opponent and execution model, let $I$ be everything the seat knows and let $J_t(I)$ be the optimal expected final wealth with $t$ opportunities left. Set the terminal value to cash plus conditional gross settlement. At earlier opportunities,
-$$
-J_t(I)=\max_{a\in A(I)}\sum_o \Pr(o\mid I,a)\,J_{t-1}(I^{a,o}).
-$$
-The update $I^{a,o}$ includes cash, holdings, the refreshed belief, and the cleared book after a trade. The sum must cover a failed fill, adverse rival trades, and any information learned by acting or waiting. This recursion follows by optimizing future decisions conditional on each observation and then taking the best current action. It applies to a best response when others' policies are fixed. In a session the terminal utility can instead be an indicator of finishing first with a specified tie convention. That objective generally changes reservation prices.
-
-[^shares]: The Lean theorems starting at [shareAgainst](../../proofs/Figgie/Settlement.lean#L5) prove share bounds, monotonicity under a unit transfer into a seat, and the strict lock. For the half-lock, at a positive half total the other goal cards sum to the seat's own count, so at most one opponent can have that many.
-[^surplus]: [strict_mutual_gain_iff](../../proofs/Figgie/Decision.lean#L5) proves the continuous-price condition. The surplus identity follows by subtracting pot conservation before and after the trade, and the examples use the same allocations as the verified last quote.
-[^prices]: [opening_valuation_examples](../../proofs/Figgie/Opening.lean#L41) checks exact opening payouts, buy caps and sell floors for both hands against binomial summation. Use the rationals there to reproduce the table.
-[^bundle]: [bundle_increments](../../proofs/Figgie/Examples.lean#L5) checks both separate purchase gains and their joint gain. The two-outcome expectation has its strict profitability threshold checked in [bundle_positive_iff](../../proofs/Figgie/Examples.lean#L10).
+Lean verifies the generalized pot identity, unit pivotal criterion, share bounds and monotonicity, and the two-player parity formulas. The bundle cells, outsider sign cases, and posterior thresholds are derived here. [Settlement](../../proofs/Figgie/Settlement.lean) · [Decision](../../proofs/Figgie/Decision.lean).

@@ -1,5 +1,7 @@
 # Take or hit a terminal quote
 
+[Canonical parameters, admissibility and settlement](../Figgie.md).
+
 **Use when** you can take an identified offer or hit an identified bid, and both trading and passing settle without another relevant action.
 
 [Playbook](../Strategy.md) · [Figgie rules](../RULES.md).
@@ -9,9 +11,9 @@
 At your information state $I$, let $Y_a$ be final net chips if you choose action $a$ now and optimize afterward against a specified model of the other players. In the simplest case the round settles after taking or passing, with no intervening action. Then the expected gain from taking a named offer at price $p$ is
 $$
 \Delta_{\rm take}(I)=
-\mathbb E[P_i(k')-P_i(k)\mid I]-p.
+\mathbb E[U_i(D,K')-U_i(D,K)\mid I]-p.
 $$
-Here $k'$ moves one card in both the buyer's and seller's hands. Use the posterior **after seeing the offer**. The seller taking a standing bid has the analogous gain $p-\mathbb E[P_i(k)-P_i(k')\mid I]$. Cash and inventory determine which actions are legal before comparing gains. Earlier trading profit and the ante appear in both outcomes and cancel under the linear chip objective.
+Here $K'$ moves one card in both the buyer's and seller's hands. Use the posterior **after seeing the offer**. The seller taking a standing bid has the analogous gain $p-\mathbb E[U_i(D,K)-U_i(D,K')\mid I]$. Cash and inventory determine which actions are legal before comparing gains. Earlier trading profit and the ante appear in both outcomes and cancel under the linear chip objective.
 
 Suppose the true conditional gain is $\Delta$. Passing earns zero increment, taking earns $\Delta$, and the best possible increment is $\Delta_+=\max(\Delta,0)$. The exact regret of a decision is
 $$
@@ -22,9 +24,9 @@ This gives a quantitative standard for improving a heuristic. Count the hands wh
 
 For an immediate fill, condition on the named counterparty and split the gross card value as
 $$
-q(10+\rho\ell).
+q(\bar r+\rho\ell).
 $$
-Here $q$ is the posterior goal probability, $\rho$ is the conditional chance of a positive bonus increment given the goal, and $\ell$ is its mean dollar size when positive. For a sale, use the probability and size of a lost share. An expected edge of \$2 could come from a common small gain or a rare large bonus. The cash sign is the same for a single risk-neutral decision, but the two trades can have different loss probabilities and continuation values. The exact leader-gap conditions determine $\rho$ in each possible world. [Leader-gap derivation](../Regimes.md#one-trade-and-the-leader-gap).
+Here $q$ is the posterior goal probability, $\bar r$ is mean redemption conditional on the suit being the goal and the quote, $\rho$ is the conditional chance of a positive bonus increment given the goal, and $\ell$ is its mean dollar size when positive. For a sale, use the probability and size of a lost share. An expected edge of \$2 could come from a common small gain or a rare large bonus. The cash sign is the same for a single risk-neutral decision, but the two trades can have different loss probabilities and continuation values. The exact leader-gap conditions determine $\rho$ in each possible world. [Leader-gap derivation](../Regimes.md#one-trade-and-the-leader-gap).
 
 ## Condition on the quote you saw
 
@@ -37,7 +39,7 @@ A positive denominator leaves the sign unchanged. This lets you compute the take
 
 ## Evidence and boundaries
 
-The [opening quote model](../Benchmarks.md#strategy-comparison-at-five-dollars) gives the expected value of this rule, face-only pricing, a goal-first restriction, and ignoring the posting threshold. The [position and table-size notes](../Regimes.md) give exact bonus changes and the frequency of opening ranking reversals.
+The [opening quote model](../Benchmarks.md#bayes-value-regret-and-execution-rates) gives the expected value of this rule, face-only pricing, a goal-first restriction, and ignoring the posting threshold. The [position and table-size notes](../Regimes.md) give exact bonus changes and the exact conditions for opening ranking reversals.
 
 If a rival can execute after you pass, see [defensive resets](defensive-resets.md). If either branch has useful later fills, see [position building and waiting](continuation.md).
 

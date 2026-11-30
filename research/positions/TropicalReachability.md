@@ -1,5 +1,7 @@
 # Tropical geometry of the Figgie lead race
 
+[Canonical parameters, admissibility and settlement](../../Figgie.md).
+
 The [exact acquisition theorem](../../Reachability.md#the-entire-reachable-interval) says that with unrestricted sellers, $k^*=\lceil T(z)\rceil$, where $z_j=y_j-x+\eta$ is rival $j$'s deficit relative to the chosen lead target and
 $$
 T(z)=\max\left\{0,\ \max_{\varnothing\ne S\subseteq[r]} \frac{\sum_{j\in S}z_j}{|S|+1}\right\}.
@@ -19,4 +21,4 @@ $$
 |T(y)-T(y')|\le d/2,\qquad
 |k^*(y)-k^*(y')|\le\lceil d/2\rceil.
 $$
-The second inequality follows from $\lceil a+b\rceil\le\lceil a\rceil+\lceil b\rceil$. At two focal goal cards and an eight-card goal, the rival holdings $(4,1,1)$ and $(3,2,1)$ have thresholds $3/2$ and $1$. One hidden card movement attains both bounds. The two rows also fit five seats after appending zero. Under a common price per card this gives a corresponding bound on the change in minimum acquisition cost. Named-seller access constraints or discontinuous bonus dollars can produce different sensitivities. [Named-seller payout cliff](../../OptimalTransport.md#sharp-sensitivity-at-the-nominal-posterior).
+The second inequality follows from $\lceil a+b\rceil\le\lceil a\rceil+\lceil b\rceil$. At two focal goal cards and an eight-card goal, the rival holdings $(4,1,1)$ and $(3,2,1)$ have thresholds $3/2$ and $1$. One hidden card movement attains both bounds. Zero-holding spectators leave the binding group unchanged in this witness. Under a common price per card this gives a corresponding bound on the change in minimum acquisition cost. Named-seller access constraints or discontinuous bonus dollars can produce different sensitivities. [Named-seller payout cliff](../../OptimalTransport.md#sharp-sensitivity-at-the-nominal-posterior).

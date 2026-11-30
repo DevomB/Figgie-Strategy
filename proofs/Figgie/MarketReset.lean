@@ -87,8 +87,9 @@ theorem repost_model_values :
     resetGain 120 10 8 6 = 15 / 4 := by
   decide +kernel
 
-theorem reset_threat_loss (extra : List Nat) (h : extra = [] ∨ extra = [0]) :
-    payout 8 3 ([2, 2, 1] ++ extra) - payout 8 3 ([3, 1, 1] ++ extra) = 60 := by
-  rcases h with rfl | rfl <;> decide +kernel
+theorem reset_threat_loss (extra : Nat) :
+    payout 8 3 ([2, 2, 1] ++ List.replicate extra 0) - payout 8 3 ([3, 1, 1] ++ List.replicate extra 0) = 60 := by
+  simp (disch := first | decide | simp) only [payout, payout_append_zeros]
+  decide +kernel
 
 end Figgie

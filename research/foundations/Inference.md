@@ -1,65 +1,91 @@
-# Deck inference and the trading ledger
+# Opening laws, leader statistics and the trading ledger
 
-These results use the [deck, deal and payout notation](../../Figgie.md#rules-and-objective). The opening posterior comes entirely from the deal. Quote evidence adds behavioral assumptions.
+Use the [canonical state and probability law](../../Figgie.md#parameters-and-admissibility). The combinatorial laws below assume the uniform labeled deal conditional on $D,h$. All conditional ratios require positive conditioning probability. Adopt $\binom{d}{a}=0$ outside $0\le a\le d$, including for negative $a$.
 
 ## The opening posterior
 
-For a starting hand $h=(h_S,h_C,h_H,h_D)$, Bayes' rule gives
+Let $A_i=X_{i\cdot}$. Conditional on $D,h$, every assignment of the $N$ labeled cards to the prescribed hands has probability $\prod_i h_i!/N!$. Counting choices of suit subsets for one hand and allocations by suit for the full matrix gives
 $$
-w_d(h)=\prod_s\binom{d_s}{h_s},\qquad
-\Pr(d\mid h)=\frac{w_d(h)}{\sum_e w_e(h)},\qquad
-\Pr(g=s\mid h)=\sum_{d:g(d)=s}\Pr(d\mid h).
+L_D(a)=\Pr(A_i=a\mid D,h)=\frac{\prod_s\binom{d_s}{a_s}}{\binom{N}{h_i}},\qquad
+\Pr(X\mid D,h)=\frac{\prod_i h_i!\prod_s d_s!}{N!\prod_{i,s}x_{is}!}.
 $$
-Every size-$m$ subset of the deck is equally likely. Choosing $h_s$ cards independently from each labeled suit counts the hands of that composition, so $\binom{40}{m}$ is the common likelihood denominator. Take $\binom{a}{b}=0$ for $b>a$. Four of the 12 decks have $G=8$ and eight have $G=10$. Each named suit has prior probability $1/4$ of being the goal. A random physical card has probability $\mathbb E[G]/40=7/30$ of paying, including after revealing only its suit by suit symmetry. The expected face payment for that card is $7/3$ dollars.[^opening]
+The first formula requires $\sum_s a_s=h_i$; the second requires the canonical margins. Each has zero mass off its domain. For a fixed set of observed rows subtract their cards and capacities. Conditional on $D$ and those rows, the residual matrix has the second law with residual margins. This follows either by cancellation of factorials or by exposing the labeled cards in the observed hands and using exchangeability of the unexposed slots.
 
-Within a color, observing more of one suit favors its mate as the goal. To see this, pair the deck types by swapping the two same-color suit labels and hold the opposite color fixed. If your counts are $b\ge a$ and the shorter suit in that pair has size $q\in\{8,10\}$, putting the 12-card suit on the larger observation gives the larger weight. Where both binomial coefficients are positive, the ratio $\binom{12}{t}/\binom qt$ increases with $t$ because its successive multiplier is $(12-t)/(q-t)$. Above $q$, the impossible assignment has weight zero. Sum the paired comparisons to obtain the statement about goal probabilities.[^opening]
+With deck weights $\pi(D)$, the deck posterior is proportional to $\pi(D)L_D(a)$. Goal probabilities sum that posterior over $g^{-1}(s)$. If hand sizes are informative, $\pi$ here is already conditional on the observed capacities. A uniformly sampled physical card has goal probability $\mathbb E[d_{g(D)}]/N$ for $N>0$. Conditional on its suit being $s$, the corresponding probability is $\mathbb E[d_s\mathbf1_{\{g(D)=s\}}]/\mathbb E[d_s]$. Suit transitivity of the joint prior and goal rule makes these ratios equal over suits.
 
-Conditional on $d$ and $h$, fix any suit $s$ and put $r=d_s-h_s$. The distribution of its remaining counts among the named rival seats is
+**Paired likelihood order.** For $u\ge v$ and $b\ge a$,
 $$
-\Pr((K_{js})_{j\ne i}=a\mid d,h)=
-\frac{\prod_{j\ne i}\binom{m}{a_j}}{\binom{(n-1)m}{r}},
-\qquad \sum_{j\ne i}a_j=r.
+\binom ub\binom va\ \ge\ \binom ua\binom vb.
 $$
-The $r$ remaining cards of that suit occupy a uniformly chosen subset of the rival seats' slots. The denominator equals the sum of the numerators because selecting a subset and counting it by the number of slots selected in each seat are two counts of the same objects. In particular, a named rival holds none of the suit with probability $\binom{(n-2)m}{r}/\binom{(n-1)m}{r}$. This marginal suffices for an opening payoff on a known deck. Different suit columns are coupled by the fixed hand sizes.
+On the common positive support, $\binom ut/\binom vt$ is nondecreasing because its successive multiplier is $(u-t)/(v-t)$. If $b>v$ the right side is zero. The remaining cases follow from nonnegativity. Where the two positive assignments have unequal counts $a<b$ and $u>v$, the order is strict. A swap-invariant prior permits summation over paired decks. In the official model, paired decks put the long suit on opposite members of a color pair, so the larger observed count favors its mate as goal *relative to the other member of that pair*. With unequal paired prior odds the likelihood ratio multiplies those odds.
+
+## Rival column law and marked coefficients
+
+Given $D,A_i=a$, let $J=I\setminus\{i\}$, $H=\sum_{j\in J}h_j$, and $R_s=d_s-a_s$. The named rival counts $z_j=X_{js}$ have law
+$$
+\Pr(z\mid D,a)=\frac{\prod_{j\in J}\binom{h_j}{z_j}}{\binom H{R_s}},\quad
+\sum_j z_j=R_s.
+$$
+Select the $R_s$ suit slots from the $H$ unexposed slots. This proof also gives normalization by comparing coefficients in $\prod_j(1+u)^{h_j}=(1+u)^H$. Named marginal $j$ at $z_j=y$ has weight $\binom{h_j}{y}\binom{H-h_j}{R_s-y}$. In particular the possession probability is $1-\binom{H-h_j}{R_s}/\binom H{R_s}$. With $H,R_s$ fixed, transferring capacity to the named seat weakly increases its count in stochastic order by nesting its slot subset, hence raises possession. Other rival counts can decrease in that coupling.
+
+Let $J'\subseteq J$ be the rivals still summed over after fixing the counts of any named rivals. Denote the residual slot and suit totals by $H',R'$. Allow separate live shifts $\delta_j$ and admissible opening count sets $E_j\subseteq[0,h_j]\cap\mathbb Z$. Define
+$$
+P_{b}(u,v)=\prod_{j\in J'}\ \sum_{\substack{c\in E_j\\c+\delta_j\le b}}
+\binom{h_j}{c}\,u^c v^{\mathbf1_{\{c+\delta_j=b\}}},\quad
+Z=[u^{R'}]\prod_{j\in J'}\sum_{c\in E_j}\binom{h_j}{c}u^c .
+$$
+Here the additional restrictions concern this column only. Given them, the probability all rival live counts are at most $b$, with exactly $\ell$ at $b$, is
+$$
+\frac{[u^{R'}v^\ell]P_b(u,v)}{Z}.
+$$
+The proof expands one factor per seat and reads the weight. For a nonempty rival set the maximum CDF uses $v=1$; subtract adjacent CDFs for its mass. For an empty set use maximum $-\infty$, multiplicity zero and empty product one. An unconditioned full-column distribution uses all seats, capacities $h$, and $R'=d_s$. In that case the joint law of its maximum and strictly positive leader multiplicity is the same coefficient with $\ell\ge1$.
+
+For fixed focal live count $x$, the unique-lead probability uses the coefficient at $b=x,\ell=0$; the tie probability sums over $\ell\ge1$. The expected share is the coefficient sum with weights $1/(1+\ell)$, equivalently $[u^{R'}]\int_0^1P_x(u,v)\,dv/Z$. After conditioning on a named rival holding $y$, use its edited count $y-1$ for a purchase and the focal level $x+1$. For a sale edit both counts in reverse. To evaluate *joint* before/after events, give each seat one bound and one mark for each scenario, with the same underlying $c$. Mark membership in both rival-level sets using distinct variables. This applies also to a fixed bundle of displacements. Include named seats' marked factors or insert their known indicators.
+
+
+**Analytical bounds.** With $H>0$, no added restrictions and $1\le k\le H$, the factorial-moment bound is
+$$
+ \Pr(z_j\ge k)\le\mathbb E\binom{z_j}{k}
+ =\binom{h_j}{k}\frac{\binom{R_s}{k}}{\binom Hk}.
+$$
+The first inequality holds pointwise. The expectation sums over the $k$-subsets of the named block's slots and each subset has the same probability of being included. For distinct seats $j,l$, the cross moment $\mathbb E[\binom{z_j}{k}\binom{z_l}{q}]$ is $\binom{h_j}{k}\binom{h_l}{q}\binom{R_s}{k+q}/\binom H{k+q}$ for $k+q\le H$, by selecting the two disjoint slot subsets. A union bound gives an upper bound for the maximum tail; the largest named marginal tail gives a lower bound, with the lower Bonferroni bound obtained by subtracting pairwise overlaps from the sum of exact named tails. These bounds need no independence assumption. For fixed slots and capacity, coupling $R_s$ via prefixes of one uniform permutation orders all rival counts jointly, so the maximum is stochastically nondecreasing in the remaining suit stock before conditioning on endogenous quotes. The bonus increment can rise on entering a pivotal cell and fall on leaving it, so this stock order gives no general valuation order.
+
+**Pivotal events and thresholds.** For an executable buy at focal count $x$ from $y\ge1$, let $b,\ell$ be the outsider maximum and multiplicity. The buy is share-pivotal exactly when
+$$
+ (y\ge x\ \text{or}\ b\ge x)\quad\text{and}\quad y\le x+2,\quad b\le x+1 .
+$$
+This follows from the [piecewise share theorem](Valuation.md#unit-purchase-and-sale-regimes). Multiply the corresponding marked coefficient by the named-seat weight $\binom{h_j}{y}$ and sum over feasible $y$, $b$, and $\ell$. For valuation use the piecewise share increment as the coefficient weight, and for strict profitability at $p$ use $\mathbf1_{\{r_s+B\Delta F_i>p\}}$ in a goal world, with the appropriate settlement increment in other worlds. The seller floor uses the same construction from the reverse move. For posterior means, multiply the joint sums by the deck or world weights before normalizing by the probability of the observed quote and its feasibility. Thus an inactive suit still counts in the denominator when it can be quoted. For arbitrary observed likelihoods the same expressions are exact weighted coefficient sums; products require actual factorization. There is no need to restrict $G$, $h$, or the number of named rivals.
 
 ## Evidence during trading
 
 ### What the ledger proves
 
-Let $X_{is}$ be seat $i$'s initial count and $D_{is}(t)$ be the cumulative buys minus sells through event $t$, with $D_{is}(0)=0$. The live count is $K_{is}(t)=X_{is}+D_{is}(t)$. Compatibility with every transfer in the ledger is equivalent to
+Given displacements $\Delta_{is}(t)$ with zero initial displacement, unit transfers are inventory-feasible at every prefix exactly when
 $$
-X_{is}\ge L_{is},\qquad L_{is}=\max_{0\le t\le T}(-D_{is}(t)).
+X_{is}\ge L_{is}:=\max_t[-\Delta_{is}(t)] .
 $$
-Each prefix must leave a nonnegative count. Conversely, if all prefixes do, a seller's count before each unit sale was at least one. This uses the deepest deficit, which can be earlier than the current position. For example, two sales followed by two purchases leave zero net displacement and still certify two initial cards. At deck level, $\sum_i L_{is}\le d_s$ is necessary. If a ledger certifies at least 11 cards of one suit, that suit is the 12-card suit and its mate is the goal.[^ledger]
+Before a unit sale, having a nonnegative count after that sale implies possession before it. Cash, timing and consent constraints enter separately. Each lower bound subtracts from both margins. With rows fixed or absent, feasibility for the remaining complete bipartite table is equivalent to equality of residual total row and column margins and nonnegativity of each. To see sufficiency, repeatedly allocate the minimum of a chosen positive row and column remainder. With additional zero restrictions, the transportation cut inequalities or the [fiber recurrence](../../InventoryConditioning.md#a-row-factorization-theorem) apply. A certified suit lower bound excludes every deck with smaller count there; it identifies the goal exactly when all surviving decks agree on $g$.
 
-For a fixed deck, all candidate initial count matrices satisfy $\sum_s X_{is}=m$ and $\sum_i X_{is}=d_s$, in addition to the ledger bounds and your fixed row $h$. The deal weight of a matrix is proportional to
+For any deck and fixed ledger let $A_s(D)$ be admissible initial columns, including known entries. The total number of labeled deals consistent with these restrictions is
 $$
-W_d(X)=\prod_s\frac{d_s!}{\prod_i X_{is}!}.
+[z^h]\prod_{s\in S}
+ \sum_{c\in A_s(D)}\frac{d_s!}{\prod_i c_i!}\prod_i z_i^{c_i}.
 $$
-For each suit, allocate its labeled cards to the seats with those counts. The four allocations together determine the deal. Each deck has the same $40!/(m!)^n$ possible deals, so no deck-specific denominator is needed when normalizing across $d$ and $X$.
+The exponent enforces capacity. Divide by $N!/\prod_i h_i!$ when updating the deck law. The same marks as above can be attached to any column factor. With row-local strategic likelihoods use the [row-factorized recurrence](../../InventoryConditioning.md#a-row-factorization-theorem); with general history dependence use the joint likelihood.
 
-An exact sum over the feasible matrices can be written as a coefficient extraction. For each suit let $A_s(d)$ contain its allowed column vectors $a$, including the fixed entry $a_i=h_s$. Then the total feasible deal weight for $d$ is
-$$
-[z_1^m\cdots z_n^m]\;
-\prod_s\left(
-\sum_{a\in A_s(d)}\frac{d_s!}{\prod_j a_j!}
-\prod_j z_j^{a_j}
-\right).
-$$
-Each product term picks one column per suit. Its exponent at seat $j$ is that seat's hand size. A marked column or direct summation gives the distribution of the live counts needed for a particular trade. A quote imposes a possession constraint only if the trading mechanism validates possession at posting. An executed sale always imposes the constraint.
 
 ### What actions suggest
 
-Write $\omega=(d,X)$ for a candidate world. Starting with the deal weights, an opponent's observed action $a_t$ multiplies the weight of $\omega$ by the probability that the opponent would choose it with their private information in that world.
+Write $\omega=(D,X)$ for a candidate world. Starting with the deal weights, an opponent's observed action $a_t$ multiplies the weight of $\omega$ by the probability that the opponent would choose it with their private information in that world.
 $$
-\mu_T(\omega)\ \propto\ \Pr(\omega\mid h)
+\mu_T(\omega)\ \propto\ \Pr(\omega\mid A_i=a)
 \prod_{t:\,\mathrm{opponent}}\Pr(a_t\mid\omega,H_{t-1},\text{policy model}).
 $$
 Include mechanical feasibility in these probabilities or as explicit indicators. Use the chain rule on the whole record. Repeated quotes from the same seat are typically related through that seat's private information and evolving public beliefs. Our own decision to act changes the public state, and our posterior about hidden hands updates from what we observe in response. Reweighting by our own choice would reuse information we already had. If opponent policies themselves are uncertain and persistent, treat the policy type as a hidden variable and marginalize it only after updating.
 
 With clock data, the same calculation can be expressed using marked event intensities $\lambda_a(u\mid\omega,H)$. A no-action interval $[t,t']$ contributes $\exp(-\int_t^{t'}\sum_a\lambda_a(u)\,du)$. A subsequent action with mark $a$ multiplies this by $\lambda_a(t')$. This follows by multiplying the no-event probabilities $1-\sum_a\lambda_a(u)\,du+o(du)$ and taking the limit. Waiting is informative only to the extent that the model predicts different waiting times in different worlds.
 
-Weighting feasible worlds only by $W_d(X)$ gives a reference distribution for a fixed, externally specified ledger subject to feasibility. For an endogenously selected ledger it is the baseline obtained by taking behavioral likelihoods constant over feasible worlds. It is useful for pricing under explicit assumptions and for testing how much an inferred signal matters.
+Weighting feasible worlds only by the canonical deal law gives a reference distribution for a fixed, externally specified ledger subject to feasibility. For an endogenously selected ledger it is the baseline obtained by taking behavioral likelihoods constant over feasible worlds. It is useful for pricing under explicit assumptions and for testing how much an inferred signal matters.
 
 ### Sensitivity to seller behavior
 
@@ -76,8 +102,7 @@ $$
 \qquad
 Y_+=\max(Y,0),\quad Y_-=\max(-Y,0).
 $$
-The normalization in the updated mean is positive. The smallest numerator assigns weight $1$ to gains and $\kappa$ to losses independently in each world. Thus the ratio $\mathbb E_0[Y_+]/\mathbb E_0[Y_-]$, when the denominator is positive, is the likelihood-ratio distortion the trade can survive. A signal that rules out feasible worlds lies outside any finite $\kappa$ of this form. The last-quote example below gives exactly that kind of selection.[^sensitivity]
+The normalization in the updated mean is positive. The smallest numerator assigns weight $1$ to gains and $\kappa$ to losses independently in each world. Thus the ratio $\mathbb E_0[Y_+]/\mathbb E_0[Y_-]$, when the denominator is positive, is the likelihood-ratio distortion the trade can survive. A signal that rules out feasible worlds lies outside any finite $\kappa$ of this form. The [last-quote models](Equilibria.md) give this kind of selection.
 
-[^opening]: Lean enumerates [the deck prior and card prior](../../proofs/Figgie/Rules.lean#L56), checks the paired binomial inequality for all legal individual starting counts, and checks both [example posteriors](../../proofs/Figgie/Inference.lean#L31). The sampling formulas follow by the labeled-card and slot counts in the text.
-[^ledger]: [feasible_iff_required](../../proofs/Figgie/Inference.lean#L42) proves the prefix bound for an arbitrary integer trace. The coefficient formula follows by multiplying the per-suit allocation counts and retaining exactly the terms with the prescribed row totals.
-[^sensitivity]: The finite-state numerator bound is checked in [adverse_likelihood_minimizes](../../proofs/Figgie/Decision.lean#L19). The same weights attain the bound whenever the ratio is at least one. The normalization has positive sign, so the checked numerator inequality gives the stated sign test.
+
+Lean verifies the paired likelihood order, Pascal’s and Vandermonde’s identities, and exact support and normalization of the unequal-capacity rival law. Full labeled-table counting and marked coefficients are proved in the text. [Inference](../../proofs/Figgie/Inference.lean) · [Opening](../../proofs/Figgie/Opening.lean).

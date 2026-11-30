@@ -1,6 +1,6 @@
 # Figgie Rules
 
-Public rules checked on 2026-11-29 against Jane Street’s [How to Play](https://www.figgie.com/how-to-play.html) and [FAQ](https://www.figgie.com/faqs.html). See [G1 and G2](CommonInformation.md#the-reduced-protocols) for the reduced game models.
+Public rules checked on 2026-11-29 against Jane Street’s [How to Play](https://www.figgie.com/how-to-play.html) and [FAQ](https://www.figgie.com/faqs.html). The [canonical model](Figgie.md#official-specialization) specifies the mathematical specialization. See [G1 and G2](CommonInformation.md#the-reduced-protocols) for the reduced game models.
 
 ## Players and money
 - 4 or 5 players.

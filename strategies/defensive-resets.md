@@ -1,5 +1,7 @@
 # Clear the book to defend a position
 
+[Canonical parameters, admissibility and settlement](../Figgie.md).
+
 **Use when** an outstanding rival order threatens your settlement and a feasible transaction can cancel it.
 
 [Playbook](../Strategy.md) · [Figgie rules](../RULES.md).
@@ -10,6 +12,6 @@ Compare the rival fill probability after passing with its probability after the 
 
 ## Evidence and boundaries
 
-The [terminal reset puzzle](../research/positions/SequenceDefense.md#value-a-reset-that-protects-the-lead) derives the prevention premium for one rival fill. The [timed reset models](../research/resets/Defense.md#a-reset-that-delays-a-rival-fill) solve different hazards for old and fresh orders. In one case with three minutes left, an immediate reset loses \$3.4375 while a timed reset gains \$0.46875. Modeling repost and fill separately can change the timing decision. These figures depend on the stated rates and on the reset remaining available if you wait. [Market-reset proofs](../proofs/Figgie/MarketReset.lean).
+The [terminal reset puzzle](../research/positions/SequenceDefense.md#value-a-reset-that-protects-the-lead) derives the prevention premium for one rival fill. The [timed reset models](../research/resets/Defense.md#a-reset-that-delays-a-rival-fill) solve different hazards for old and fresh orders. The same formulas identify when waiting makes a positive reset possible while an immediate reset would lose. Model the repost delay and verify that the reset remains available along the wait path. [Market-reset proofs](../proofs/Figgie/MarketReset.lean).
 
 For a reset used to learn from reposts, see [information acquisition](information.md). For a reset that changes what others infer about you, see [strategic signaling](strategic-signaling.md).

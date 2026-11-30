@@ -1,121 +1,70 @@
-import Figgie.Inference
+import Figgie.Decision
 import Figgie.Settlement
 
 namespace Figgie
 
-inductive SellerType where
-  | low | high
-  deriving DecidableEq, Repr
-
-def lastQuoteValue : SellerType → Rat
-  | .low => 130 / 3
-  | .high => 60
-
-def lastQuoteCost : SellerType → Rat
-  | .low => 10
-  | .high => 60
-
-theorem last_quote_figgie_values (outsiders : List Nat) (h : outsiders = [] ∨ outsiders = [0]) :
-    payout 10 3 ([1, 3, 3] ++ outsiders) - payout 10 2 ([2, 3, 3] ++ outsiders) =
-      lastQuoteValue .low ∧
-    payout 10 2 ([2, 3, 3] ++ outsiders) - payout 10 1 ([3, 3, 3] ++ outsiders) =
-      lastQuoteCost .low ∧
-    payout 10 3 ([3, 2, 2] ++ outsiders) - payout 10 2 ([4, 2, 2] ++ outsiders) =
-      lastQuoteValue .high ∧
-    payout 10 4 ([2, 2, 2] ++ outsiders) - payout 10 3 ([3, 2, 2] ++ outsiders) =
-      lastQuoteCost .high := by
-  rcases h with rfl | rfl <;> decide +kernel
-
-def typeWeight (handSize : Nat) : SellerType → Nat
-  | .low => choose handSize 2 * choose handSize 3 ^ 2
-  | .high => choose handSize 4 * choose handSize 2 ^ 2
-
-def highPrior (handSize : Nat) : Rat :=
-  (typeWeight handSize .high : Rat) /
-    ((typeWeight handSize .high + typeWeight handSize .low : Nat) : Rat)
-
-def pooledValue (handSize : Nat) : Rat :=
-  let q := highPrior handSize
-  (1 - q) * lastQuoteValue .low + q * lastQuoteValue .high
-
-theorem last_quote_priors :
-    highPrior 10 = 21 / 53 ∧ highPrior 8 = 5 / 13 ∧
-    pooledValue 10 = 7940 / 159 ∧ pooledValue 8 = 1940 / 39 ∧
-    (49 : Rat) < pooledValue 10 ∧ (49 : Rat) < pooledValue 8 ∧
-    lastQuoteValue .low - 49 = -17 / 3 := by decide +kernel
-
--- At every quote, the buyer's conditional belief puts mass one on the low type.
-def takeQuote (price : Nat) : Bool := price ≤ 43
-
-def sellerGain (seller : SellerType) (quote : Option Nat) : Rat :=
-  match quote with
+def postedSaleGain (floor : Rat) (accept : Rat → Bool) : Option Rat → Rat
   | none => 0
-  | some p => if takeQuote p then (p : Rat) - lastQuoteCost seller else 0
+  | some p => if accept p then p - floor else 0
 
-def equilibriumQuote : SellerType → Option Nat
-  | .low => some 43
-  | .high => none
+/-- At a posterior cap, acceptance at equality is a best response. -/
+theorem last_quote_buyer_best_response (cap price : Rat) (deviation : Bool) :
+    choiceGain deviation (cap - price) ≤
+      choiceGain (decide (price ≤ cap)) (cap - price) := by
+  by_cases affordable : price ≤ cap
+  · cases deviation <;> simp [choiceGain, affordable] <;> grind
+  · cases deviation <;> simp [choiceGain, affordable] <;> grind
 
-def buyerGain (price : Nat) (take : Bool) : Rat :=
-  if take then lastQuoteValue .low - (price : Rat) else 0
-
-theorem last_quote_buyer_best_response (price : Nat) (deviation : Bool) :
-    buyerGain price deviation ≤ buyerGain price (takeQuote price) := by
-  by_cases h : price ≤ 43
-  · have cast : (price : Rat) ≤ 43 := Rat.natCast_le_natCast.mpr h
-    cases deviation <;> simp [buyerGain, takeQuote, lastQuoteValue, h]
-    grind
-  · have tick : (44 : Nat) ≤ price := by omega
-    have cast : (44 : Rat) ≤ (price : Rat) := Rat.natCast_le_natCast.mpr tick
-    cases deviation <;> simp [buyerGain, takeQuote, lastQuoteValue, h]
-    grind
-
-theorem last_quote_seller_best_response (seller : SellerType) (deviation : Option Nat) :
-    sellerGain seller deviation ≤ sellerGain seller (equilibriumQuote seller) := by
-  cases deviation with
-  | none => cases seller <;> decide +kernel
+/-- Largest accepted price weakly dominates any alternative offer or passing. -/
+theorem largest_accepted_ask_optimal (cap floor selected : Rat) (menu : List Rat)
+    (accepted : selected ≤ cap) (viable : floor ≤ selected)
+    (largest : ∀ p ∈ menu, p ≤ cap → p ≤ selected)
+    (alternative : Option Rat) (feasible : ∀ p, alternative = some p → p ∈ menu) :
+    postedSaleGain floor (fun p => decide (p ≤ cap)) alternative ≤
+      postedSaleGain floor (fun p => decide (p ≤ cap)) (some selected) := by
+  cases alternative with
+  | none => simp [postedSaleGain, accepted]; grind
   | some p =>
-    by_cases h : p ≤ 43
-    · have cast : (p : Rat) ≤ 43 := Rat.natCast_le_natCast.mpr h
-      cases seller <;> simp [sellerGain, equilibriumQuote, takeQuote, lastQuoteCost, h] <;> grind
-    · cases seller <;> simp [sellerGain, equilibriumQuote, takeQuote, lastQuoteCost, h] <;> decide +kernel
+    by_cases take : p ≤ cap
+    · have highest := largest p (feasible p rfl) take
+      simp [postedSaleGain, accepted, take]
+      grind
+    · simp [postedSaleGain, accepted, take]
+      grind
 
-def ignoringQuoteRegret (handSize : Nat) : Rat :=
-  (1 - highPrior handSize) * (49 - lastQuoteValue .low)
+/-- A type with a floor above the take cap cannot gain by imitating an accepted ask. -/
+theorem pass_if_floor_above_cap (cap floor : Rat) (h : cap ≤ floor)
+    (alternative : Option Rat) :
+    postedSaleGain floor (fun p => decide (p ≤ cap)) alternative ≤ 0 := by
+  cases alternative with
+  | none => simp [postedSaleGain]
+  | some p =>
+    by_cases take : p ≤ cap
+    · simp [postedSaleGain, take]
+      grind
+    · simp [postedSaleGain, take]
 
-theorem ignoring_quote_regret :
-    pooledValue 10 < 50 ∧ pooledValue 8 < 50 ∧
-    ignoringQuoteRegret 10 = 544 / 159 ∧ ignoringQuoteRegret 8 = 136 / 39 := by
-  decide +kernel
+/-- In a region of a bid menu with the same selected types, the price slope
+    is minus their joint mass. -/
+theorem fixed_fill_mass_price_difference (gross mass old new : Rat) :
+    (gross - new * mass) - (gross - old * mass) = -(new - old) * mass := by grind
 
--- In the reversed protocol, the seller accepts exactly when price exceeds cost.
-def buyerPostedGain (handSize price : Nat) : Rat :=
-  if price ≤ 10 then 0
-  else if price ≤ 60 then (1 - highPrior handSize) * (lastQuoteValue .low - (price : Rat))
-  else pooledValue handSize - (price : Rat)
-
-theorem buyer_posted_optimal (handSize price : Nat) (h : handSize = 10 ∨ handSize = 8) :
-    buyerPostedGain handSize price ≤ buyerPostedGain handSize 11 := by
-  have lowMass : 0 ≤ 1 - highPrior handSize := by
-    rcases h with rfl | rfl <;> decide +kernel
-  have attainable : 0 ≤ buyerPostedGain handSize 11 := by
-    rcases h with rfl | rfl <;> decide +kernel
-  have pooledBound : pooledValue handSize < 50 := by
-    rcases h with rfl | rfl <;> decide +kernel
-  by_cases belowCost : price ≤ 10
-  · simpa [buyerPostedGain, belowCost] using attainable
-  · by_cases lowOnly : price ≤ 60
-    · have lower := Rat.natCast_le_natCast.mpr (show 11 ≤ price by omega)
-      simp [buyerPostedGain, belowCost, lowOnly]
-      exact Rat.mul_le_mul_of_nonneg_left (by grind) lowMass
-    · have lower := Rat.natCast_le_natCast.mpr (show 61 ≤ price by omega)
-      have noGain : buyerPostedGain handSize price ≤ 0 := by
-        simp [buyerPostedGain, belowCost, lowOnly]
-        grind
-      exact Rat.le_trans noGain attainable
-
-theorem buyer_posted_values :
-    buyerPostedGain 10 11 = 3104 / 159 ∧ buyerPostedGain 8 11 = 776 / 39 := by
-  decide +kernel
+/-- A settlement witness to selection within the two-type model, with arbitrary
+    redemption and bonus parameters. -/
+theorem last_quote_figgie_values (redemption bonusAmount : Rat) :
+    payoutWith redemption bonusAmount 3 [1, 3, 3] -
+      payoutWith redemption bonusAmount 2 [2, 3, 3] = redemption + bonusAmount / 3 ∧
+    payoutWith redemption bonusAmount 2 [2, 3, 3] -
+      payoutWith redemption bonusAmount 1 [3, 3, 3] = redemption ∧
+    payoutWith redemption bonusAmount 3 [3, 2, 2] -
+      payoutWith redemption bonusAmount 2 [4, 2, 2] = redemption + bonusAmount / 2 ∧
+    payoutWith redemption bonusAmount 4 [2, 2, 2] -
+      payoutWith redemption bonusAmount 3 [3, 2, 2] = redemption + bonusAmount / 2 := by
+  have shares : shareAgainst 3 [1, 3, 3] = 1 / 3 ∧
+      shareAgainst 2 [2, 3, 3] = 0 ∧ shareAgainst 1 [3, 3, 3] = 0 ∧
+      shareAgainst 3 [3, 2, 2] = 1 / 2 ∧ shareAgainst 2 [4, 2, 2] = 0 ∧
+      shareAgainst 4 [2, 2, 2] = 1 := by decide +kernel
+  unfold payoutWith
+  grind [Rat.div_def]
 
 end Figgie

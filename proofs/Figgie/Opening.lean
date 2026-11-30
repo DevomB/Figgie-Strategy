@@ -3,122 +3,197 @@ import Figgie.Settlement
 
 namespace Figgie
 
-def openingGross (h : Suit → Nat) (rivals capacity : Nat) : Rat :=
-  deckExpectation h fun d =>
-    let g := d.goal
-    goalExpectation rivals capacity (d.size g - h g) (payout (d.size g) (h g))
+/-- Slot allocations in the order of the named capacities. -/
+def capacitySplits : List Nat → Nat → List (List Nat)
+  | [], total => if total = 0 then [[]] else []
+  | capacity :: rest, total =>
+    (List.range (min capacity total + 1)).flatMap fun first =>
+      (capacitySplits rest (total - first)).map (first :: ·)
 
-def offerFeasible (h : Suit → Nat) (rivals capacity : Nat) (s : Suit) : Rat :=
-  deckExpectation h fun d =>
-    let other := d.size s - h s
-    1 - (choose ((rivals - 1) * capacity) other : Rat) /
-      (choose (rivals * capacity) other : Rat)
+/-- Coordinatewise capacity and prescribed total, with no equality of capacities. -/
+inductive SlotAllocation : List Nat → List Nat → Nat → Prop where
+  | empty : SlotAllocation [] [] 0
+  | prepend {capacity held rest counts total}
+      (fits : held ≤ capacity) (tail : SlotAllocation rest counts total) :
+      SlotAllocation (capacity :: rest) (held :: counts) (held + total)
 
-def goalBuyJoint (own rivals capacity total : Nat) : Rat :=
-  goalExpectation rivals capacity (total - own) fun
+theorem capacity_splits_iff (capacities counts : List Nat) (total : Nat) :
+    counts ∈ capacitySplits capacities total ↔ SlotAllocation capacities counts total := by
+  induction capacities generalizing counts total with
+  | nil =>
+    by_cases hz : total = 0
+    · subst total
+      constructor
+      · intro h
+        have : counts = [] := by simpa [capacitySplits] using h
+        subst counts
+        exact .empty
+      · intro h
+        cases h
+        simp [capacitySplits]
+    · constructor
+      · simp [capacitySplits, hz]
+      · intro h
+        cases h
+        exact (hz rfl).elim
+  | cons capacity rest ih =>
+    constructor
+    · intro h
+      simp only [capacitySplits, List.mem_flatMap, List.mem_range, List.mem_map] at h
+      obtain ⟨held, hf, tail, ht, rfl⟩ := h
+      have bounds : held ≤ capacity ∧ held ≤ total := by omega
+      have allocated := SlotAllocation.prepend bounds.1 ((ih tail (total - held)).mp ht)
+      rwa [Nat.add_sub_of_le bounds.2] at allocated
+    · intro h
+      cases h with
+      | prepend fits tail =>
+        rename_i held tailCounts tailTotal
+        simp only [capacitySplits, List.mem_flatMap, List.mem_range, List.mem_map]
+        refine ⟨held, by omega, tailCounts, ?_, rfl⟩
+        simpa using (ih tailCounts tailTotal).mpr tail
+
+
+private theorem distinct_prepended_allocations (heads : List Nat) (tails : Nat → List (List Nat))
+    (headUnique : heads.Nodup) (tailUnique : ∀ h ∈ heads, (tails h).Nodup) :
+    (heads.flatMap fun h => (tails h).map (h :: ·)).Nodup := by
+  induction heads with
+  | nil => simp
+  | cons head rest ih =>
+    obtain ⟨headAbsent, restUnique⟩ := List.nodup_cons.mp headUnique
+    rw [List.flatMap_cons, List.nodup_append]
+    refine ⟨?_, ih restUnique (fun h hmem => tailUnique h (List.mem_cons_of_mem _ hmem)), ?_⟩
+    · have unique := tailUnique head (by simp)
+      simpa [List.nodup_iff_pairwise_ne, List.pairwise_map] using unique
+    · intro xs left ys right equal
+      obtain ⟨l, _, rfl⟩ := List.mem_map.mp left
+      obtain ⟨other, member, hr⟩ := List.mem_flatMap.mp right
+      obtain ⟨r, _, rfl⟩ := List.mem_map.mp hr
+      have headsEqual : head = other := (List.cons.inj equal).1
+      exact headAbsent (headsEqual ▸ member)
+
+theorem capacity_splits_unique (capacities : List Nat) (total : Nat) :
+    (capacitySplits capacities total).Nodup := by
+  induction capacities generalizing total with
+  | nil => by_cases hz : total = 0 <;> simp [capacitySplits, hz]
+  | cons cap rest ih =>
+    unfold capacitySplits
+    exact distinct_prepended_allocations _ _ List.nodup_range (fun held _ => ih (total - held))
+
+def allocationWeight : List Nat → List Nat → Nat
+  | [], [] => 1
+  | capacity :: rest, held :: counts => choose capacity held * allocationWeight rest counts
+  | _, _ => 0
+
+/-- A named first rival's joint moment, before conditioning on its quote. -/
+def slotMoment (capacities : List Nat) (total : Nat) (pay : List Nat → Rat) : Rat :=
+  ((capacitySplits capacities total).map fun counts =>
+    (allocationWeight capacities counts : Rat) * pay counts).sum
+
+def rivalExpectation (capacities : List Nat) (total : Nat) (pay : List Nat → Rat) : Rat :=
+  slotMoment capacities total pay / (choose capacities.sum total : Rat)
+
+private theorem sum_flatMap_rat {α : Type} (items : List α) (f : α → List Rat) :
+    (items.flatMap f).sum = (items.map fun x => (f x).sum).sum := by
+  induction items with
+  | nil => rfl
+  | cons first rest ih =>
+    simp only [List.flatMap_cons, List.map_cons, List.sum_cons, List.sum_append, ih]
+
+/-- Splitting off the named seat uses its own capacity and the residual moment. -/
+theorem slot_moment_cons (capacity total : Nat) (rest : List Nat) (pay : List Nat → Rat) :
+    slotMoment (capacity :: rest) total pay =
+      ((List.range (min capacity total + 1)).map fun held =>
+        (choose capacity held : Rat) *
+          slotMoment rest (total - held) (fun counts => pay (held :: counts))).sum := by
+  simp only [slotMoment, capacitySplits, List.map_flatMap, sum_flatMap_rat, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro held _
+  generalize capacitySplits rest (total - held) = tails
+  induction tails with
+  | nil => simp
+  | cons counts rest ih =>
+    simp only [List.map_cons, List.sum_cons, Rat.mul_add]
+    rw [ih]
+    simp only [Function.comp_apply, allocationWeight, Rat.natCast_mul, Rat.mul_assoc]
+
+
+private theorem sum_range_truncation (f : Nat → Nat) (cutoff upper : Nat)
+    (inside : cutoff ≤ upper) (vanishes : ∀ k, cutoff ≤ k → k < upper → f k = 0) :
+    ((List.range upper).map f).sum = ((List.range cutoff).map f).sum := by
+  induction upper with
+  | zero =>
+    have : cutoff = 0 := by omega
+    simp [this]
+  | succ upper ih =>
+    by_cases equal : cutoff = upper + 1
+    · rw [equal]
+    · rw [List.range_succ, List.map_append, List.sum_append_nat]
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero]
+      rw [vanishes upper (by omega) (by omega), Nat.add_zero]
+      exact ih (by omega) (fun k low high => vanishes k low (by omega))
+
+private theorem nat_cast_sum (terms : List Nat) :
+    (terms.sum : Rat) = (terms.map fun (a : Nat) => (a : Rat)).sum := by
+  induction terms with
+  | nil => simp
+  | cons a rest ih => simp [Rat.natCast_add, ih]
+
+/-- The product binomial weights add up to the number of suit-slot subsets. -/
+theorem slot_weights_normalize (capacities : List Nat) (total : Nat) :
+    slotMoment capacities total (fun _ => 1) = (choose capacities.sum total : Rat) := by
+  induction capacities generalizing total with
+  | nil =>
+    cases total <;> simp [slotMoment, capacitySplits, allocationWeight, choose_zero_column, choose_zero_slots, Rat.add_zero]
+  | cons cap rest ih =>
+    rw [slot_moment_cons]
+    simp only [ih, List.sum_cons, ← Rat.natCast_mul]
+    have castEq := nat_cast_sum ((List.range (min cap total + 1)).map
+      fun held => choose cap held * choose rest.sum (total - held))
+    simp only [List.map_map, Function.comp_def] at castEq
+    rw [← castEq]
+    congr 1
+    rw [← choose_vandermonde cap rest.sum total]
+    symm
+    apply sum_range_truncation
+    · omega
+    · intro k above inRange
+      have exceeds : cap < k := by omega
+      rw [choose_above_capacity cap k exceeds, Nat.zero_mul]
+
+
+theorem rival_expectation_normalized (capacities : List Nat) (total : Nat)
+    (feasible : total ≤ capacities.sum) :
+    rivalExpectation capacities total (fun _ => 1) = 1 := by
+  rw [rivalExpectation, slot_weights_normalize]
+  have positive := Rat.natCast_pos.mpr (choose_positive _ _ feasible)
+  rw [Rat.div_def, Rat.mul_inv_cancel _ (Rat.ne_of_gt positive)]
+
+def goalPurchaseMoment (capacities : List Nat) (own total : Nat)
+    (redemption bonusAmount : Rat) (quote : List Nat → Rat) : Rat :=
+  rivalExpectation capacities (total - own) fun
     | (seller + 1) :: others =>
-      payout total (own + 1) (seller :: others) -
-        payout total own ((seller + 1) :: others)
+      quote ((seller + 1) :: others) *
+        (redemption + bonusAmount *
+          (shareAgainst (own + 1) (seller :: others) -
+            shareAgainst own ((seller + 1) :: others)))
     | _ => 0
 
-def openingBuy (h : Suit → Nat) (rivals capacity : Nat) (s : Suit) : Rat :=
-  let payoff := deckExpectation h fun d =>
-    if d.goal = s then goalBuyJoint (h s) rivals capacity (d.size s) else 0
-  payoff / offerFeasible h rivals capacity s
+def goalSaleMoment (capacities : List Nat) (own total : Nat)
+    (redemption bonusAmount : Rat) (quote : List Nat → Rat) : Rat :=
+  rivalExpectation capacities (total - own) fun
+    | buyer :: others =>
+      if own = 0 then 0 else
+        quote (buyer :: others) *
+          (redemption + bonusAmount *
+            (shareAgainst own (buyer :: others) -
+              shareAgainst (own - 1) ((buyer + 1) :: others)))
+    | [] => 0
 
-def openingSell (h : Suit → Nat) (rivals capacity : Nat) (s : Suit) : Rat :=
-  deckExpectation h fun d =>
-    if d.goal = s ∧ 0 < h s then
-      goalExpectation rivals capacity (d.size s - h s) fun
-        | buyer :: others =>
-          payout (d.size s) (h s) (buyer :: others) -
-            payout (d.size s) (h s - 1) ((buyer + 1) :: others)
-        | [] => 0
-    else 0
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 4096 in
-theorem opening_valuation_examples :
-    openingGross (hand 4 2 3 1) 3 10 = 1009271305 / 20884669 ∧
-    openingGross (hand 3 1 3 1) 4 8 = 1210645510 / 30865367 ∧
-    suits.map (openingBuy (hand 4 2 3 1) 3 10) =
-      [4445096840 / 1227599831, 123451378875 / 6982116643,
-        59170513920 / 6881056403, 4507534535 / 1411291277] ∧
-    suits.map (openingSell (hand 4 2 3 1) 3 10) =
-      [22167420 / 1606513, 91339875 / 20884669, 156926280 / 20884669, 152075 / 55397] ∧
-    suits.map (openingBuy (hand 3 1 3 1) 4 8) =
-      [1530541200 / 195453941, 22002297625 / 4350033337,
-        1530541200 / 195453941, 22002297625 / 4350033337] ∧
-    suits.map (openingSell (hand 3 1 3 1) 4 8) =
-      [19469400 / 1624493, 8525 / 2641, 19469400 / 1624493, 8525 / 2641] := by
-  decide +kernel
--- Distributions of opening positions and values.
-
-structure OpeningCensus where
-  hands : Nat := 0
-  mass : Nat := 0
-  disjoint : Nat := 0
-  inversion : Nat := 0
-  premium : Nat := 0
-  deriving BEq, Repr
-
-def openingFace (h : Suit → Nat) (rivals capacity : Nat) (s : Suit) : Rat :=
-  let joint := deckExpectation h fun d =>
-    if d.goal = s then
-      let other := d.size s - h s
-      1 - (choose ((rivals - 1) * capacity) other : Rat) /
-        (choose (rivals * capacity) other : Rat)
-    else 0
-  10 * joint / offerFeasible h rivals capacity s
-
-def openingCensus (rivals capacity : Nat) : OpeningCensus :=
-  let eight := (List.range 9).toArray.map fun own => goalBuyJoint own rivals capacity 8
-  let ten := (List.range 11).toArray.map fun own => goalBuyJoint own rivals capacity 10
-  (splits 12 4 capacity).foldl (init := {}) fun census counts =>
-    match counts with
-    | [s, c, h, d] =>
-      let cards := hand s c h d
-      let weight := (decks.map (fun deck => handWeight deck cards)).sum
-      if weight = 0 then census else
-        let goals := suits.map (openingGoal cards)
-        let values := suits.filterMap fun suit =>
-          let feasible := offerFeasible cards rivals capacity suit
-          if feasible = 0 then none else
-            let joint := deckExpectation cards fun d =>
-              if d.goal != suit then 0
-              else (if d.size suit = 8 then eight else ten)[cards suit]?.getD 0
-            some (openingGoal cards suit, joint / feasible, openingFace cards rivals capacity suit)
-        let bestGoal := goals.foldl (fun best goal => if best < goal then goal else best) 0
-        let bestBuy := values.foldl (fun best (_, buy, _) => if best < buy then buy else best) 0
-        let disjoint := !(values.any fun (goal, buy, _) => goal == bestGoal && buy == bestBuy)
-        let inversion := values.any fun (p, v, _) =>
-          values.any fun (q, w, _) => decide (q < p ∧ v < w)
-        let premium := values.all fun (_, buy, face) =>
-          buy != bestBuy || decide (2 * face < buy)
-        ⟨census.hands + 1, census.mass + weight,
-          census.disjoint + (if disjoint then weight else 0),
-          census.inversion + (if inversion then weight else 0),
-          census.premium + (if premium then weight else 0)⟩
-    | _ => census
-
--- Exhaustive rational evaluations via Lean's evaluator.
-#guard openingCensus 1 20 == ⟨1291, 1654158345840, 224459833380, 731379726176, 1516298457776⟩
-#guard openingCensus 3 10 == ⟨286, 10171926336, 2015208576, 6448058112, 9341925840⟩
-#guard openingCensus 4 8 == ⟨165, 922856220, 331518804, 775543836, 855611052⟩
-#guard openingCensus 7 5 == ⟨56, 7896096, 5355328, 7492848, 7879872⟩
-
-def openingPivotalMass (seats capacity goalSize : Nat) : Nat :=
-  ((splits capacity seats goalSize).map fun counts =>
-    match counts with
-    | own :: (seller + 1) :: outsiders =>
-      let wasContested := own ≤ seller + 1 || outsiders.any (own ≤ ·)
-      let reachesTie := seller ≤ own + 1 && outsiders.all (· ≤ own + 1)
-      if wasContested && reachesTie then (counts.map (choose capacity)).prod else 0
-    | _ => 0).sum
-
-#guard (openingPivotalMass 2 20 8, openingPivotalMass 2 20 10) == (41148585, 428166216)
-#guard (openingPivotalMass 4 10 8, openingPivotalMass 4 10 10) == (32196465, 377890254)
-#guard (openingPivotalMass 5 8 8, openingPivotalMass 5 8 10) == (32222596, 353383688)
-#guard (openingPivotalMass 8 5 8, openingPivotalMass 8 5 10) == (28283410, 333354276)
+/-- Nonzero quote probability makes conditioning equivalent to a joint-moment test. -/
+theorem opening_cap_threshold (jointValue quoteMass price : Rat) (available : 0 < quoteMass) :
+    price < jointValue / quoteMass ↔ price * quoteMass < jointValue :=
+  Rat.lt_div_iff available
 
 end Figgie
