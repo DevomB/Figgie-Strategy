@@ -16,3 +16,8 @@ import Figgie.InventoryFiber
 import Figgie.LikelihoodBounds
 import Figgie.PartialIdentification
 import Figgie.ContinuationExternality
+import Figgie.Reachability
+import Figgie.Bargaining
+import Figgie.InformationValue
+import Figgie.Transport
+import Figgie.FourierSignals

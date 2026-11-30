@@ -6,7 +6,7 @@ The [inventory-conditioning model](InventoryConditioning.md) derives the exact p
 
 ## Reach every mechanically feasible table
 
-Fix the deck $d$ and the focal starting hand $h$. For the rival seats retain initial suit counts $X_{is}$. Each row sums to its original hand size, and each column sums to the deck count minus the focal holding. The execution ledger requires $X_{is}\ge L_{is}$, where $L_{is}$ is the deepest cumulative deficit for that cell. Subtract those lower bounds and work with $A=X-L$. The resulting tables are nonnegative integers with fixed row and column sums. Each seat and suit pair can hold any nonnegative slack consistent with those margins. [Ledger derivation](Figgie.md#what-the-ledger-proves).
+Fix the deck $d$ and the focal starting hand $h$. For the rival seats retain initial suit counts $X_{is}$. Each row sums to its original hand size, and each column sums to the deck count minus the focal holding. The execution ledger requires $X_{is}\ge L_{is}$, where $L_{is}$ is the deepest cumulative deficit for that cell. Subtract those lower bounds and work with $A=X-L$. The resulting tables are nonnegative integers with fixed row and column sums. Each seat and suit pair can hold any nonnegative slack consistent with those margins. [Ledger derivation](research/foundations/Inference.md#what-the-ledger-proves).
 
 A move deletes one unit from cells $(i,j),(\ell,k)$ and adds one to $(i,k),(\ell,j)$, for distinct rows $i,\ell$ and columns $j,k$. Apply it only when both deleted amounts are positive. The move preserves the margins and nonnegativity.
 

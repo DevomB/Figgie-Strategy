@@ -16,6 +16,8 @@ Choose a family by the decision in front of you. Use expected net chips for one 
 
 The terminal and quote-pricing rules solve the stated final-fill decision. Continuation, reset, and acquisition values use specified response laws. Signaling and robust play give equilibrium or worst-case results for the protocols and opponent models in their evidence sections.
 
+The [unified mathematical strategy](OptimalStrategy.md) gives the finite-horizon decision theorem, the exact conditions for reducing it to each regime, and the separate requirements for equilibrium and robust play.
+
 ## When several families apply
 
 Use the same starting information, cash, and passing alternative for every candidate. A single execution can change inventory, cancel a rival order, and change what both sides learn. Evaluate the resulting branches together. Counting each effect separately can count the same settlement chips twice.
@@ -26,12 +28,19 @@ For a worthless-card purchase, ask where the value comes from. Canceling an orde
 
 | Need | Reference |
 | --- | --- |
-| Goal-suit posterior and seat-by-seat trade ledger | [Inference and evidence](Figgie.md#the-opening-posterior) |
+| Goal-suit posterior and seat-by-seat trade ledger | [Inference and evidence](research/foundations/Inference.md#the-opening-posterior) |
 | Leader gap, lock, tie size and viable endpoints | [Position and table-size regimes](Regimes.md) |
 | What quote evidence identifies and how to condition on it | [Market inference](MarketInference.md) · [Inventory conditioning](InventoryConditioning.md) · [Selective probes](PartialIdentification.md) |
 | Exact opening expected values by action and price | [Opening quote models](Benchmarks.md) |
-| Equilibrium of a stated protocol | [Last-quote games](Figgie.md#equilibrium-of-a-last-quote) · [Two-window trading](CommonInformation.md) · [Paid-reset equilibrium](StrategicSignals.md) |
+| Equilibrium of a stated protocol | [Last-quote games](research/foundations/Equilibria.md#equilibrium-of-a-last-quote) · [Two-window trading](CommonInformation.md) · [Paid-reset equilibrium](StrategicSignals.md) |
 | Continuous-time filtering and reset models | [Quote-reset research](Research.md) |
+| Inventory targets, constrained accumulation and concentration | [Reachability](Reachability.md) · [Majorization](Majorization.md) · [Tropical reachability](research/positions/TropicalReachability.md) |
+| Reservation prices, participation and parties bearing the loss | [Bargaining](Bargaining.md) · [Coalition externalities](CoalitionExternalities.md) · [No-trade](NoTrade.md) |
+| When to wait or pay for an observation | [Martingales and stopping](Martingales.md) · [Information synergy](InformationSynergy.md) |
+| Which combinations of quote cues matter | [Fourier analysis](research/signals/FourierSignals.md) · [Three-mark Figgie example](research/signals/ParityPosition.md) |
+| Sensitivity to posterior error | [Optimal transport](OptimalTransport.md) |
+| Equilibrium regions, refinement and deviation bounds | [Algebraic equilibria](AlgebraicEquilibria.md) · [Equilibrium refinements](EquilibriumRefinements.md) |
+| Learning and incentives across rounds | [Repeated games](RepeatedGames.md) |
 
 ## Lean modules
 
@@ -57,3 +66,8 @@ Run **lake build** from the repository root. [The umbrella module](proofs/Figgie
 | [LikelihoodBounds](proofs/Figgie/LikelihoodBounds.lean) | Minorization for an independent inventory proposal. |
 | [ContinuationExternality](proofs/Figgie/ContinuationExternality.lean) | Two-window seller costs and downstream quote-grid effects. |
 | [PartialIdentification](proofs/Figgie/PartialIdentification.lean) | Joint-cell intervals, robust monotonicity, and probe thresholds. |
+| [Reachability](proofs/Figgie/Reachability.lean) | Bounded integer allocation, mandatory-sale inequalities, sorted-prefix feasibility. |
+| [Bargaining](proofs/Figgie/Bargaining.lean) | Pooled-bid thresholds, allocation incentives, minimum payments, reset incentives. |
+| [InformationValue](proofs/Figgie/InformationValue.lean) | Positive-part identity and weighted binary signal refinement. |
+| [Transport](proofs/Figgie/Transport.lean) | Finite transport sensitivity certificate and sharp one-move loss. |
+| [FourierSignals](proofs/Figgie/FourierSignals.lean) | Exact value of a signed posterior margin and legal third-order pivotal rows. |

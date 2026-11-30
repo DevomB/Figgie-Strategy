@@ -2,46 +2,14 @@
 
 A position-aware trade rule improves both sides of a \$5 opening quote under the stated quote law. At four seats it raises expected buying profit from \$0.105 to \$4.842 per scheduled opportunity. For selling it turns an expected loss of \$2.070 into a gain of \$1.040. These are incremental chips against passing, averaged over all deals and quote suits in the specified model. [Terminal trade playbook](strategies/terminal-trades.md).
 
-## Trading model
+<a name="trading-model"></a>
+<a name="exact-enumeration"></a>
 
-Fix one focal seat and a named counterparty. Deal as in the supplied rules at four or five seats. Select one suit uniformly, independently of the deal. Schedule exactly one terminal quote at price $p$ in that suit.
-
-- In the **offer model**, the counterparty offers one card if they hold at least $k$ cards of the sampled suit. The focal seat can buy or pass.
-- In the **bid model**, the counterparty bids for one card if they already hold at least $k$ cards of the sampled suit. The focal seat can sell or pass if they hold one.
-- With no execution the opening holdings settle as dealt. A scheduled opportunity that produces no quote or no legal fill contributes zero incremental chips.
-
-The counterparty's inventory threshold $k$ is either one or two. It is the complete posting policy in the model. Price and suit selection follow the stated design. The focal player observes their complete hand and any quote. The post-ante bankroll is a hard cash limit in this model. At the displayed prices it can cover any one purchase.
-
-This model isolates the consequences of getting the final action right. It specifies the quote-generating policy as an input and evaluates an optimal response to that policy. Equilibrium selection belongs to the separate strategic model in which the quoting player can choose price and participation. [Last-quote equilibrium](Figgie.md#equilibrium-of-a-last-quote).
-
-## Exact enumeration
-
-Fix the focal hand $h$, the sampled suit $s$, deck $d$, and number of seats $n$. Each initial hand has size $m=40/n$. Let $Y$ be the named rival's count of $s$, $r=d_s-h_s$, and $w_d(h)=\prod_v\binom{d_v}{h_v}$. The probability the quote appears is
-$$
-F_k(d,h,s)=\Pr(Y\ge k\mid d,h)
-=\frac{\sum_{y=k}^{\min(m,r)}\binom{m}{y}\binom{(n-2)m}{r-y}}
-       {\binom{(n-1)m}{r}}.
-$$
-Omit decks with $w_d(h)=0$. The numerator chooses the named seat's slots and all other rivals' slots independently given $y$. Summing over $y$ counts the allowed selections. For a whole rival count vector $a$, its weight conditional on $d,h$ is $\prod_j\binom m{a_j}/\binom{(n-1)m}{r}$. This gives the different bonus shares before and after the transfer.
-
-Define the unnormalized quote mass $D$, goal-and-quote mass $Q$, buy value $A$, and sale cost $C$ for this hand and suit:
-$$
-\begin{aligned}
-D &= \sum_d w_d(h)F_k(d,h,s),\\
-Q &= \sum_{d:g(d)=s} w_d(h)F_k(d,h,s),\\
-A &= \sum_{d:g(d)=s} w_d(h)\mathbb E_d[\mathbf 1\{Y\ge k\}(P_i(K^{\rm buy})-P_i(K^{\rm old}))\mid h],\\
-C &= \sum_{d:g(d)=s} w_d(h)\mathbb E_d[\mathbf 1\{Y\ge k\}(P_i(K^{\rm old})-P_i(K^{\rm sell}))\mid h].
-\end{aligned}
-$$
-In the payout subscripts, the superscripts indicate the goal-count vectors before and after the specified transfer. Evaluate the sale only when $h_s>0$. The bonus changes account for both transacting seats, and $P_i$ includes the \$10 face value. The joint margins are $A-pD$ for buying and $pD-C$ for selling. The optimal conditional action takes the trade if and only if the applicable joint margin is positive. The threshold follows by dividing by $D$ when $D>0$.[^enumeration]
-
-The average chip gain per scheduled trial is the sum of the accepted joint margins over $h,s$, divided by
-$$
-4\cdot12\binom{40}{m}.
-$$
-The factor four comes from the uniform choice of suit. Each of the 12 decks has the same number of possible focal hands. The benchmark passes at exact indifference. Adding $D$ for each accepted hand and suit before dividing gives execution probability. Adding $D-Q$ gives the probability a trial executes a non-goal trade. The ratio of these two quantities is the probability of a non-goal conditional on execution.
+- [Trading assumptions and exact opening sums](research/opening/BenchmarkMethod.md#trading-model)
 
 ## Strategy comparison at five dollars
+
+Write $D$ for the quote mass, $Q$ for its goal-suit part, and $A,C$ for the joint gross purchase gain and sale cost. These are unnormalized per-hand quantities from the [enumeration](research/opening/BenchmarkMethod.md#exact-enumeration).
 
 The **bonus-aware** rule uses the full joint margin. The **face-only** rule uses $10Q-pD$ for buys and $pD-10Q$ for sales. **Goal-first** uses the full margin for a purchase and also requires the offered suit to be tied for highest goal probability from the starting hand. **Possession only** computes the full bonus-aware margin as if $k=1$, then realizes the payoff under the true gate.
 
@@ -82,11 +50,10 @@ For each hand and suit, the best buying increment is $(A-pD)_+$ and the best sel
 
 ## Strategic cost of a wrong posterior
 
-The [last-quote equilibrium model](Figgie.md#equilibrium-of-a-last-quote) gives a larger selection effect. There the buyer's prior value averages just below \$50, and a buyer who uses it after every quote will accept integer asks up to \$49. Against that policy the low-cost seller wants \$49 and the high-cost seller passes. Upon seeing the \$49 offer, the true seller type is therefore low and the buyer loses $49-130/3=17/3$ dollars in expectation if it executes.
+The [last-quote equilibrium model](research/foundations/Equilibria.md#equilibrium-of-a-last-quote) gives a larger selection effect. There the buyer's prior value averages just below \$50, and a buyer who uses it after every quote will accept integer asks up to \$49. Against that policy the low-cost seller wants \$49 and the high-cost seller passes. Upon seeing the \$49 offer, the true seller type is therefore low and the buyer loses $49-130/3=17/3$ dollars in expectation if it executes.
 
 The buyer's best unilateral deviation is to pass when that offer appears. The ex ante improvement is $(32/53)(17/3)=544/159$ dollars at four seats and $(8/13)(17/3)=136/39$ dollars at five. The seller is already best responding to the prior-based acceptance threshold. The outside seats have no actions, so this is also the sum of unilateral deviation gains in this protocol. In the separating equilibrium, the buyer conditions on the quote and the low type asks \$43. A baseline that ignores the act of quoting can lose several chips in a strategic model even where the two-card gate's correction was small.[^deviation]
 
-[^enumeration]: [openingQuoteTrials](proofs/Figgie/Benchmarks.lean) implements the sums. It uses an integer common multiple of the slot-count denominators and 60 units per chip, since every possible tie denominator at four or five seats divides 60. The fractions come from summing the modeled quote and payoff masses before rounding. The sign rule and pointwise regret have deductive proofs in [Decision](proofs/Figgie/Decision.lean).
 [^risk]: At \$5 the set of losing realized buy outcomes is exactly the set of executed non-goal buys. Divide the two exact execution masses computed by [openingQuoteTrials](proofs/Figgie/Benchmarks.lean) before rounding.
 [^deviation]: [ignoring_quote_regret](proofs/Figgie/Equilibrium.lean) checks the two ratios and the upper bound on the prior-based integer cap. At the single reached quote, the buyer knows the low type and can improve only by switching to pass. The seller can do no better than the top accepted offer when low and a pass when high.
 [^curves]: A pointwise maximum of affine functions is convex. A nonnegative weighted sum preserves convexity. Between the finite set of hand-specific caps or floors, the set of positive margins stays fixed and the slope follows directly.

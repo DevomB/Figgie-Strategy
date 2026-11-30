@@ -6,7 +6,7 @@
 
 ## Stress-test one trade
 
-An uncertain likelihood can be tested without choosing a precise opponent model. If its largest feasible value is at most $\kappa$ times its smallest, the worst-case numerator puts weight $\kappa$ on losses and weight one on gains after rescaling. A positive edge survives every such reweighting exactly when $\mathbb E[X_+]>\kappa\mathbb E[X_-]$. With positive expected losses, the ratio $\mathbb E[X_+]/\mathbb E[X_-]$ gives the break-even size of the selection distortion. This is a sensitivity analysis of a proposed trade. It applies to the specified likelihood set and can change when considering multiple actions by a persistent opponent. [Likelihood derivation](../Figgie.md#sensitivity-to-seller-behavior).
+An uncertain likelihood can be tested without choosing a precise opponent model. If its largest feasible value is at most $\kappa$ times its smallest, the worst-case numerator puts weight $\kappa$ on losses and weight one on gains after rescaling. A positive edge survives every such reweighting exactly when $\mathbb E[X_+]>\kappa\mathbb E[X_-]$. With positive expected losses, the ratio $\mathbb E[X_+]/\mathbb E[X_-]$ gives the break-even size of the selection distortion. This is a sensitivity analysis of a proposed trade. It applies to the specified likelihood set and can change when considering multiple actions by a persistent opponent. [Likelihood derivation](../research/foundations/Inference.md#sensitivity-to-seller-behavior).
 
 ## Stress-test a continuation
 

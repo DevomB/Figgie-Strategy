@@ -33,7 +33,7 @@ In G1 the two buyer values are $130/3$ and $60$, with seller costs $10$ and $60$
 | Low-cost seller asks 49, high-cost seller passes, buyer takes up to 49 | $544/159$ | $136/39$ |
 | Both types ask 49, buyer takes up to 49 | $231/53$ | $55/13$ |
 
-At 43 the buyer accepts the low-cost offer profitably and the high-cost type loses money at every accepted price. In the second row, the offer identifies the low-cost type, giving the buyer gain $49-130/3=17/3$ from passing rather than accepting. This happens with probability $1-q$. In the pooled third row, the buyer's prior value exceeds 49, so acceptance is optimal. Only the high-cost seller can improve, by passing to save 11 chips when that type occurs. Revealing the world to the pooled buyer would instead let them avoid the low-value trade, an improvement of $(1-q)17/3$. [G1 equilibrium derivation](Figgie.md#equilibrium-of-a-last-quote).
+At 43 the buyer accepts the low-cost offer profitably and the high-cost type loses money at every accepted price. In the second row, the offer identifies the low-cost type, giving the buyer gain $49-130/3=17/3$ from passing rather than accepting. This happens with probability $1-q$. In the pooled third row, the buyer's prior value exceeds 49, so acceptance is optimal. Only the high-cost seller can improve, by passing to save 11 chips when that type occurs. Revealing the world to the pooled buyer would instead let them avoid the low-value trade, an improvement of $(1-q)17/3$. [G1 equilibrium derivation](research/foundations/Equilibria.md#equilibrium-of-a-last-quote).
 
 ## The G2 continuation externality
 

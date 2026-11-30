@@ -48,3 +48,17 @@ $$
 +3\mathbf1_{2\mid m}(m/2+1)+2\mathbf1_{4\mid m}\right].
 $$
 This yields **47** and **29** hand orbits at four and five seats. Joint deck-hand orbit counts are **440 of 3,384** and **260 of 1,980**. An eight-card-goal deck has a two-element stabilizer swapping the opposite-color suits. A ten-card-goal deck has trivial stabilizer. For ten-card hands there are 282 feasible hands per deck, since four of the 286 compositions exceed the eight-card suit limit. For the eight-card-goal deck, 34 hands are fixed by the nonidentity stabilizer element, so that deck contributes $(282+34)/2=158$ joint orbits. The ten-card-goal deck contributes 282. For eight-card hands all 165 compositions are feasible and 25 are fixed by the swap; the two deck classes contribute 95 and 165. Lifting a policy requires equivariance of the modeled information sets and opponent prescriptions as well as the mechanical book.
+
+## Minimal balanced changes on restricted supports
+
+Let $A_i$ be the finite set of rows having positive row likelihood at seat $i$. Lift an inventory table to a binary selection $z_{i,a}$ for each $a\in A_i$. The exact row-factored support is the integer fiber
+$$
+z\ge0,\qquad
+\sum_{a\in A_i}z_{i,a}=1,\qquad
+\sum_{i,a}a_s z_{i,a}=r_s\quad\text{for every suit }s.
+$$
+Every integer point is binary by the seat equations and determines one table. Hence multi-seat changes preserve support exactly when they replace one allowed row per changed seat and their row differences sum to zero.
+
+**Connectivity theorem.** Allow a move that replaces rows at a nonempty set of seats whose row differences sum to zero, with no proper nonempty subset summing to zero. These moves connect every nonempty fiber. To prove this, choose any endpoints $X,Y$ and let $D_i=Y_i-X_i$ for seats where they differ. The sum of the $D_i$ is zero. Select an inclusion-minimal nonempty zero-sum subset, replace just those rows by their destinations, and delete that subset. The same argument applies to the remaining differences until the destination is reached. All intermediate rows are endpoint rows, so no move passes through zero likelihood. The proof constructs a path of at most the number of changed seats for every pair of endpoints. In a support with only two distinct tables, the full change is inclusion-minimal, since a proper subset would create a third table.
+
+For the [disconnected two-table posterior](InventorySampling.md#three-local-quotes-can-disconnect-the-global-posterior), the three affected rows must change together. Four-cell switches alone cannot connect the exact support. This is the distinction between a lift with allowed-row indicators and the unconstrained count-table fiber. A non-row-factorized likelihood may exclude intermediate combinations even when every one of their rows is individually allowed. [Diaconis and Sturmfels, integer fibers and Markov bases](https://statistics.stanford.edu/technical-reports/algebraic-algorithms-sampling-conditional-distributions).

@@ -10,6 +10,6 @@ Compare the rival fill probability after passing with its probability after the 
 
 ## Evidence and boundaries
 
-The [terminal reset puzzle](../Sequences.md#value-a-reset-that-protects-the-lead) derives the prevention premium for one rival fill. The [timed reset models](../Research.md#a-reset-that-delays-a-rival-fill) solve different hazards for old and fresh orders. In one case with three minutes left, an immediate reset loses \$3.4375 while a timed reset gains \$0.46875. Modeling repost and fill separately can change the timing decision. These figures depend on the stated rates and on the reset remaining available if you wait. [Market-reset proofs](../proofs/Figgie/MarketReset.lean).
+The [terminal reset puzzle](../research/positions/SequenceDefense.md#value-a-reset-that-protects-the-lead) derives the prevention premium for one rival fill. The [timed reset models](../research/resets/Defense.md#a-reset-that-delays-a-rival-fill) solve different hazards for old and fresh orders. In one case with three minutes left, an immediate reset loses \$3.4375 while a timed reset gains \$0.46875. Modeling repost and fill separately can change the timing decision. These figures depend on the stated rates and on the reset remaining available if you wait. [Market-reset proofs](../proofs/Figgie/MarketReset.lean).
 
 For a reset used to learn from reposts, see [information acquisition](information.md). For a reset that changes what others infer about you, see [strategic signaling](strategic-signaling.md).

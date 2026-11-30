@@ -66,39 +66,15 @@ $$
 $$
 The sequence now needs $z>8/11$, or about 72.73%. If the chance of a window differs across worlds, multiply each world's likelihood by its own survival probability before taking the positive parts. That can change both the follow-up decision and the value of starting.[^limits]
 
-## Compare objectives beyond expected chips
+<a name="compare-objectives-beyond-expected-chips"></a>
+<a name="sensitivity-to-the-quote-model"></a>
 
-Under the expected-chip rule at the half prior with full continuation and cash, the terminal gain distribution over the initial decision is
+- [Risk and selection in the two-trade position](research/positions/SequenceRisk.md#compare-objectives-beyond-expected-chips)
 
-| Net gain | Probability | Event |
-| ---: | ---: | --- |
-| 30 | $3/8$ | Favorable world and \$30 quote |
-| −30 | $1/16$ | Stranded world and \$30 quote |
-| −10 | $9/16$ | No \$30 quote and no follow-up |
+<a name="value-a-reset-that-protects-the-lead"></a>
 
-The mean is $15/4$ dollars, loss probability is $5/8$, expected downside $\mathbb E[X_-]$ is $15/2$ dollars, and variance is $6975/16$ dollars squared. To calculate variance, subtract the squared mean from $900(7/16)+100(9/16)=450$.[^risk]
-
-If the objective instead maximizes the probability of a **strict profit**, buy A and accept both B quotes. The favorable \$25 branch gives another $1/16$ chance to finish ahead, so the success probability rises from $3/8$ to $7/16$ as expected chips fall. Without A, taking any quote loses money, and passing produces zero gain. This verifies the probability-of-profit choice under the stated payoff and actions.
-
-Alternatively take terminal utility $U(X)=X-\lambda X_-$ for $\lambda\ge0$. This charges a penalty proportional to chip losses against the same starting baseline. After buying A, compare each follow-up against keeping a \$10 loss. The joint utility increment for accepting \$30 is $55/4+(5/2)\lambda$, positive for every $\lambda\ge0$. For \$25 it is $-15/16-(25/8)\lambda$, always negative. The opening utility gain is therefore $15/4-(15/2)\lambda$, and the first purchase is preferred exactly when $\lambda<1/2$. A risk-sensitive objective can change whether you start even when it leaves both continuation decisions intact.[^risk]
-
-### Sensitivity to the quote model
-
-At the half prior, the \$30 branch has joint expected positive and negative margins of $15$ and $5/4$ dollars. Its decision survives every supported likelihood distortion with factor $\kappa<12$. For \$25 the gain is $45/16$ and the loss is $15/4$. Even the most favorable reweighting cannot make taking profitable at $\kappa\le4/3$. For the whole policy of buying A and taking only \$30, expected upside is $45/4$ dollars and expected downside is $15/2$, giving a stricter break-even factor of $3/2$. The expensive follow-up can be a robust take even when the decision to pay for the sequence is sensitive to the model.[^selection]
-
-## Value a reset that protects the lead
-
-Consider a different terminal race with eight goal cards and counts $(3,2,2,1)$. You lead outright. A two-card rival will buy a card from the other two-card rival with probability $r$ if you pass. This changes the counts to $(3,3,1,1)$ and costs you \$60 of bonus. If you take an executable standing offer first, the reset cancels the competing bid, leaving no time to repost.
-
-Buying the one-card rival's goal card adds \$10 and preserves your sole lead, so your cap including prevention is
-$$
-10+60r .
-$$
-Taking an unrelated non-goal offer changes no settlement value directly, yet the reset still prevents the rival trade. Its cap is $60r$ under the same race and timing assumptions. At $r=1/2$ these caps are \$40 and \$30. The extra value comes from what would happen after **passing**. If competitors can repost and execute anyway, recompute both branch probabilities.[^reset]
+- [Reset defense after passing in the two-trade position](research/positions/SequenceDefense.md#value-a-reset-that-protects-the-lead)
 
 [^positions]: [sequential_figgie_values](proofs/Figgie/Sequence.lean) checks each immediate and continuation payout at four seats and with a fifth zero-card outsider.
 [^cuts]: [Sequence](proofs/Figgie/Sequence.lean) proves the prior cutoffs and checks the conditional and ex ante values with exact rationals. [Decision](proofs/Figgie/Decision.lean) supplies the conditional choice rule and finite-tree verification.
 [^limits]: [sequence_survival_boundary and sequence_price_boundary](proofs/Figgie/Sequence.lean) prove the strict thresholds. The bankroll boundary follows from the two known payments and no intervening receipts.
-[^risk]: [sequence_risk_metrics and sequence_downside_boundaries](proofs/Figgie/Sequence.lean) verify the moments and thresholds. To check the penalty at an observation, subtract the utility of passing there from the utility of taking in each world, then weight by the joint probability of that world and quote.
-[^selection]: [sequence_selection_ratios](proofs/Figgie/Sequence.lean) checks the three ratios. Apply the likelihood bound to gains and losses separately, using a whole-path likelihood for the final policy.
-[^reset]: [reset_defense_values](proofs/Figgie/Sequence.lean) checks the \$60 lost from the rival fill and the \$10 face leg of the reset buy. Conditioning on the pass branch gives the direct cap.
