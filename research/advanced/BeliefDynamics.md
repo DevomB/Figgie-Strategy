@@ -1,84 +1,155 @@
-# Equilibrium-compatible public beliefs and response laws
+# Belief dynamics: metric contraction, projective geometry and equilibrium consistency
 
 [Canonical parameters, admissibility and settlement](../../Figgie.md).
 
-Let $\mu_t$ be the public belief over the deck, the opponents' types and the hidden mechanism state, and let $\rho:\Delta_\Omega\to\mathbb R$ be the *response law*: the price, quote or action the strategic environment produces at a public belief. The [canonical model](../../Figgie.md#parameters-and-admissibility) already contains the objects that make $\rho$ well defined — the quote kernel $Q$, the reset kernel $R$ and the strategy profile $\sigma_{-i}$ — so $\rho$ is a reduced form, and the question of this note is which response laws are compatible with Bayes-consistent beliefs and with equilibrium.
-
-## Bayes flow
-
-**Theorem 1 (log-odds translation, two states).** For $\Omega=\{0,1\}$ and a signal with likelihood ratio $\ell=\mathbb P(\text{signal}\mid1)/\mathbb P(\text{signal}\mid0)$,
+Let $\Omega$ be finite, $\lvert\Omega\rvert=m$, let $\mu\in\Delta=\Delta(\Omega)$ be a belief, and let $Y$ be the finite set of observable signals with channel $K(y\mid\omega)\ge0$. The posterior is
 $$
-\log\frac{\mu'_1}{\mu'_0}=\log\frac{\mu_1}{\mu_0}+\log\ell .
+(B_y\mu)(\omega)=\frac{\mu(\omega)K(y\mid\omega)}{\sum_{\omega'}\mu(\omega')K(y\mid\omega')}
+=\frac{(D_y\mu)(\omega)}{\langle\mathbf 1,D_y\mu\rangle},
+\qquad D_y=\operatorname{diag}\bigl(K(y\mid\cdot)\bigr),
 $$
+whenever the denominator is positive. Thus **the Bayesian update is the projectivisation of a positive diagonal operator**, not an affine map of the simplex. Everything in this chapter that was previously stated about contraction follows from that single structural fact, and the version of the chapter at revision `18997d4` got the metric statements wrong in three separate ways, corrected in §§2–4.
 
-*Proof.* Bayes' rule gives $\mu'_1/\mu'_0=(\mu_1\ell_1)/(\mu_0\ell_0)$. $\square$
+## 1. Binary beliefs: the exact algebra
 
-In log-odds the belief is a random walk with i.i.d. increments; the martingale property of [Bayes consistency](HilbertSpaces.md) is the statement that the drift of the *probability*, not of the log-odds, vanishes. The multi-state version is Theorem 5 of [Fisher–Rao](FisherRao.md): with conditionally i.i.d. evidence the public belief travels along an exponential family at constant speed, so the response law is evaluated along a geodesic of the information metric.
-
-## Which response laws are martingales
-
-**Theorem 2 (affine response laws are exactly the driftless ones).** Let $\rho$ be measurable on an interval $I\subseteq[0,1]$ of beliefs and suppose $\mu_{t+1}$ is a martingale given $\mathcal F_t$. Then
+**Theorem 1 (odds multiply; log-odds translates).** For $m=2$, write $o=\mu_1/\mu_0$ and $\ell_y=K(y\mid1)/K(y\mid0)\in(0,\infty)$. Then
 $$
-\mathbb E[\rho(\mu_{t+1})\mid\mathcal F_t]=\rho(\mu_t)\ \text{for every signal structure}
-\qquad\Longleftrightarrow\qquad
-\rho\ \text{is affine on }I .
+o'=o\,\ell_y
+\qquad\text{and}\qquad
+\operatorname{logit}\mu'=\operatorname{logit}\mu+\log\ell_y .
 $$
 
-*Proof.* (⇐) Linearity gives $\mathbb E[\rho(\mu')]=\rho(\mathbb E\mu')=\rho(\mu)$. (⇒) For $\mu\in I$ and small $\delta$, a binary signal with suitable likelihood ratio sends $\mu$ to $\mu\pm\delta$ with probability $\tfrac12$ each. The hypothesis then gives $\tfrac12[\rho(\mu+\delta)+\rho(\mu-\delta)]=\rho(\mu)$, the Jensen midpoint equation; a measurable solution is affine. $\square$
+*Proof.* $o'=\mu_1K(y\mid1)/\mu_0K(y\mid0)=o\ell_y$. $\square$
 
-**Corollary 3 (convexity premium).** For a small signal and a twice differentiable $\rho$,
+Two consequences are used constantly and are worth separating, because they are usually conflated:
+
+* **Probabilistically** the belief is a martingale: $\mathbb E[\mu'\mid\mathcal F]=\mu$ (`bayes_martingale` in `proofs/Figgie/Belief.lean`). The *probability* has no drift.
+* **Geometrically** the log-odds performs an exact translation by $\log\ell_y$, which is determined by the observation alone and does not depend on $\mu$. Hence the log-odds is not merely "a convenient coordinate": the update is an **isometry** of the metric
 $$
-\mathbb E[\rho(\mu_{t+1})-\rho(\mu_t)\mid\mathcal F_t]=\tfrac12\rho''(\mu_t)\operatorname{Var}(\mu_{t+1}\mid\mathcal F_t)+o\big(\operatorname{Var}(\mu_{t+1})\big).
+d_{\log}(p,q)=\bigl|\operatorname{logit}p-\operatorname{logit}q\bigr| .
+$$
+A martingale with a translation-invariant coordinate is a random walk with i.i.d. increments exactly when the increments are i.i.d.; in Figgie they are not, because the observed book depends on the price.
+
+## 2. The total-variation statement, corrected
+
+The chapter claimed that the Bayesian update is non-expansive in total variation. **That is false.** The sharp statement is the following.
+
+**Theorem 2 (exact TV Lipschitz constant of the binary update).** Fix a signal $y$ with likelihood ratio $\ell=\ell_y$, and let $f(p)=\ell p/(1+(\ell-1)p)$ on $[0,1]$. Then
+$$
+\lvert f(p)-f(q)\rvert\le L\lvert p-q\rvert
+\qquad\text{with}\qquad
+L=\max(\ell,1/\ell),
+$$
+and $L$ is the exact Lipschitz constant: $L=\sup_{p\ne q}\lvert f(p)-f(q)\rvert/\lvert p-q\rvert$.
+
+*Proof.* $f$ is $C^1$ on $[0,1]$ with $f'(p)=\ell/(1+(\ell-1)p)^2>0$. If $\ell>1$ the denominator is minimized at $p=0$, so $f'\le\ell$; if $\ell<1$ it is minimized at $p=1$, where $f'(1)=1/\ell$. The mean value theorem gives the bound, and $f'(0)=\ell$, $f'(1)=1/\ell$ give sharpness. $\square$
+
+**Corollary 3 (non-expansiveness holds only for null evidence).** The binary posterior map is $1$-Lipschitz on $[0,1]$ if and only if $\ell=1$; otherwise it strictly expands some pair of beliefs, by a factor arbitrarily close to $\max(\ell,1/\ell)$.
+
+*Numerical witness.* $\ell=\tfrac12$, $p=0.9$, $q=0.99$: $f(p)=0.45/0.55=0.8\overline{18}$, $f(q)=0.495/0.505=0.98019\ldots$, so $\lvert f(p)-f(q)\rvert=0.1620\ldots$ while $\lvert p-q\rvert=0.09$, a ratio of $1.8$. The expansion is real and local: evidence *against* state $1$ pushes beliefs apart near $p=1$.
+
+So the right statements are these two, and only these two.
+
+**Theorem 4 (KL chain rule: the expected contraction).** For priors $\mu,\nu$ and any channel $K$,
+$$
+D(\mu\|\nu)=\mathbb E_{\mu}\bigl[D(B_Y\mu\,\|\,B_Y\nu)\bigr]+D(\pi_\mu\|\pi_\nu),
+\qquad \pi_\mu(y)=\textstyle\sum_\omega\mu(\omega)K(y\mid\omega),
+$$
+hence $\mathbb E_\mu\bigl[D(B_Y\mu\|B_Y\nu)\bigr]\le D(\mu\|\nu)$ with equality iff the signal's predictive distributions agree.
+
+*Proof.* Write $P_{\mu}(y,\omega)=\mu(\omega)K(y\mid\omega)$ and factor the joint KL by the chain rule for relative entropy. $\square$
+
+This is the correct sense in which "Bayes does not add information": the *average* posterior divergence falls, by exactly the mutual information. It says nothing about a single realised posterior, which by Theorem 2 may be much farther in TV and, being a projective image, is at constant distance in the log-odds metric.
+
+**Corollary 5 (the folk theorem, correctly stated).** "Bayesian updating is a contraction" is true in the log-odds / Fisher–Rao metric *as an isometry* (Theorem 1 and Theorem 6), true on average in KL (Theorem 4), and false pointwise in TV unless the evidence is null (Theorem 2).
+
+## 3. Multivariate beliefs and Hilbert's projective metric
+
+For $m\ge2$ the log-odds is not available, and the replacement is the **Hilbert projective metric** on the interior of the positive cone,
+$$
+d_H(\mu,\nu)=\log\Bigl(\max_\omega\frac{\mu_\omega}{\nu_\omega}\cdot\max_\omega\frac{\nu_\omega}{\mu_\omega}\Bigr)
+=\log\frac{\max_{\omega,\omega'}\mu_\omega\nu_{\omega'}}{\min_{\omega,\omega'}\mu_\omega\nu_{\omega'}} .
+$$
+For $m=2$ it equals $d_{\log}$, and for any $m$ it is a metric on the interior of $\Delta$ that is invariant under positive rescaling.
+
+**Theorem 6 (the update is an isometry of $d_H$).** For every positive diagonal $D$ and strictly positive $\mu,\nu$,
+$$
+d_H(D\mu,D\nu)=d_H(\mu,\nu).
 $$
 
-*Proof.* Taylor expand to second order; the first-order term vanishes by the martingale property. $\square$
+*Proof.* Every ratio $\mu_\omega/\nu_\omega$ is unchanged by a diagonal map with positive entries, and $d_H$ is a function of those ratios alone. $\square$
 
-The corollary is the analytic content of "prices drift because the response law is curved": a convex quote schedule produces a positive expected price change from pure belief dispersion, and a concave one a negative change, with no change in fundamentals. It also shows why a martingale test on prices cannot distinguish a genuinely informative market from a convex response law — the drift is second order in the belief innovation and vanishes as learning completes.
+This is why Birkhoff's *contraction* theorem does not apply to Theorem 1–2: the observation step is diagonal, and a diagonal operator has a zero entry, so its Birkhoff coefficient is $\kappa=1$. The correct use of Birkhoff is on the **mixing** step.
 
-## Rates
-
-**Theorem 4 (exact posterior variance, Beta family).** With a $\mathrm{Beta}(a,b)$ prior and $t$ Bernoulli observations with $k$ successes, the posterior is $\mathrm{Beta}(a+k,b+t-k)$ with mean $\hat p=(a+k)/(a+b+t)$ and variance
+**Theorem 7 (Birkhoff contraction for a mixing transition kernel).** Let $T$ be a stochastic matrix on $\Omega$ with $T_{\omega\omega'}>0$ for all $\omega,\omega'$ and finite diameter
 $$
-\operatorname{Var}=\frac{\hat p(1-\hat p)}{a+b+t+1}\ \le\ \frac{1}{4(a+b+t+1)} .
+\Delta(T)=\log\max_{\omega_1,\omega_2,\omega_3,\omega_4}\frac{T_{\omega_1\omega_2}T_{\omega_3\omega_4}}{T_{\omega_1\omega_4}T_{\omega_3\omega_2}}<\infty .
 $$
-
-*Proof.* The Beta$(A,B)$ variance is $AB/((A+B)^2(A+B+1))=\hat p(1-\hat p)/(A+B+1)$; the bound uses $\hat p(1-\hat p)\le\tfrac14$. $\square$
-
-The variance decays like $1/t$ and the constant is the Fisher information of the Bernoulli family — the Cramér–Rao rate of [Fisher–Rao](FisherRao.md), attained exactly by the conjugate family. The bound is uniform in the data, so it is a statement about the *law* of the posterior, not a large-sample approximation.
-
-## The feedback loop
-
-The response law feeds back into the signal: which book states are observed, and for how long, depends on the price. Write the composite map
+Then for every prior pair $\mu,\nu$ and every observation history $y_{1:t}$,
 $$
-\Phi:\ \mu\ \longmapsto\ \rho(\mu)\ \longmapsto\ \text{law of the next signal}\ \longmapsto\ \mu'=\mathrm{Bayes}(\mu,\text{signal}).
+d_H\bigl(B_{y_t}D_{y_t}\cdots B_{y_1}D_{y_1}T^{\mathsf T}\mu,\ B_{y_t}D_{y_t}\cdots B_{y_1}D_{y_1}T^{\mathsf T}\nu\bigr)
+\le \kappa(T)^t\,d_H(\mu,\nu),
+\qquad \kappa(T)=\tanh\frac{\Delta(T)}{4}<1 .
 $$
 
-**Theorem 5 (contraction gives a unique self-confirming belief).** If $\Phi$ is $\lambda$-Lipschitz in total variation with $\lambda<1$, then $\Phi$ has a unique fixed point $\mu^\star$, and $\lVert\mu_t-\mu^\star\rVert_{TV}\le\lambda^t\lVert\mu_0-\mu^\star\rVert_{TV}$.
+*Proof.* Birkhoff's contraction theorem for a strictly positive operator gives $d_H(T^{\mathsf T}\mu,T^{\mathsf T}\nu)\le\kappa(T)d_H(\mu,\nu)$; Theorem 6 makes each observation step an isometry; iterate. $\square$
 
-*Proof.* Banach's fixed point theorem on the complete metric space of beliefs. $\square$
+Three hypotheses are load-bearing and each was missing from the previous version:
 
-**Theorem 6 (the Bayes factor is non-expansive).** In the two-state case the posterior map $\mu\mapsto\mu'$ has derivative $\frac{dp'}{dp}=\frac{\ell(1+o)^2}{(1+o\ell)^2}\le1$ in the odds $o=p/(1-p)$, for every likelihood ratio $\ell>0$.
+1. **Entrywise positivity.** A permutation matrix has $\kappa=1$, and indeed two priors on a deterministic cycle never merge. `Reachability.lean`'s reset mechanism is of exactly this kind in the limit of a full-book reset with no noise.
+2. **A common observation history.** Theorem 7 compares posteriors *after the same data*. Comparing a posterior with a prior, or two posteriors from different histories, is not a contraction statement; it is the statement that likelihoods differ, which is Theorem 2 in the other direction.
+3. **Finiteness of $\Delta(T)$.** With $T_{\omega\omega'}\to0$ the constant degenerates to $1$ and the bound is vacuous even though $\kappa<1$ may still hold for the specific pair.
 
-*Proof.* $\frac{dp'}{dp}\le1$ is equivalent to $\sqrt\ell(1+o)\le1+o\ell$, i.e. $(1-\sqrt\ell)(1+o\sqrt\ell)\ge0$, which holds for all $\ell>0$ and $o\ge0$. $\square$
+**Corollary 8 (no forgetting without mixing).** If the hidden state is constant (no transition), then $d_H(\mu_t,\nu_t)=d_H(\mu_0,\nu_0)$ for all $t$, along any common history. Two traders who disagree about a fixed deck never merge their beliefs; they only concentrate, each at its own rate, and their beliefs stay at a fixed projective distance. This is the precise content of "the market never agrees", and it is why [common information](../../CommonInformation.md) has to be stated relative to a specified kernel.
 
-So the contraction constant of the loop is the product of the response law's Lipschitz constant and the sensitivity of the signal law to the price; the Bayes step contributes at most one. Weak feedback — a response law whose price barely changes the observed book — gives $\lambda<1$ and a unique self-confirming belief. Strong feedback — herding, where a high price attracts the very flow that confirms it — can give $\lambda\ge1$, and then the fixed point is not guaranteed.
+## 4. Deterministic maps, kernels, invariant laws and equilibrium-consistent beliefs
 
-**Theorem 7 (a discontinuity creates several self-confirming beliefs).** Suppose $\rho$ jumps at $\bar\mu$: $\rho(\mu)=1$ for $\mu<\bar\mu$ and $\rho(\mu)=3$ for $\mu\ge\bar\mu$, and suppose the next signal is $1$ with probability $0.95$ when the price is $3$ and $0$ with probability $0.95$ when the price is $1$, independently of the state. Then there are two self-confirming beliefs, one on each side of $\bar\mu$.
+Four objects are used interchangeably in the literature and must be separated.
 
-*Proof.* At $\mu$ just below $\bar\mu$ the price is $1$, the signal is $0$ with probability $0.95$, and the posterior falls below $\bar\mu$: the belief stays in the low region, and the price stays $1$. At $\mu$ just above $\bar\mu$ the price is $3$, the signal is $1$ with probability $0.95$, and the posterior rises above $\bar\mu$: the belief stays in the high region, and the price stays $3$. Both regions are invariant, so both contain a fixed point. $\square$
+| Object | Definition | What it can and cannot deliver |
+| --- | --- | --- |
+| Deterministic belief map | $F:\Delta\to\Delta$ | Iterates $F^t\mu_0$; fixed points solve $\mu=F\mu$. |
+| Stochastic belief kernel | $P(\mu,\mathrm d\mu')$ | Laws of belief paths; invariant distributions $\pi$ with $\int P(\mu,\cdot)\pi(\mathrm d\mu)=\pi$. |
+| Invariant law | $\pi$ with $\pi P=\pi$ | A stationary *distribution* of beliefs, not a single belief. |
+| Equilibrium-consistent belief | $\mu$ Bayes-generated by $\sigma$ along the path, with $\sigma$ a best response at $\mu$ | The object the [equilibrium analysis](../foundations/Equilibria.md) actually delivers. |
 
-The Lipschitz hypothesis of Theorem 5 fails exactly at the jump, and the failure is not cosmetic: multiplicity, not merely slow convergence, is the consequence. In Figgie the jump is the named-seller payout cliff of the [settlement rule](../../Figgie.md#settlement-and-objective): the price at which a rival's willingness to sell changes discontinuously, and with it the public inference drawn from observing that price.
+An invariant law is not a fixed point and a fixed point is not an equilibrium. Equilibrium consistency requires both halves of the definition, and in a game the belief is generated by the *opponents'* strategy, so the composite map is
+$$
+\Phi=\text{Bayes}\ \circ\ (\text{response law})\ \circ\ (\text{best response}),
+$$
+an upper hemicontinuous correspondence on a compact convex set. The correct existence statement is therefore a fixed-point theorem for correspondences, not a Banach argument.
 
-## The Figgie reading
+**Theorem 9 (existence of consistent beliefs under continuity).** If $\Phi:\Delta\rightrightarrows\Delta$ is upper hemicontinuous with nonempty compact convex values, then $\Phi$ has a fixed point.
 
-1. **Response law.** $\rho$ is the quote schedule: for each public belief over the deck, the price at which the [last-quote support theorem](../foundations/Equilibria.md) admits a maximizing quote. Theorem 2 says this schedule is a martingale generator exactly when it is affine in the public belief, so a market whose quotes are linear in the posterior has no predictable price drift, and any observed drift is evidence of curvature — a bonus step, a capacity kink, or a discrete quantity.
-2. **Signal.** The observable is the book state and its duration, whose likelihood is the [marked filter](../resets/Filtering.md); the duration is the sufficient statistic $T$ of [Fisher–Rao](FisherRao.md), so the response law is evaluated along the learning geodesic.
-3. **Multiplicity.** Theorem 7 is the mechanism behind the [disconnected support](../../CommonInformation.md) results: when the price feeds back into the observed book, two beliefs can each be self-confirming, and no amount of public history distinguishes them. This is why the [public filter](../../CommonInformation.md) is stated for a specified kernel rather than for an abstract belief.
+*Proof.* Kakutani's fixed-point theorem. $\square$
 
-## Obstructions
+**Theorem 10 (contraction gives uniqueness, and only then).** If $\Phi$ is a single-valued $\lambda$-contraction in a complete metric on $\Delta$ with $\lambda<1$, the fixed point is unique and $d(\mu_t,\mu^\star)\le\lambda^t d(\mu_0,\mu^\star)$. By Theorem 2 the Bayes step is *not* a TV contraction, so this hypothesis must be verified on the composite map from the response law's Lipschitz constant and the *state dependence* of the signal law — never assumed.
 
-1. **No driftless nonlinear law.** Theorem 2 rules out the common hope that a *concave* response law — a buyer who shades more as confidence rises — could be driftless. Any nonlinearity produces drift of the sign of $\rho''$.
-2. **Contraction is not generic.** Theorem 5 needs $\lambda<1$; nothing in the model produces it. A price that changes the arrival of signals strongly enough reverses the inequality, and then the loop can have several fixed points (Theorem 7) or a cycle.
-3. **Discrete signals break differentiability.** Corollary 3 and Theorem 6 are derivative statements. With integer quotes the response law is a step function, $\rho''$ does not exist, and the drift formula is replaced by a sum over the atoms of the belief innovation — the same passage from integral to sum as in the [tick correction](HilbertSpaces.md).
+**Theorem 11 (two consistent beliefs, by direct verification).** Let $\rho(\mu)=1$ for $\mu<\bar\mu$ and $\rho(\mu)=3$ for $\mu\ge\bar\mu$; suppose that at price $1$ the signal is $0$ with probability $0.95$ and that at price $3$ it is $1$ with probability $0.95$, independently of the state. If the posteriors those two signals produce from any prior in the respective regions are $p_-< \bar\mu$ and $p_+>\bar\mu$ — e.g. $\bar\mu=\tfrac12$, $p_-=0.05$, $p_+=0.95$ — then $\mu=p_-$ and $\mu=p_+$ are both consistent.
 
-[Blackwell and Dubins, Merging of opinions with increasing information](https://doi.org/10.1214/aoms/1177704456) · [Smith and Sørensen, Pathological outcomes of observational learning](https://doi.org/10.1111/1468-0262.00130).
+*Proof.* At $\mu=p_-<\bar\mu$ the price is $1$, the realised signal is $0$ with probability $0.95$, and the posterior is $p_-$ again: $\mu$ is reproduced. At $\mu=p_+$ the same computation with price $3$ reproduces $p_+$. Each is checked directly. $\square$
+
+The previous version argued "both regions are invariant, so both contain a fixed point". That inference is invalid for a discontinuous map — invariance of a region does not produce a fixed point. (It *is* valid when the restriction of a continuous map sends a closed interval into itself, by the intermediate value theorem; the failure here is exactly the discontinuity at $\bar\mu$.) The correct statement of multiplicity must exhibit the two beliefs and verify them, as above, or appeal to a degree/index count, which is [Open problem 2](../../Advanced.md#open-problems).
+
+## 5. Null signals
+
+**Theorem 12 (state-independent signals do not move beliefs).** If $K(y\mid\omega)=\kappa(y)$ for all $\omega$, then $B_y\mu=\mu$ for every $\mu$.
+
+*Proof.* $D_y=\kappa(y)I$, and $B_y$ is the projectivisation of a scalar multiple of the identity. $\square$
+
+The converse direction needs care, and the previous version blurred it. A signal whose law is independent of the *hidden deck* can still be informative about the deck when its law depends on other players' **types or actions**, because then the state-dependence enters through the equilibrium strategy $\sigma_{-i}$ and not through $K$. In the notation of [Figgie.md](../../Figgie.md#parameters-and-admissibility) the world includes types and mechanism state, so "state-independent" is a statement about $\Omega$, and a price that carries no deck information but does carry type information updates the type marginal while leaving the deck marginal fixed. The two marginals must be reported separately, and neither is identified from the other by a null signal.
+
+## 6. The Figgie reading
+
+1. **Response law.** $\rho$ is the quote schedule: the price at which a [last-quote support](../foundations/Equilibria.md) maximizing quote exists. By Theorem 1 the log-odds is a random walk whose increments are the log-likelihood ratios of observed book states; the response law enters only through the state-dependence of those increments.
+2. **Drift.** A price martingale test is a test of $\mathbb E[\Delta\mu]=0$, which holds identically; the informative content is in the *conditional variance* of the belief innovation and in the curvature of $\rho$ through $\mathbb E[\rho(\mu')-\rho(\mu)]=\tfrac12\rho''\operatorname{Var}(\mu')+o(\operatorname{Var})$ for a $C^2$ response law (Taylor, valid when $\rho$ is $C^2$; with integer quotes it is replaced by a sum over atoms). This second-order expansion is the only correct version of "convex quotes drift".
+3. **Multiplicity.** Theorem 11 is the mechanism behind [disconnected support](../../CommonInformation.md): when the price feeds back into the observed book, two beliefs can each reproduce themselves, and no public history distinguishes them.
+4. **Never merge.** Corollary 8: without a mixing transition the public belief does not converge to a common value; disagreement in log-odds is a martingale, not a vanishing quantity.
+
+## 7. Obstructions
+
+1. **No driftless nonlinear law.** Let $\rho$ be measurable and locally bounded on an interval $I$ and suppose $\mathbb E[\rho(\mu')\mid\mathcal F]=\rho(\mu)$ for every binary signal with prior in $I$. Then $\rho$ is affine on $I$. *Proof.* For any $p^-<p<p^+$ in $I$ put $w=(p-p^-)/(p^+-p^-)$; the binary signal with posteriors $p^\pm$ and prior $p$ has weights $w,1-w$, so the hypothesis reads $w\rho(p^+)+(1-w)\rho(p^-)=\rho(wp^++(1-w)p^-)$, i.e. Jensen's equation for all rational $w$. Local boundedness makes $\rho$ both convex and concave, hence affine. $\square$ The earlier proof used a symmetric $\pm\delta$ signal with weights $\tfrac12$, which need not exist for a given prior; the argument above is the valid one.
+2. **Theorem 2 cuts both ways.** Robustness to a *wrong* prior is governed by $\max(\ell,1/\ell)$, which is unbounded in the evidence: a very informative observation maps two nearby priors to posteriors that differ by almost the whole interval. No TV-based stability claim about Bayesian inference can be true without a bound on the likelihood ratio.
+3. **Theorem 7 is not available with observable state.** If the state is observed (or the deck is revealed), $\kappa=0$ on the revealed coordinate and the contraction is trivial; the interesting case is the hidden one.
+
+[Blackwell and Dubins, Merging of opinions with increasing information](https://doi.org/10.1214/aoms/1177704456) · [Birkhoff, Extensions of Jentzsch's theorem](https://doi.org/10.1090/S0002-9947-1957-0087032-6) · [Kifer, Random perturbations of dynamical systems](https://doi.org/10.1007/BFb0081986) · [Smith and Sørensen, Pathological outcomes of observational learning](https://doi.org/10.1111/1468-0262.00130).

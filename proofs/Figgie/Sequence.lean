@@ -97,7 +97,7 @@ theorem sequence_downside_boundaries (penalty : Rat) (h : 0 ≤ penalty) :
 
 theorem sequence_selection_ratios :
     ((3 / 8 : Rat) * 40) / ((1 / 16 : Rat) * 20) = 12 ∧
-    ((1 / 4 : Rat) * 15) / ((1 / 16 : Rat) * 45) = 4 / 3 ∧
+    ((1 / 16 : Rat) * 45) / ((1 / 4 : Rat) * 15) = 3 / 4 ∧
     ((3 / 8 : Rat) * 30) / ((1 / 16 : Rat) * 30 + (9 / 16 : Rat) * 10) = 3 / 2 := by
   decide +kernel
 

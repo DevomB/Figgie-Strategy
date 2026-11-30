@@ -55,6 +55,6 @@ Two restrictions are provably necessary and are recorded as obstructions rather 
 - [Finite signaling and full-table equilibrium](research/foundations/Equilibria.md#equilibrium-of-a-last-quote).
 - [Optimal strategy and choice of exact reduction](OptimalStrategy.md) and [strategy reference](Strategy.md).
 - [Scope, preservation and formal-verification record](Research.md#scope-and-formal-verification).
-- [Advanced monograph: ten chapters, their weakest hypotheses and their obstructions](Advanced.md).
+- [Advanced monograph: fifteen chapters, their weakest hypotheses and their obstructions](Advanced.md).
 
 The Lean project verifies selected symbolic results using Lean 4.31.0 and its standard library. The umbrella module records the build entry point. [Lean umbrella](proofs/Figgie.lean).
